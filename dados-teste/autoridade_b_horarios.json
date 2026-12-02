@@ -1,0 +1,42 @@
+{
+  "autoridade": "AUT-B",
+  "loteId": "LOTE-AUT-B-20261202-01",
+  "registos": [
+    {
+      "codigoLinha": "B10",
+      "codigoViagem": "VB-101",
+      "codigoParagem": "PB-01",
+      "partida": "07:30:00",
+      "chegada": "07:50:00",
+      "lat": 41.4425,
+      "lon": -8.2918
+    },
+    {
+      "codigoLinha": "B10",
+      "codigoViagem": "VB-102",
+      "codigoParagem": "PB-02",
+      "partida": "08:00:00",
+      "chegada": "08:25:00",
+      "lat": 41.4480,
+      "lon": -8.2960
+    },
+    {
+      "codigoLinha": "B12",
+      "codigoViagem": "VB-201",
+      "codigoParagem": "PB-04",
+      "partida": "25:99:00",
+      "chegada": "09:10:00",
+      "lat": 41.4510,
+      "lon": -8.3010
+    },
+    {
+      "codigoLinha": "B12",
+      "codigoViagem": "VB-202",
+      "codigoParagem": "PB-05",
+      "partida": "14:40:00",
+      "chegada": "14:20:00",
+      "lat": 41.4550,
+      "lon": -8.3050
+    }
+  ]
+}
