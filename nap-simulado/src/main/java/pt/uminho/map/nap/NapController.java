@@ -61,7 +61,7 @@ public class NapController {
     }
 
     @GetMapping("/conjuntos")
-    public ResponseEntity<Collection>> listarConjuntos() {
+    public ResponseEntity<Collection> listarConjuntos() {
         return ResponseEntity.ok(conjuntosRecebidos.values());
     }
 
