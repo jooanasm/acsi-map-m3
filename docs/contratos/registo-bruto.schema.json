@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RegistoBruto",
+  "type": "object",
+  "required": ["idRegisto", "idLote", "idFonte", "formato", "timestampRececao", "payloadBruto"],
+  "properties": {
+    "idRegisto": { "type": "string", "format": "uuid" },
+    "idLote": { "type": "string", "format": "uuid" },
+    "idFonte": { "type": "string", "description": "Identificador da Autoridade de Transportes ou Operador" },
+    "formato": { "type": "string", "enum": ["CSV", "JSON", "GTFS", "SIMULADOR"] },
+    "timestampRececao": { "type": "string", "format": "date-time" },
+    "payloadBruto": { "type": "string", "description": "Linha ou objeto original em bruto antes da normalização" }
+  }
+}

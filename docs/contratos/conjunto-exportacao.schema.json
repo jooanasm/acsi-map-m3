@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ConjuntoExportacao",
+  "type": "object",
+  "required": ["idConjunto", "formato", "versaoSchema", "totalRegistos", "payloadFormatado", "tentativas", "estadoEnvio", "timestampGeracao"],
+  "properties": {
+    "idConjunto": { "type": "string", "format": "uuid", "description": "Chave de idempotência enviada no header HTTP Idempotency-Key" },
+    "formato": { "type": "string", "enum": ["NETEX", "SIRI"] },
+    "versaoSchema": { "type": "string", "example": "1.2" },
+    "totalRegistos": { "type": "integer", "minimum": 1 },
+    "payloadFormatado": { "type": "string", "description": "Documento XML/JSON estruturado segundo a norma NeTEx ou SIRI" },
+    "tentativas": { "type": "integer", "minimum": 0 },
+    "estadoEnvio": { "type": "string", "enum": ["PENDENTE", "ENVIADO", "FALHA_RETRY"] },
+    "timestampGeracao": { "type": "string", "format": "date-time" }
+  }
+}
