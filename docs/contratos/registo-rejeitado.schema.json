@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RegistoRejeitado",
+  "type": "object",
+  "required": ["idRejeicao", "idRegisto", "idLote", "idFonte", "faseFalha", "codigoRegra", "motivoTecnico", "dataHoraRejeicao"],
+  "properties": {
+    "idRejeicao": { "type": "string", "format": "uuid" },
+    "idRegisto": { "type": "string", "format": "uuid" },
+    "idLote": { "type": "string", "format": "uuid" },
+    "idFonte": { "type": "string" },
+    "faseFalha": { "type": "string", "enum": ["INGESTAO", "NORMALIZACAO", "VALIDACAO_SINTATICA", "VALIDACAO_SEMANTICA"] },
+    "codigoRegra": { "type": "string", "example": "VAL-SEM-004" },
+    "motivoTecnico": { "type": "string" },
+    "payloadOriginal": { "type": "string" },
+    "dataHoraRejeicao": { "type": "string", "format": "date-time" }
+  }
+}
