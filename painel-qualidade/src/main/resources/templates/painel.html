@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAP — Painel de Qualidade de Dados</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; }
+        header { background: #1e3a8a; color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header h1 { margin: 0; font-size: 1.2rem; }
+        .user-bar { display: flex; align-items: center; gap: 10px; font-size: .88rem; }
+        .badge { background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: .78rem; }
+        .btn-out { background: #ef4444; color: #fff; border: 0; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        main { max-width: 1260px; margin: 24px auto; padding: 0 20px 40px; }
+        .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
+        .kpi { background: #fff; border-radius: 10px; padding: 18px; border: 1px solid #e2e8f0; }
+        .kpi .label { font-size: .82rem; color: #64748b; text-transform: uppercase; letter-spacing: .03em; }
+        .kpi .val { font-size: 1.9rem; font-weight: 700; margin-top: 6px; }
+        .val.ok { color: #15803d; }
+        .val.err { color: #b91c1c; }
+        .val.info { color: #1d4ed8; }
+        .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 22px; }
+        .panel h2 { margin: 0 0 14px; font-size: 1.05rem; color: #1e293b; }
+        .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
+        .filters label { display: block; font-size: .8rem; font-weight: 600; color: #475569; margin-bottom: 4px; }
+        .filters input, .filters select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: .9rem; }
+        .filters .actions { display: flex; gap: 8px; }
+        .btn { padding: 9px 14px; border-radius: 6px; border: 0; font-weight: 600; cursor: pointer; text-decoration: none; font-size: .88rem; display: inline-block; text-align: center; }
+        .btn-primary { background: #1d4ed8; color: #fff; }
+        .btn-secondary { background: #e2e8f0; color: #1e293b; }
+        table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+        th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        th { background: #f1f5f9; color: #334155; font-weight: 600; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+        .tag-rej { background: #fee2e2; color: #991b1b; }
+        .tag-ok { background: #dcfce7; color: #166534; }
+        .tag-rt { background: #dbeafe; color: #1e40af; }
+        .empty { color: #64748b; font-style: italic; padding: 14px 0; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>MAP — Painel de Qualidade de Dados e Erros</h1>
+    <div class="user-bar">
+        <span th:text="${sessao.nome}">Utilizador</span>
+        <span class="badge" th:text="${sessao.perfil}">PERFIL</span>
+        <span class="badge" th:text="'Ambito: ' + ${sessao.autoridadeId}">Ambito</span>
+        <form method="post" th:action="@{/logout}" style="margin:0;">
+            <button type="submit" class="btn-out">Sair</button>
+        </form>
+    </div>
+</header>
+
+<main>
+    <section class="kpis">
+        <div class="kpi">
+            <div class="label">Registos Aceites</div>
+            <div class="val ok" th:text="${resumo.totalAceites}">0</div>
+        </div>
+        <div class="kpi">
+            <div class="label">Registos Rejeitados</div>
+            <div class="val err" th:text="${resumo.totalRejeitados}">0</div>
+        </div>
+        <div class="kpi">
+            <div class="label">Taxa de Validade</div>
+            <div class="val info" th:text="${resumo.taxaValidade} + '%'">100%</div>
+        </div>
+        <div class="kpi">
+            <div class="label">Exportados para o NAP</div>
+            <div class="val info" th:text="${resumo.totalExportadosNAP}">0</div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Filtros de Consulta (UC.4.0.3)</h2>
+        <form method="get" th:action="@{/painel}" class="filters">
+            <div>
+                <label for="autoridade">Autoridade</label>
+                <select id="autoridade" name="autoridade" th:disabled="${!isGlobal}">
+                    <option value="" th:if="${isGlobal}" th:selected="${filtroAutoridade == ''}">Todas as autoridades</option>
+                    <option th:each="aut : ${autoridades}" th:value="${aut}" th:text="${aut}" th:selected="${filtroAutoridade == aut}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                    <option value="TODOS" th:selected="${filtroEstado == 'TODOS'}">Aceites e Rejeitados</option>
+                    <option value="REJEITADOS" th:selected="${filtroEstado == 'REJEITADOS'}">Apenas Rejeitados</option>
+                    <option value="ACEITES" th:selected="${filtroEstado == 'ACEITES'}">Apenas Aceites</option>
+                </select>
+            </div>
+            <div>
+                <label for="motivo">Motivo / Codigo Regra</label>
+                <select id="motivo" name="motivo">
+                    <option value="" th:selected="${filtroMotivo == ''}">Todos os motivos</option>
+                    <option th:each="cod : ${codigosRegra}" th:value="${cod}" th:text="${cod}" th:selected="${filtroMotivo == cod}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="dataInicio">Data Inicio</label>
+                <input id="dataInicio" name="dataInicio" type="date" th:value="${filtroDataInicio}">
+            </div>
+            <div>
+                <label for="dataFim">Data Fim</label>
+                <input id="dataFim" name="dataFim" type="date" th:value="${filtroDataFim}">
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Filtrar</button>
+                <a th:href="@{/painel}" class="btn btn-secondary">Limpar</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel" th:if="${filtroEstado != 'ACEITES'}">
+        <h2>Registos Rejeitados — Explicacao em Linguagem Simples (REQ-US01)</h2>
+        <p class="empty" th:if="${#lists.isEmpty(rejeicoes)}">Nao existem rejeicoes para os filtros selecionados.</p>
+        <table th:if="${!#lists.isEmpty(rejeicoes)}">
+            <thead>
+            <tr>
+                <th>Data/Hora (UTC)</th>
+                <th>Autoridade</th>
+                <th>Fase / Regra</th>
+                <th>Campo</th>
+                <th>Motivo (Linguagem Clara)</th>
+                <th>Detalhe</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${rejeicoes}">
+                <td th:text="${r.dataHoraRejeicao}">2026-12-07</td>
+                <td th:text="${r.autoridadeId}">AT-BRAGA</td>
+                <td>
+                    <span class="tag tag-rej" th:text="${r.codigoRegra}">VAL-SEM-001</span><br>
+                    <small th:text="${r.faseFalha}">VALIDACAO_SEMANTICA</small>
+                </td>
+                <td th:text="${r.campoAfetado != null ? r.campoAfetado : '-'}">horaChegada</td>
+                <td th:text="${r.motivoNaoTecnico}">Explicacao clara</td>
+                <td><a th:href="@{/painel/rejeicoes/{id}(id=${r.idRejeicao})}" class="btn btn-secondary">Ver</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="panel" th:if="${filtroEstado != 'REJEITADOS'}">
+        <h2>Registos Aceites Mais Recentes (VALIDO)</h2>
+        <p class="empty" th:if="${#lists.isEmpty(aceites)}">Nao existem registos aceites para os filtros selecionados.</p>
+        <table th:if="${!#lists.isEmpty(aceites)}">
+            <thead>
+            <tr>
+                <th>Validado em (UTC)</th>
+                <th>Autoridade</th>
+                <th>Fluxo</th>
+                <th>Linha</th>
+                <th>Viagem / Veiculo</th>
+                <th>Coordenadas</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="a : ${aceites}">
+                <td th:text="${a.timestampValidacao}">2026-12-07</td>
+                <td th:text="${a.autoridadeId}">AT-BRAGA</td>
+                <td>
+                    <span th:class="${a.tipoFluxo == 'TEMPO_REAL' ? 'tag tag-rt' : 'tag tag-ok'}" th:text="${a.tipoFluxo}">ESTATICO</span>
+                </td>
+                <td th:text="${a.linhaId}">L01</td>
+                <td th:text="${a.viagemOuVeiculo}">V1001</td>
+                <td th:text="${a.latitude + ', ' + a.longitude}">41.54, -8.42</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

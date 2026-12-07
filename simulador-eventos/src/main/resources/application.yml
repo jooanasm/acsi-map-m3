@@ -1,5 +1,5 @@
 server:
-  port: 8082
+  port: ${SERVER_PORT:8082}
 
 spring:
   application:
@@ -9,7 +9,15 @@ camel:
   component:
     kafka:
       brokers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+      max-block-ms: 1500
+      request-timeout-ms: 1500
 
 map:
   topics:
     ingest-raw: map.ingest.raw
+  simulador:
+    num-veiculos: 20
+    num-rotas: 5
+    eventos-por-segundo: 10
+    cenario: normal
+    fonte: SIMULADOR

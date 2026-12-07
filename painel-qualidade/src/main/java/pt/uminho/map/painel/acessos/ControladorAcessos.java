@@ -67,6 +67,18 @@ public class ControladorAcessos {
         return "GLOBAL".equals(ambito) || ambito.equalsIgnoreCase(autoridadeAlvo);
     }
 
+    public boolean temPermissao(String token, String permissao) {
+        return obterSessao(token)
+                .map(s -> repositorioPerfis.obterPermissoes(s.perfil()).contains(permissao))
+                .orElse(false);
+    }
+
+    public boolean ehAdministrador(String token) {
+        return obterSessao(token)
+                .map(s -> "ADMIN".equalsIgnoreCase(s.perfil()))
+                .orElse(false);
+    }
+
     public void encerrarSessao(String token) {
         if (token != null) {
             sessoesAtivas.remove(token);

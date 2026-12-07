@@ -1,0 +1,33 @@
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: n3-distribuicao
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:${DB_URL:jdbc:postgresql://localhost:5432/map_db}}
+    username: ${SPRING_DATASOURCE_USERNAME:${DB_USER:map_user}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASS:map_password}}
+    driver-class-name: org.postgresql.Driver
+
+camel:
+  component:
+    kafka:
+      brokers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+map:
+  topics:
+    validated-canonical: map.validated.canonical
+    export-nap-retry: map.export.nap.retry
+    errors-technical: map.errors.technical
+  kafka:
+    listeners-enabled: true
+  nap:
+    url: ${NAP_URL:http://localhost:8089/api/nap/conjuntos}
+    aggregation-static-ms: ${NAP_AGGREGATION_STATIC_MS:5000}
+    aggregation-static-size: ${NAP_AGGREGATION_STATIC_SIZE:500}
+    aggregation-rt-ms: ${NAP_AGGREGATION_RT_MS:2000}
+    aggregation-rt-size: ${NAP_AGGREGATION_RT_SIZE:100}
+    retry-interval-ms: ${NAP_RETRY_INTERVAL_MS:5000}
+    connect-timeout-ms: 2000
+    read-timeout-ms: 3000

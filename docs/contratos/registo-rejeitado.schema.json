@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://map.uminho.pt/schemas/v1/registo-rejeitado.schema.json",
+  "title": "RegistoRejeitado",
+  "description": "Mensagem de erro de qualidade publicada no Dead-Letter Channel CH3 (map.rejected) e persistida em {O.2.1.2.d}.",
+  "type": "object",
+  "required": [
+    "idRejeicao",
+    "idLote",
+    "idFonte",
+    "autoridadeId",
+    "faseFalha",
+    "codigoRegra",
+    "motivoTecnico",
+    "motivoNaoTecnico",
+    "origemDesconhecida",
+    "dataHoraRejeicao"
+  ],
+  "properties": {
+    "idRejeicao": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador unico da rejeicao (chave de deduplicacao no Gestor de Rejeicoes)"
+    },
+    "idRegisto": {
+      "type": ["string", "null"],
+      "description": "Identificador do registo rejeitado (null quando a rejeicao ocorre ao nivel do lote em INGESTAO)"
+    },
+    "idLote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idFonte": {
+      "type": "string",
+      "minLength": 1
+    },
+    "autoridadeId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Codigo oficial da Autoridade de Transporte ou DESCONHECIDA (RES-O02)"
+    },
+    "faseFalha": {
+      "type": "string",
+      "enum": ["INGESTAO", "NORMALIZACAO", "VALIDACAO_SINTATICA", "VALIDACAO_SEMANTICA"]
+    },
+    "codigoRegra": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Codigo normalizado da regra violada (ex.: REC-001, NORM-001, VAL-SIN-001, VAL-SEM-002)"
+    },
+    "campoAfetado": {
+      "type": ["string", "null"],
+      "description": "Nome do campo ou estrutura onde ocorreu o erro (ex.: linhaId, horaChegada, latitude)"
+    },
+    "motivoTecnico": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Descricao tecnica da excecao ou regra violada para diagnostico"
+    },
+    "motivoNaoTecnico": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Explicacao em linguagem clara para o Painel de Qualidade (REQ-US01)"
+    },
+    "origemDesconhecida": {
+      "type": "boolean",
+      "description": "true quando a fonte nao foi reconhecida na ingestao (visivel apenas a Admin e Pentagono Urbano)"
+    },
+    "payloadOriginal": {
+      "type": ["string", "null"],
+      "description": "Excerto do registo bruto original para facilitar correcao na origem"
+    },
+    "dataHoraRejeicao": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

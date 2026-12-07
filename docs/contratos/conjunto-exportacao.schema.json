@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://map.uminho.pt/schemas/v1/conjunto-exportacao.schema.json",
+  "title": "ConjuntoExportacao",
+  "description": "Conjunto agregado de registos validos enviado ao NAP (INT-03) e retido na fila persistente CH4 (map.export.nap.retry) em caso de falha.",
+  "type": "object",
+  "required": [
+    "conjuntoId",
+    "formato",
+    "tipoFluxo",
+    "versaoSchema",
+    "totalRegistos",
+    "payloadFormatado",
+    "tentativas",
+    "estadoEnvio",
+    "timestampGeracao"
+  ],
+  "properties": {
+    "conjuntoId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador unico de idempotencia do conjunto (tambem enviado no header HTTP Idempotency-Key)"
+    },
+    "autoridadeId": {
+      "type": ["string", "null"],
+      "description": "Autoridade predominante ou MULTIPLA quando agrega varias autoridades"
+    },
+    "formato": {
+      "type": "string",
+      "enum": ["NETEX", "SIRI"],
+      "description": "Formato regulamentar exigido pelo NAP/IMT (NeTEx para ESTATICO, SIRI para TEMPO_REAL)"
+    },
+    "tipoFluxo": {
+      "type": "string",
+      "enum": ["ESTATICO", "TEMPO_REAL"]
+    },
+    "versaoSchema": {
+      "type": "string",
+      "description": "Versao do perfil minimo NeTEx/SIRI adotado no prototipo (ex.: 1.0-min)"
+    },
+    "totalRegistos": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "idsRegistos": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Lista de idRegisto incluidos no conjunto para rastreabilidade em {O.3.0.4.d}"
+    },
+    "payloadFormatado": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Documento minimo estruturado em NeTEx (XML/JSON) ou SIRI (XML/JSON)"
+    },
+    "tentativas": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "estadoEnvio": {
+      "type": "string",
+      "enum": ["PENDENTE", "ENVIADO", "CONFIRMADO", "FALHA_RETRY"]
+    },
+    "ultimoErro": {
+      "type": ["string", "null"]
+    },
+    "timestampGeracao": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timestampConfirmacao": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
