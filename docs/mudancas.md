@@ -1,6 +1,6 @@
 # Registo de Decisões, Mudanças e Rastreabilidade Técnica (M2 → M3)
 
-## 1. Registo de Decisões e Mudanças (M01 a M09)
+## 1. Registo de Decisões e Mudanças (M01 a M10)
 
 | ID | Data | Alteração / Decisão | Justificação | Módulos Afetados |
 | :--- | :--- | :--- | :--- | :--- |
@@ -13,6 +13,7 @@
 | **M07** | 07/12/2026 | Estratégia MDA: manutenção manual dos DTOs Java (`record`) nos serviços, com rastreabilidade explícita 1:1 entre objetos 4SRS (`{O.x.y.z}`), diagramas UML, JSON Schemas (`docs/contratos/`) e código fonte. | Garantir builds Maven/Docker simples e determinísticos e transparência arquitetural para a Aula 13 e Secção 3 do Relatório M3. | WP1 (UML/MDA), Todos |
 | **M08** | 07/12/2026 | Chave de particionamento Kafka em `simulador-eventos` definida como `idVeiculo` (`VEIC-01`..`VEIC-20`) e `groupId` único por réplica no consumidor de `map.config.updated` em `n2-validacao`. | Preservar ordem estrita de eventos por veículo distribuindo carga pelas 3 partições (`RNF06`) e garantir que todas as réplicas de `N2` recarregam a cache de regras (`RA3`). | P1 (`simulador-eventos`), P2 (`n2-validacao`) |
 | **M09** | 07/12/2026 | Retry cadenciado do Exportador NAP (`@Scheduled` sobre `conjuntos_exportacao` sincronizado com `CH4` `map.export.nap.retry`) e idempotência de `idRegisto` (SHA-256) e `conjuntoId` (SHA-256 ordenado). | Evitar *poison-pill loops* em caso de indisponibilidade prolongada do NAP (`RNF04`) e eliminar duplicados ponta a ponta (`REQ-RE03`, `RP6`). | P1, P2, P3 |
+| **M10** | 07/12/2026 | Simplificações controladas do protótipo face ao M2: comunicação HTTP local em Docker (em vez de HTTPS), autenticação de protótipo (passwords em claro em `utilizadores.password_hash` e sessões em memória) e reserva do tópico `map.errors.technical` para encaminhamento futuro de erros técnicos. | Coerente com o âmbito MoSCoW do M3 (*Não entra: autenticação real*, ambiente local Docker sem PKI/certificados TLS) preservando o RBAC (`REQ-SE01`) e o isolamento territorial (`RES-O02`); o tópico `map.errors.technical` permanece provisionado em `kafka-init` como ponto de extensão limpa para observabilidade futura sem impactar os contratos ativos. | P4/P5 (`painel-qualidade`), Todos, Infra |
 
 ---
 

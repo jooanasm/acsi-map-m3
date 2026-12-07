@@ -29,12 +29,16 @@ Protótipo funcional do Momento 3 (ACSI — MEGSI 26/27, Grupo 4), implementado 
    ```bash
    docker compose up -d
    ```
-2. **Arrancar os serviços da aplicação já disponíveis:**
+2. **Arrancar a pilha completa (infraestrutura + todos os 6 microserviços):**
    ```bash
-   docker compose --profile app up --build n1-ingestao simulador-eventos nap-simulado painel-qualidade
+   docker compose --profile app up --build -d
    ```
-3. **Arrancar a pilha completa (após conclusão de `n2-validacao` e `n3-distribuicao` na Fase 1):**
-   ```bash
-   docker compose --profile app up --build
-   ```
-   *(Para testar elasticidade `RNF06` com 2 réplicas do pipeline: `docker compose --profile app up --build --scale n2-validacao=2`)*
+   *(Para testar elasticidade `RNF06` com 2 réplicas do pipeline: `docker compose --profile app up --build -d --scale n2-validacao=2`)*
+
+## Scripts de Validação e Medição (`scripts/`)
+
+Os scripts PowerShell em `scripts/` executam validações reproduzíveis sobre a pilha Docker ativa:
+
+- [`scripts/testar_integracao_e2e.ps1`](scripts/testar_integracao_e2e.ps1) — Validação ponta a ponta da Fase 1 (ingestão CSV/JSON, validação, rejeições, simulador em tempo real, exportação NeTEx/SIRI para NAP, retry após `503` e consumo `INT-04`; 28 verificações).
+- [`scripts/testar_fase2_p4_p5.ps1`](scripts/testar_fase2_p4_p5.ps1) — Validação funcional da Fase 2 (autenticação, vistas do Painel de Qualidade `P4`, isolamento territorial `RES-O02`, API REST Admin `P5`, auditoria e propagação `map.config.updated`; 10 verificações).
+- [`scripts/medir_rnf.ps1`](scripts/medir_rnf.ps1) — Medições formais dos requisitos não funcionais `RNF01–RNF08` (tempos de resposta p95, latência E2E, lote misto, recuperação NAP, elasticidade com `--scale n2-validacao=2`, tolerância a falhas e propagação de regras), guardando os resultados em [`scripts/resultados_rnf_latest.json`](scripts/resultados_rnf_latest.json).

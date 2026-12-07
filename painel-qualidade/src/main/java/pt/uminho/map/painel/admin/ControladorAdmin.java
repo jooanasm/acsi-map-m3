@@ -42,7 +42,7 @@ public class ControladorAdmin {
 
     private static final Logger log = LoggerFactory.getLogger(ControladorAdmin.class);
 
-    private static final Set<String> FORMATOS_SUPORTADOS = Set.of("CSV", "JSON", "GTFS", "SIMULADOR");
+    private static final Set<String> FORMATOS_SUPORTADOS = Set.of("CSV", "JSON", "SIMULADOR");
     private static final Set<String> CENARIOS_VALIDOS = Set.of("normal", "atraso", "dados-em-falta");
 
     private final ControladorAcessos controladorAcessos;
@@ -131,7 +131,7 @@ public class ControladorAdmin {
         // UC.5.0.1 A2: impedir ativacao se formato nao tem conversor suportado
         if (!FORMATOS_SUPORTADOS.contains(formatoNorm) || !FORMATOS_SUPORTADOS.contains(conversorNorm)) {
             return ResponseEntity.badRequest().body(Map.of(
-                    "erro", "Formato ou conversor nao suportado (suportados: CSV, JSON, GTFS, SIMULADOR)",
+                    "erro", "Formato ou conversor nao suportado (suportados: CSV, JSON, SIMULADOR)",
                     "formatoRecebido", formatoNorm
             ));
         }
