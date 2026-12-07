@@ -12,7 +12,7 @@ public record ConjuntoExportacao(
         String formatoDestino, // "NeTEx" ou "SIRI"
         List<RegistoValido> registos,
         String timestampFecho,
-        String estado // "PENDENTE", "EXPORTADO", "FALHADO"
+        String estado // "PENDENTE", "PENDENTE_REENVIO", "EXPORTADO"
 ) {
     public static ConjuntoExportacao criar(String autoridadeId, String formatoDestino, List<RegistoValido> registos) {
         String idDeterministico = gerarIdConjunto(autoridadeId, formatoDestino, registos);
@@ -23,6 +23,12 @@ public record ConjuntoExportacao(
                 List.copyOf(registos),
                 Instant.now().toString(),
                 "PENDENTE"
+        );
+    }
+
+    public ConjuntoExportacao comEstado(String novoEstado) {
+        return new ConjuntoExportacao(
+                idConjunto, autoridadeId, formatoDestino, registos, timestampFecho, novoEstado
         );
     }
 
