@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://map.uminho.pt/schemas/v1/config-update.schema.json",
+  "title": "ConfigUpdateEvent",
+  "description": "Evento publicado por P5 ({O.5.0.1.c}) no topico map.config.updated para atualizar a cache local de leitura dos filtros stateless em N1/N2 (DC6, RNF08).",
+  "type": "object",
+  "required": [
+    "eventoId",
+    "tipoAlteracao",
+    "entidadeId",
+    "administrador",
+    "timestampAlteracao"
+  ],
+  "properties": {
+    "eventoId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tipoAlteracao": {
+      "type": "string",
+      "enum": ["FONTE_ATUALIZADA", "REGRA_ATUALIZADA", "SIMULADOR_ATUALIZADO"]
+    },
+    "entidadeId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador da fonte, codigo da regra ou cenario alterado"
+    },
+    "administrador": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detalhes": {
+      "type": ["object", "null"]
+    },
+    "timestampAlteracao": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

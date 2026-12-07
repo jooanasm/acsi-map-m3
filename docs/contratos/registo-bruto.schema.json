@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://map.uminho.pt/schemas/v1/registo-bruto.schema.json",
+  "title": "RegistoBruto",
+  "description": "Envelope de entrada publicado no canal CH1 (map.ingest.raw) por P1 (n1-ingestao ou simulador-eventos).",
+  "type": "object",
+  "required": [
+    "idRegisto",
+    "idLote",
+    "idFonte",
+    "autoridadeId",
+    "formato",
+    "timestampRececao",
+    "payloadBruto"
+  ],
+  "properties": {
+    "idRegisto": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador deterministico (SHA-256) ou UUID do registo individual"
+    },
+    "idLote": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador do lote de ingestao ou ciclo de simulacao"
+    },
+    "idFonte": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador tecnico da fonte (ex.: AT-BRAGA, AT-B, SIMULADOR)"
+    },
+    "autoridadeId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Codigo oficial da Autoridade de Transporte (AT-BRAGA, AT-B, SIMULADOR)"
+    },
+    "formato": {
+      "type": "string",
+      "enum": ["CSV", "JSON", "GTFS", "SIMULADOR"],
+      "description": "Formato original dos dados submetidos para selecao do conversor no Registry"
+    },
+    "tipoFluxo": {
+      "type": "string",
+      "enum": ["ESTATICO", "TEMPO_REAL"],
+      "description": "Natureza do fluxo (opcional na entrada; inferida da fonte/formato se omitida)"
+    },
+    "cenarioSimulacao": {
+      "type": ["string", "null"],
+      "description": "Cenario ativo quando originado no simulador (normal, atraso, dados-em-falta)"
+    },
+    "timestampRececao": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instante UTC de rececao na interface INT-01 ou INT-02"
+    },
+    "payloadBruto": {
+      "type": "string",
+      "description": "Conteudo bruto serializado como string (linha CSV ou objeto JSON individual)"
+    }
+  },
+  "additionalProperties": false
+}

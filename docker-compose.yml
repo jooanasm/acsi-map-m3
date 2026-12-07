@@ -25,7 +25,7 @@ services:
     networks:
       - map-net
 
-  # Inicializador automático dos 5 tópicos com 3 partições cada (T04/T06)
+  # Inicializador automatico dos 6 topicos oficiais com 3 particoes cada (T04/T06/M02)
   kafka-init:
     image: apache/kafka:3.8.0
     container_name: map-kafka-init
@@ -35,16 +35,16 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        for topic in map.ingest.raw map.validated.canonical map.rejected map.export.nap.retry map.config.update; do
+        for topic in map.ingest.raw map.validated.canonical map.rejected map.export.nap.retry map.config.updated map.errors.technical; do
           /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 \
             --create --if-not-exists --topic $$topic --partitions 3 --replication-factor 1
         done
-        echo '=== Tópicos criados ==='
+        echo '=== Topicos criados ==='
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --list
     networks:
       - map-net
 
-  # Interface visual do Kafka (porta 8090 para não colidir com o nap-simulado na 8089)
+  # Interface visual do Kafka (porta 8090 para nao colidir com o nap-simulado na 8089)
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
     container_name: map-kafka-ui
@@ -59,7 +59,7 @@ services:
     networks:
       - map-net
 
-  # N5 - Base de Dados PostgreSQL
+  # N5 - Base de Dados PostgreSQL (executa ./db/init.sql no arranque inicial)
   postgres:
     image: postgres:16-alpine
     container_name: map-n5-postgres
@@ -80,89 +80,129 @@ services:
     networks:
       - map-net
 
-  # Nós da Aplicação (arrancam com: docker compose --profile app up --build)
+  # ===========================================================================
+  # Nos da Aplicacao (arrancam com: docker compose --profile app up --build)
+  # ===========================================================================
+
+  # N1 - Ingestao Multientidade (P1 - INT-01)
   n1-ingestao:
     build: ./n1-ingestao
     profiles: ["app"]
     depends_on:
-      kafka:
-        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
       postgres:
         condition: service_healthy
     ports:
-      - "8081:8080"
+      - "8081:8081"
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/map_db
+      SPRING_DATASOURCE_USERNAME: map_user
+      SPRING_DATASOURCE_PASSWORD: map_password
       DB_URL: jdbc:postgresql://postgres:5432/map_db
       DB_USER: map_user
       DB_PASS: map_password
     networks:
       - map-net
 
+  # N6 - Simulador de Mobilidade Sintetico (P1 - INT-02)
+  simulador-eventos:
+    build: ./simulador-eventos
+    profiles: ["app"]
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8082:8082"
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/map_db
+      SPRING_DATASOURCE_USERNAME: map_user
+      SPRING_DATASOURCE_PASSWORD: map_password
+    networks:
+      - map-net
+
+  # N2 - Pipeline Unificado de Normalizacao, Validacao e Rejeicoes (P2 - M04)
+  # Sem port binding fixo no host para suportar --scale n2-validacao=2 (RNF05/RNF06)
   n2-validacao:
     build: ./n2-validacao
     profiles: ["app"]
     depends_on:
-      kafka:
-        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
       postgres:
         condition: service_healthy
+    expose:
+      - "8084"
     environment:
+      SERVER_PORT: 8084
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/map_db
+      SPRING_DATASOURCE_USERNAME: map_user
+      SPRING_DATASOURCE_PASSWORD: map_password
       DB_URL: jdbc:postgresql://postgres:5432/map_db
       DB_USER: map_user
       DB_PASS: map_password
     networks:
       - map-net
 
+  # N3 - Exportacao NAP (NeTEx/SIRI + Retry) e Distribuicao Consumidores (P3 - INT-03/04)
   n3-distribuicao:
     build: ./n3-distribuicao
     profiles: ["app"]
     depends_on:
-      kafka:
-        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
       postgres:
         condition: service_healthy
+      nap-simulado:
+        condition: service_started
     ports:
-      - "8083:8080"
+      - "8083:8083"
     environment:
+      SERVER_PORT: 8083
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       NAP_URL: http://nap-simulado:8089/api/nap/conjuntos
+      NAP_AGGREGATION_STATIC_MS: 5000
+      NAP_AGGREGATION_RT_MS: 2000
+      NAP_RETRY_INTERVAL_MS: 5000
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/map_db
+      SPRING_DATASOURCE_USERNAME: map_user
+      SPRING_DATASOURCE_PASSWORD: map_password
       DB_URL: jdbc:postgresql://postgres:5432/map_db
       DB_USER: map_user
       DB_PASS: map_password
     networks:
       - map-net
 
-  n6-simulador:
-    build: ./n6-simulador
+  # N7 - Painel de Qualidade (P4) e Administracao REST (P5 - M06)
+  painel-qualidade:
+    build: ./painel-qualidade
     profiles: ["app"]
     depends_on:
-      kafka:
-        condition: service_healthy
-    ports:
-      - "8086:8080"
-    environment:
-      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
-    networks:
-      - map-net
-
-  n7-web:
-    build: ./n7-web
-    profiles: ["app"]
-    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
       postgres:
         condition: service_healthy
     ports:
-      - "8087:8080"
+      - "8087:8087"
     environment:
+      SERVER_PORT: 8087
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/map_db
+      SPRING_DATASOURCE_USERNAME: map_user
+      SPRING_DATASOURCE_PASSWORD: map_password
       DB_URL: jdbc:postgresql://postgres:5432/map_db
       DB_USER: map_user
       DB_PASS: map_password
-      SIMULADOR_URL: http://n6-simulador:8080
+      SIMULADOR_URL: http://simulador-eventos:8082
     networks:
       - map-net
 
+  # Sistema Externo Simulado - NAP / IMT (T21 - INT-03)
   nap-simulado:
     build: ./nap-simulado
     profiles: ["app"]

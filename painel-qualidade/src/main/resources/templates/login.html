@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAP — Acesso ao Painel de Qualidade</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .card { background: #fff; border-radius: 12px; box-shadow: 0 10px 25px rgba(15,23,42,.08); padding: 32px; width: 100%; max-width: 420px; }
+        h1 { margin: 0 0 6px; font-size: 1.4rem; color: #1e3a8a; }
+        p.sub { margin: 0 0 24px; color: #475569; font-size: .92rem; }
+        label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+        input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; font-size: .95rem; }
+        button { width: 100%; padding: 11px; background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; font-weight: 600; font-size: .95rem; cursor: pointer; }
+        button:hover { background: #1e40af; }
+        .alert { background: #fee2e2; color: #991b1b; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; font-size: .88rem; }
+        .hints { margin-top: 22px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: .8rem; color: #475569; }
+        .hints code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #0f172a; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Minho Access Point (MAP)</h1>
+    <p class="sub">Painel de Qualidade de Dados e Auditoria (INT-05)</p>
+
+    <div class="alert" th:if="${erro}">
+        Credenciais invalidas. Verifique o email e a palavra-passe.
+    </div>
+
+    <form method="post" th:action="@{/login}">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="braga@map.pt">
+
+        <label for="password">Palavra-passe</label>
+        <input id="password" name="password" type="password" required placeholder="••••••••">
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <div class="hints">
+        <strong>Contas de demonstracao (REQ-SE01 / RES-O02):</strong><br>
+        • Autoridade A (Braga): <code>braga@map.pt</code> / <code>braga123</code><br>
+        • Autoridade B: <code>autoridadeb@map.pt</code> / <code>atb123</code><br>
+        • Pentagono Urbano (Global): <code>pentagono@map.pt</code> / <code>pentagono123</code><br>
+        • Administrador MAP: <code>admin@map.pt</code> / <code>admin123</code>
+    </div>
+</div>
+</body>
+</html>

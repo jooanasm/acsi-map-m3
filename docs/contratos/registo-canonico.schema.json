@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://map.uminho.pt/schemas/v1/registo-canonico.schema.json",
+  "title": "RegistoCanonico",
+  "description": "Esquema canonico unico (DC4) para dados estaticos (INT-01 -> NeTEx) e eventos em tempo real (INT-02 -> SIRI), publicado em CH2 (map.validated.canonical).",
+  "type": "object",
+  "required": [
+    "idRegisto",
+    "idLote",
+    "idFonte",
+    "autoridadeId",
+    "tipoFluxo",
+    "linhaId",
+    "latitude",
+    "longitude",
+    "timestampEvento",
+    "timestampNormalizacao",
+    "estadoValidacao"
+  ],
+  "properties": {
+    "idRegisto": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Chave unica deterministica (SHA-256) ou UUID para upsert idempotente em {O.2.0.4.d}"
+    },
+    "idLote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idFonte": {
+      "type": "string",
+      "minLength": 1
+    },
+    "autoridadeId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Codigo oficial da Autoridade de Transporte (AT-BRAGA, AT-B, SIMULADOR)"
+    },
+    "tipoFluxo": {
+      "type": "string",
+      "enum": ["ESTATICO", "TEMPO_REAL"],
+      "description": "Distingue registos estaticos (exportacao NeTEx) de eventos em tempo real (exportacao SIRI)"
+    },
+    "linhaId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador da linha ou corredor (ex.: L01, B10, BRAGA-CENTRO)"
+    },
+    "viagemId": {
+      "type": ["string", "null"],
+      "description": "Identificador da viagem (obrigatorio em ESTATICO)"
+    },
+    "paragemId": {
+      "type": ["string", "null"],
+      "description": "Identificador da paragem (obrigatorio em ESTATICO)"
+    },
+    "horaPartida": {
+      "type": ["string", "null"],
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$",
+      "description": "Hora de partida HH:mm:ss (obrigatorio em ESTATICO)"
+    },
+    "horaChegada": {
+      "type": ["string", "null"],
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$",
+      "description": "Hora de chegada HH:mm:ss (obrigatorio em ESTATICO)"
+    },
+    "idVeiculo": {
+      "type": ["string", "null"],
+      "description": "Identificador do veiculo (obrigatorio em TEMPO_REAL)"
+    },
+    "velocidadeKmh": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Velocidade instantanea em km/h (obrigatorio em TEMPO_REAL)"
+    },
+    "atrasoSegundos": {
+      "type": ["integer", "null"],
+      "description": "Desvio temporal em segundos face ao horario previsto (TEMPO_REAL)"
+    },
+    "latitude": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "timestampEvento": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instante UTC de ocorrencia do evento (usado para evitar sobrescrita por eventos atrasados)"
+    },
+    "timestampNormalizacao": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timestampValidacao": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "estadoValidacao": {
+      "type": "string",
+      "enum": ["NORMALIZADO", "VALIDO", "REJEITADO"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "tipoFluxo": { "const": "ESTATICO" } }
+      },
+      "then": {
+        "required": ["viagemId", "paragemId", "horaPartida", "horaChegada"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "tipoFluxo": { "const": "TEMPO_REAL" } }
+      },
+      "then": {
+        "required": ["idVeiculo", "velocidadeKmh"]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

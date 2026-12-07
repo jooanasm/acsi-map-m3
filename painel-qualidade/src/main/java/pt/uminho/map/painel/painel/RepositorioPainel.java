@@ -1,0 +1,293 @@
+package pt.uminho.map.painel.painel;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Consultas de leitura para o Painel de Qualidade (P4 - UC.4.0.2 e UC.4.0.3).
+ * Le de {O.2.0.4.d} (registos_validos), {O.2.1.2.d} (registos_rejeitados)
+ * e {O.3.0.4.d} (conjuntos_exportacao, conforme decisao M01).
+ */
+@Repository
+public class RepositorioPainel {
+
+    private final JdbcTemplate jdbcTemplate;
+
+    public RepositorioPainel(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public ResumoQualidade obterResumo(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim,
+            String motivo) {
+
+        long aceites = contarAceites(autoridadeFiltro, dataInicio, dataFim);
+        long rejeitados = contarRejeitados(autoridadeFiltro, dataInicio, dataFim, motivo);
+        long exportados = contarExportadosNap(autoridadeFiltro);
+        long pendentesRetry = contarConjuntosRetry(autoridadeFiltro);
+        double taxa = ResumoQualidade.calcularTaxa(aceites, rejeitados);
+
+        return new ResumoQualidade(
+                autoridadeFiltro != null ? autoridadeFiltro : "GLOBAL",
+                aceites,
+                rejeitados,
+                taxa,
+                exportados,
+                pendentesRetry
+        );
+    }
+
+    public List<RegistoRejeicaoView> listarRejeicoes(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim,
+            String motivo,
+            int limite) {
+
+        int lim = Math.max(1, Math.min(limite, 200));
+        StringBuilder sql = new StringBuilder(
+                """
+                SELECT id_rejeicao, id_registo, id_lote, id_fonte, autoridade_id,
+                       fase_falha, codigo_regra, campo_afetado,
+                       motivo_tecnico, motivo_nao_tecnico,
+                       origem_desconhecida, payload_original, data_hora_rejeicao
+                FROM registos_rejeitados
+                WHERE 1=1
+                """
+        );
+        List<Object> params = new ArrayList<>();
+        aplicarFiltrosRejeicao(sql, params, autoridadeFiltro, dataInicio, dataFim, motivo);
+        sql.append(" ORDER BY data_hora_rejeicao DESC LIMIT ?");
+        params.add(lim);
+
+        return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> mapRejeicao(rs), params.toArray());
+    }
+
+    public Optional<RegistoRejeicaoView> procurarRejeicaoPorId(String idRejeicao) {
+        var lista = jdbcTemplate.query(
+                """
+                SELECT id_rejeicao, id_registo, id_lote, id_fonte, autoridade_id,
+                       fase_falha, codigo_regra, campo_afetado,
+                       motivo_tecnico, motivo_nao_tecnico,
+                       origem_desconhecida, payload_original, data_hora_rejeicao
+                FROM registos_rejeitados
+                WHERE id_rejeicao = ?
+                """,
+                (rs, rowNum) -> mapRejeicao(rs),
+                idRejeicao
+        );
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
+
+    public List<RegistoAceiteView> listarAceites(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim,
+            int limite) {
+
+        int lim = Math.max(1, Math.min(limite, 200));
+        StringBuilder sql = new StringBuilder(
+                """
+                SELECT id_registo, id_lote, autoridade_id, tipo_fluxo, linha_id,
+                       COALESCE(id_veiculo, viagem_id, '-') AS viagem_ou_veiculo,
+                       latitude, longitude, timestamp_validacao
+                FROM registos_validos
+                WHERE estado_validacao = 'VALIDO'
+                """
+        );
+        List<Object> params = new ArrayList<>();
+        aplicarFiltrosAceite(sql, params, autoridadeFiltro, dataInicio, dataFim);
+        sql.append(" ORDER BY timestamp_validacao DESC LIMIT ?");
+        params.add(lim);
+
+        return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> {
+            Timestamp ts = rs.getTimestamp("timestamp_validacao");
+            return new RegistoAceiteView(
+                    rs.getString("id_registo"),
+                    rs.getString("id_lote"),
+                    rs.getString("autoridade_id"),
+                    rs.getString("tipo_fluxo"),
+                    rs.getString("linha_id"),
+                    rs.getString("viagem_ou_veiculo"),
+                    rs.getDouble("latitude"),
+                    rs.getDouble("longitude"),
+                    ts != null ? ts.toInstant().toString() : ""
+            );
+        }, params.toArray());
+    }
+
+    public List<String> listarAutoridadesDisponiveis() {
+        return jdbcTemplate.queryForList(
+                """
+                SELECT DISTINCT autoridade_id FROM (
+                    SELECT autoridade_id FROM autoridades_transporte
+                    UNION
+                    SELECT autoridade_id FROM registos_validos
+                    UNION
+                    SELECT autoridade_id FROM registos_rejeitados
+                ) t
+                ORDER BY autoridade_id ASC
+                """,
+                String.class
+        );
+    }
+
+    public List<String> listarCodigosRegraDisponiveis() {
+        return jdbcTemplate.queryForList(
+                """
+                SELECT DISTINCT codigo_regra FROM (
+                    SELECT codigo_regra FROM regras_validacao
+                    UNION
+                    SELECT codigo_regra FROM registos_rejeitados
+                ) t
+                ORDER BY codigo_regra ASC
+                """,
+                String.class
+        );
+    }
+
+    private long contarAceites(String autoridadeFiltro, String dataInicio, String dataFim) {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM registos_validos WHERE estado_validacao = 'VALIDO'");
+        List<Object> params = new ArrayList<>();
+        aplicarFiltrosAceite(sql, params, autoridadeFiltro, dataInicio, dataFim);
+        Long res = jdbcTemplate.queryForObject(sql.toString(), Long.class, params.toArray());
+        return res != null ? res : 0L;
+    }
+
+    private long contarRejeitados(String autoridadeFiltro, String dataInicio, String dataFim, String motivo) {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM registos_rejeitados WHERE 1=1");
+        List<Object> params = new ArrayList<>();
+        aplicarFiltrosRejeicao(sql, params, autoridadeFiltro, dataInicio, dataFim, motivo);
+        Long res = jdbcTemplate.queryForObject(sql.toString(), Long.class, params.toArray());
+        return res != null ? res : 0L;
+    }
+
+    private long contarExportadosNap(String autoridadeFiltro) {
+        if (autoridadeFiltro == null || autoridadeFiltro.isBlank()) {
+            Long res = jdbcTemplate.queryForObject(
+                    "SELECT COALESCE(SUM(total_registos), 0) FROM conjuntos_exportacao WHERE estado_envio = 'CONFIRMADO'",
+                    Long.class
+            );
+            return res != null ? res : 0L;
+        }
+        // Suporta conjuntos individuais e MULTIPLA (ex.: NeTEx que agrega AT-BRAGA + AT-B)
+        Long res = jdbcTemplate.queryForObject(
+                """
+                SELECT COUNT(DISTINCT v.id_registo)
+                FROM conjuntos_exportacao c
+                JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
+                JOIN registos_validos v ON v.id_registo = elem.id_reg
+                WHERE c.estado_envio = 'CONFIRMADO'
+                  AND UPPER(v.autoridade_id) = UPPER(?)
+                """,
+                Long.class,
+                autoridadeFiltro.trim()
+        );
+        return res != null ? res : 0L;
+    }
+
+    private long contarConjuntosRetry(String autoridadeFiltro) {
+        if (autoridadeFiltro == null || autoridadeFiltro.isBlank()) {
+            Long res = jdbcTemplate.queryForObject(
+                    "SELECT COUNT(*) FROM conjuntos_exportacao WHERE estado_envio IN ('PENDENTE', 'FALHA_RETRY')",
+                    Long.class
+            );
+            return res != null ? res : 0L;
+        }
+        Long res = jdbcTemplate.queryForObject(
+                """
+                SELECT COUNT(*) FROM conjuntos_exportacao
+                WHERE estado_envio IN ('PENDENTE', 'FALHA_RETRY')
+                  AND (UPPER(autoridade_id) = UPPER(?) OR autoridade_id = 'MULTIPLA')
+                """,
+                Long.class,
+                autoridadeFiltro.trim()
+        );
+        return res != null ? res : 0L;
+    }
+
+    private void aplicarFiltrosAceite(StringBuilder sql, List<Object> params, String autoridade, String dataInicio, String dataFim) {
+        if (autoridade != null && !autoridade.isBlank()) {
+            sql.append(" AND UPPER(autoridade_id) = UPPER(?)");
+            params.add(autoridade.trim());
+        }
+        Timestamp inicio = parseInicioDia(dataInicio);
+        if (inicio != null) {
+            sql.append(" AND timestamp_validacao >= ?");
+            params.add(inicio);
+        }
+        Timestamp fim = parseFimDia(dataFim);
+        if (fim != null) {
+            sql.append(" AND timestamp_validacao < ?");
+            params.add(fim);
+        }
+    }
+
+    private void aplicarFiltrosRejeicao(StringBuilder sql, List<Object> params, String autoridade, String dataInicio, String dataFim, String motivo) {
+        if (autoridade != null && !autoridade.isBlank()) {
+            sql.append(" AND UPPER(autoridade_id) = UPPER(?)");
+            params.add(autoridade.trim());
+        }
+        Timestamp inicio = parseInicioDia(dataInicio);
+        if (inicio != null) {
+            sql.append(" AND data_hora_rejeicao >= ?");
+            params.add(inicio);
+        }
+        Timestamp fim = parseFimDia(dataFim);
+        if (fim != null) {
+            sql.append(" AND data_hora_rejeicao < ?");
+            params.add(fim);
+        }
+        if (motivo != null && !motivo.isBlank()) {
+            sql.append(" AND (UPPER(codigo_regra) = UPPER(?) OR LOWER(motivo_nao_tecnico) LIKE LOWER(?))");
+            params.add(motivo.trim());
+            params.add("%" + motivo.trim() + "%");
+        }
+    }
+
+    private Timestamp parseInicioDia(String data) {
+        if (data == null || data.isBlank()) return null;
+        try {
+            return Timestamp.from(LocalDate.parse(data.trim()).atStartOfDay().toInstant(ZoneOffset.UTC));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private Timestamp parseFimDia(String data) {
+        if (data == null || data.isBlank()) return null;
+        try {
+            return Timestamp.from(LocalDate.parse(data.trim()).plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private RegistoRejeicaoView mapRejeicao(java.sql.ResultSet rs) throws java.sql.SQLException {
+        Timestamp ts = rs.getTimestamp("data_hora_rejeicao");
+        return new RegistoRejeicaoView(
+                rs.getString("id_rejeicao"),
+                rs.getString("id_registo"),
+                rs.getString("id_lote"),
+                rs.getString("id_fonte"),
+                rs.getString("autoridade_id"),
+                rs.getString("fase_falha"),
+                rs.getString("codigo_regra"),
+                rs.getString("campo_afetado"),
+                rs.getString("motivo_tecnico"),
+                rs.getString("motivo_nao_tecnico"),
+                rs.getBoolean("origem_desconhecida"),
+                rs.getString("payload_original"),
+                ts != null ? ts.toInstant().toString() : ""
+        );
+    }
+}

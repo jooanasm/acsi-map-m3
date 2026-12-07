@@ -1,0 +1,25 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  application:
+    name: n2-validacao
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:${DB_URL:jdbc:postgresql://localhost:5432/map_db}}
+    username: ${SPRING_DATASOURCE_USERNAME:${DB_USER:map_user}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASS:map_password}}
+    driver-class-name: org.postgresql.Driver
+
+camel:
+  component:
+    kafka:
+      brokers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+map:
+  topics:
+    ingest-raw: map.ingest.raw
+    validated-canonical: map.validated.canonical
+    rejected: map.rejected
+    config-updated: map.config.updated
+  kafka:
+    listeners-enabled: true
