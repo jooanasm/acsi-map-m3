@@ -3,47 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAP — Acesso ao Painel de Qualidade</title>
+    <title>Minho Access Point — Acesso ao Portal</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-        .card { background: #fff; border-radius: 12px; box-shadow: 0 10px 25px rgba(15,23,42,.08); padding: 32px; width: 100%; max-width: 420px; }
-        h1 { margin: 0 0 6px; font-size: 1.4rem; color: #1e3a8a; }
-        p.sub { margin: 0 0 24px; color: #475569; font-size: .92rem; }
-        label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
-        input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; font-size: .95rem; }
-        button { width: 100%; padding: 11px; background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; font-weight: 600; font-size: .95rem; cursor: pointer; }
-        button:hover { background: #1e40af; }
-        .alert { background: #fee2e2; color: #991b1b; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; font-size: .88rem; }
-        .hints { margin-top: 22px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: .8rem; color: #475569; }
-        .hints code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #0f172a; }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .topbar {
+            background: #0f172a;
+            color: #f8fafc;
+            border-bottom: 3px solid #0f766e;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.98rem;
+            letter-spacing: -0.01em;
+        }
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: #0f766e;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+        .brand-region {
+            color: #94a3b8;
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+        .wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 32px 30px;
+            width: 100%;
+            max-width: 410px;
+        }
+        .card-header {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        h1 {
+            margin: 0 0 6px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+        }
+        p.sub {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+            color: #0f172a;
+            background: #ffffff;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+        button {
+            width: 100%;
+            padding: 10px 14px;
+            background: #0f766e;
+            color: #ffffff;
+            border: 1px solid #0f766e;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        button:hover {
+            background: #115e59;
+        }
+        .alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            font-size: 0.86rem;
+        }
+        details.creds {
+            margin-top: 22px;
+            padding-top: 14px;
+            border-top: 1px solid #f1f5f9;
+            font-size: 0.82rem;
+            color: #475569;
+        }
+        details.creds summary {
+            cursor: pointer;
+            color: #64748b;
+            font-weight: 500;
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        details.creds summary::-webkit-details-marker { display: none; }
+        details.creds summary::after {
+            content: "+";
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+        details.creds[open] summary::after {
+            content: "−";
+        }
+        .creds-list {
+            margin: 12px 0 0;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            list-style: none;
+        }
+        .creds-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 5px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .creds-list li:last-child { border-bottom: 0; }
+        .creds-role { color: #334155; font-weight: 500; }
+        .creds-list code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
     </style>
 </head>
 <body>
-<div class="card">
-    <h1>Minho Access Point (MAP)</h1>
-    <p class="sub">Painel de Qualidade de Dados e Auditoria (INT-05)</p>
-
-    <div class="alert" th:if="${erro}">
-        Credenciais invalidas. Verifique o email e a palavra-passe.
-    </div>
-
-    <form method="post" th:action="@{/login}">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" required placeholder="braga@map.pt">
-
-        <label for="password">Palavra-passe</label>
-        <input id="password" name="password" type="password" required placeholder="••••••••">
-
-        <button type="submit">Entrar</button>
-    </form>
-
-    <div class="hints">
-        <strong>Contas de demonstracao (REQ-SE01 / RES-O02):</strong><br>
-        • Autoridade A (Braga): <code>braga@map.pt</code> / <code>braga123</code><br>
-        • Autoridade B: <code>autoridadeb@map.pt</code> / <code>atb123</code><br>
-        • Pentagono Urbano (Global): <code>pentagono@map.pt</code> / <code>pentagono123</code><br>
-        • Administrador MAP: <code>admin@map.pt</code> / <code>admin123</code>
+<div class="topbar">
+    <div class="brand">
+        <span class="brand-mark">MAP</span>
+        <span>Minho Access Point</span>
+        <span class="brand-region">· Portal de Qualidade de Dados</span>
     </div>
 </div>
+
+<div class="wrap">
+    <div class="card">
+        <div class="card-header">
+            <h1>Iniciar Sessão</h1>
+            <p class="sub">Aceda ao painel de monitorização de qualidade e auditoria dos dados de mobilidade.</p>
+        </div>
+
+        <div class="alert" th:if="${erro}">
+            Credenciais inválidas. Verifique o endereço de email e a palavra-passe.
+        </div>
+
+        <form method="post" th:action="@{/login}">
+            <label for="email">Email institucional</label>
+            <input id="email" name="email" type="email" required autocomplete="username" placeholder="tecnico@map.pt">
+
+            <label for="password">Palavra-passe</label>
+            <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Introduza a palavra-passe">
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <details class="creds">
+            <summary>Credenciais de acesso</summary>
+            <ul class="creds-list">
+                <li>
+                    <span class="creds-role">Autoridade Braga</span>
+                    <span><code>braga@map.pt</code> / <code>braga123</code></span>
+                </li>
+                <li>
+                    <span class="creds-role">Autoridade B</span>
+                    <span><code>autoridadeb@map.pt</code> / <code>atb123</code></span>
+                </li>
+                <li>
+                    <span class="creds-role">Pentágono Urbano</span>
+                    <span><code>pentagono@map.pt</code> / <code>pentagono123</code></span>
+                </li>
+                <li>
+                    <span class="creds-role">Administrador</span>
+                    <span><code>admin@map.pt</code> / <code>admin123</code></span>
+                </li>
+            </ul>
+        </details>
+    </div>
+</div>
+
+<footer>Minho Access Point · Pentágono Urbano</footer>
 </body>
 </html>
