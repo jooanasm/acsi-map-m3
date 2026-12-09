@@ -453,170 +453,47 @@
             padding: 16px 20px;
             background: #FAFCFD;
         }
-        .comparator-grid-visual {
-            grid-template-columns: 0.88fr auto 1.72fr auto 0.88fr;
-            gap: 10px;
-            align-items: stretch;
-        }
-        .comparator-grid.is-hidden {
+        .comparator-grid.is-hidden,
+        .visual-panel.is-hidden {
             display: none;
         }
-        .flow-arrow {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #078CA9;
-            padding: 0 2px;
-        }
-        .flow-arrow-circle {
-            width: 28px;
-            height: 28px;
-            border-radius: 999px;
-            background: #E6F8FC;
-            border: 1px solid #A5E8F7;
-            color: #078CA9;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            font-weight: 800;
-        }
 
-        /* Visual (Human) Mode Cards */
-        .comp-col-visual {
-            height: auto;
-            min-height: 280px;
-        }
-        .visual-body {
-            padding: 14px 16px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .kv-list {
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-        .kv-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 10px;
-            padding: 7px 0;
-            border-bottom: 1px solid #F1F5F9;
-            font-size: 0.81rem;
-        }
-        .kv-row:first-child { padding-top: 2px; }
-        .kv-row:last-child { border-bottom: 0; padding-bottom: 2px; }
-        .kv-key {
-            color: #64748B;
-            font-weight: 600;
-            font-size: 0.76rem;
-            white-space: nowrap;
-        }
-        .kv-val {
-            color: #0F172A;
-            font-weight: 600;
-            text-align: right;
-            word-break: break-word;
-        }
-        .kv-val.mono-val {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.78rem;
-            color: #0B4F5C;
-        }
-        .kv-val.missing-val {
-            color: #DC2626;
-            font-style: italic;
-        }
-
-        /* Field-by-field transformation mapping table inside Column 2 */
-        .map-table-wrap {
-            border: 1px solid #E2E8F0;
-            border-radius: 9px;
-            overflow-x: auto;
+        /* Full-width Clean Visual Mode */
+        .visual-panel {
             background: #FFFFFF;
         }
-        table.map-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.77rem;
-        }
-        table.map-table th {
-            padding: 7px 10px;
-            background: #F8FAFC;
-            border-top: 0;
+        .status-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 14px 20px;
+            background: #FAFCFD;
             border-bottom: 1px solid #E2E8F0;
-            color: #64748B;
-            font-size: 0.67rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            white-space: nowrap;
         }
-        table.map-table td {
-            padding: 7px 10px;
-            border-bottom: 1px solid #F1F5F9;
-            color: #1E293B;
-            vertical-align: middle;
-        }
-        table.map-table tr:last-child td { border-bottom: 0; }
-        table.map-table th:first-child, table.map-table td:first-child { padding-left: 11px; }
-        table.map-table th:last-child, table.map-table td:last-child { padding-right: 11px; }
-        table.map-table tr.map-row-err td {
-            background: #FEF2F2;
-            color: #991B1B;
-        }
-        .map-field {
-            font-weight: 700;
-            color: #0B4F5C;
-            white-space: nowrap;
-        }
-        .map-row-err .map-field { color: #DC2626; }
-        .map-code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.73rem;
-            color: #334155;
-            word-break: break-word;
-        }
-        .map-code-canon {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.73rem;
-            color: #078CA9;
-            font-weight: 600;
-            word-break: break-word;
-        }
-        .map-code-nap {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.72rem;
-            color: #0B4F5C;
-            word-break: break-word;
-        }
-        .map-row-err .map-code,
-        .map-row-err .map-code-canon,
-        .map-row-err .map-code-nap {
-            color: #DC2626;
-        }
-
-        /* Compact 3-filter chips + rejection callout below mapping table */
         .val-chips-row {
             display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .chip-arrow {
+            color: #53D1EC;
+            font-weight: 800;
+            font-size: 0.9rem;
+            user-select: none;
         }
         .val-chip {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 999px;
-            font-size: 0.74rem;
+            font-size: 0.77rem;
             font-weight: 700;
             border: 1px solid transparent;
+            white-space: nowrap;
         }
         .vc-ok {
             background: #E6F8FC;
@@ -633,111 +510,131 @@
             border-color: #CBD5E1;
             color: #64748B;
         }
-
-        .rej-callout {
-            padding: 10px 12px;
-            border-radius: 9px;
-            background: #FEF2F2;
-            border: 1px solid #FECACA;
-            border-left: 3px solid #DC2626;
-            font-size: 0.78rem;
-            color: #991B1B;
-            line-height: 1.45;
-        }
-        .rej-callout-head {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-wrap: wrap;
-            margin-bottom: 4px;
-            font-weight: 700;
-        }
-        .rej-callout-tech {
-            margin-top: 5px;
-            padding: 4px 7px;
-            border-radius: 6px;
-            background: rgba(220, 38, 38, 0.08);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.71rem;
-            color: #B91C1C;
-            word-break: break-word;
-        }
-
-        /* Outcome Box in Column 3 */
-        .outcome-box {
-            flex: 1;
-            border-radius: 10px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 14px;
-        }
-        .outcome-valid {
-            background: #F0FAFC;
-            border: 1px solid #A5E8F7;
-            border-left: 4px solid #078CA9;
-        }
-        .outcome-rejected {
-            background: #FEF2F2;
-            border: 1px solid #FECACA;
-            border-left: 4px solid #DC2626;
-        }
-        .outcome-head {
-            display: flex;
-            align-items: flex-start;
-            gap: 11px;
-        }
-        .outcome-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 999px;
+        .decision-pill {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.79rem;
+            font-weight: 700;
+            white-space: nowrap;
         }
-        .outcome-valid .outcome-icon {
+        .decision-ok {
             background: #078CA9;
             color: #FFFFFF;
         }
-        .outcome-rejected .outcome-icon {
-            background: #DC2626;
-            color: #FFFFFF;
+        .decision-err {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #DC2626;
         }
-        .outcome-icon svg { width: 17px; height: 17px; }
-        .outcome-title {
-            margin: 0;
-            font-size: 0.94rem;
-            font-weight: 700;
-            line-height: 1.25;
-        }
-        .outcome-valid .outcome-title { color: #0B4F5C; }
-        .outcome-rejected .outcome-title { color: #991B1B; }
-        .outcome-text {
-            margin: 5px 0 0;
-            font-size: 0.8rem;
-            line-height: 1.45;
-        }
-        .outcome-valid .outcome-text { color: #334155; }
-        .outcome-rejected .outcome-text { color: #7F1D1D; }
-        .outcome-meta {
+
+        .rej-bar {
             display: flex;
-            flex-direction: column;
-            gap: 6px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(15, 23, 42, 0.08);
-            font-size: 0.79rem;
-        }
-        .outcome-meta-row {
-            display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 11px 20px;
+            background: #FEF2F2;
+            border-bottom: 1px solid #FECACA;
+            border-left: 4px solid #DC2626;
+            font-size: 0.82rem;
+            color: #991B1B;
+            line-height: 1.4;
         }
-        .outcome-meta-label { color: #64748B; font-weight: 600; }
-        .outcome-meta-val { color: #0B4F5C; font-weight: 700; }
-        .outcome-rejected .outcome-meta-val { color: #991B1B; }
+        .rej-bar-field {
+            font-weight: 700;
+            color: #DC2626;
+            white-space: nowrap;
+        }
+        .rej-bar-tech {
+            margin-left: auto;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(220, 38, 38, 0.08);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.74rem;
+            color: #B91C1C;
+        }
+
+        /* Full-width Spacious Transformation Table */
+        table.map-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+        table.map-table th {
+            padding: 11px 16px;
+            background: #F8FAFC;
+            border-top: 0;
+            border-bottom: 1px solid #E2E8F0;
+            color: #64748B;
+            font-size: 0.71rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+        table.map-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #F1F5F9;
+            color: #1E293B;
+            vertical-align: middle;
+        }
+        table.map-table tbody tr:last-child td { border-bottom: 0; }
+        table.map-table th:first-child, table.map-table td:first-child { padding-left: 20px; width: 14%; }
+        table.map-table th:nth-child(2), table.map-table td:nth-child(2) { width: 27%; }
+        table.map-table th:nth-child(3), table.map-table td:nth-child(3) { width: 28%; }
+        table.map-table th:last-child, table.map-table td:last-child { padding-right: 20px; width: 31%; }
+        table.map-table tr.map-row-err td {
+            background: #FEF2F2;
+            color: #991B1B;
+        }
+        .map-field {
+            font-weight: 700;
+            color: #0B4F5C;
+            white-space: nowrap;
+        }
+        .map-row-err .map-field { color: #DC2626; }
+        .map-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.8rem;
+            color: #334155;
+        }
+        .map-code-canon {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.8rem;
+            color: #078CA9;
+            font-weight: 600;
+        }
+        .map-code-nap {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.79rem;
+            color: #0B4F5C;
+            white-space: normal;
+        }
+        .map-row-err .map-code,
+        .map-row-err .map-code-canon {
+            color: #DC2626;
+        }
+        .pill-retido {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            color: #64748B;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+        .map-row-err .pill-retido {
+            background: #FEE2E2;
+            border-color: #FECACA;
+            color: #DC2626;
+        }
         .comp-col {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
@@ -1006,9 +903,7 @@
         @media (max-width: 1180px) {
             .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .step-arrow { display: none; }
-            .comparator-grid,
-            .comparator-grid-visual { grid-template-columns: 1fr; }
-            .flow-arrow { display: none; }
+            .comparator-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 900px) {
             .app-shell { flex-direction: column; }
@@ -1240,163 +1135,45 @@
                     Ainda não existem registos processados. Utilize o botão acima para ingerir amostras reais do MAP.
                 </p>
 
-                <!-- MODO VISUAL (por defeito) -->
-                <div class="comparator-grid comparator-grid-visual" id="modoVisualGrid" th:if="${selecionado != null}">
-                    <!-- Coluna 1: Entrada (Origem) -->
-                    <div class="comp-col comp-col-visual">
-                        <div class="comp-col-head">
-                            <h3 class="comp-col-title">1. Entrada (Origem)</h3>
-                            <span class="badge"
-                                  id="visFormatoBadge"
-                                  th:classappend="${selecionado.formatoEntrada == 'JSON' ? 'b-json' : (selecionado.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
-                                  th:text="${selecionado.formatoEntrada}">CSV</span>
+                <!-- MODO VISUAL (por defeito): Layout limpo a 100% da largura -->
+                <div class="visual-panel" id="modoVisualGrid" th:if="${selecionado != null}">
+                    <!-- Faixa 1: Estado da Validação & Decisão -->
+                    <div class="status-strip">
+                        <div class="val-chips-row">
+                            <span id="visChipF1" class="val-chip vc-ok">✓ Normalização</span>
+                            <span class="chip-arrow" aria-hidden="true">→</span>
+                            <span id="visChipF2" class="val-chip vc-ok">✓ Sintática</span>
+                            <span class="chip-arrow" aria-hidden="true">→</span>
+                            <span id="visChipF3" class="val-chip vc-ok">✓ Semântica</span>
                         </div>
-                        <div class="visual-body">
-                            <dl class="kv-list">
-                                <div class="kv-row">
-                                    <dt class="kv-key">Formato</dt>
-                                    <dd class="kv-val" id="visFormato" th:text="${selecionado.formatoEntrada}">CSV</dd>
-                                </div>
-                                <div class="kv-row">
-                                    <dt class="kv-key">Autoridade</dt>
-                                    <dd class="kv-val" id="visAutoridade" th:text="${selecionado.autoridadeId}">AT-BRAGA</dd>
-                                </div>
-                                <div class="kv-row">
-                                    <dt class="kv-key">Linha</dt>
-                                    <dd class="kv-val mono-val" id="visLinha" th:text="${selecionado.linhaId != null ? selecionado.linhaId : '—'}">—</dd>
-                                </div>
-                                <div class="kv-row">
-                                    <dt class="kv-key">Viagem / Veículo</dt>
-                                    <dd class="kv-val mono-val" id="visViagem">—</dd>
-                                </div>
-                                <div class="kv-row">
-                                    <dt class="kv-key">Horário</dt>
-                                    <dd class="kv-val mono-val" id="visHorario">—</dd>
-                                </div>
-                                <div class="kv-row">
-                                    <dt class="kv-key">Coordenadas</dt>
-                                    <dd class="kv-val mono-val" id="visCoords">—</dd>
-                                </div>
-                            </dl>
-                        </div>
+                        <span id="visDecisionPill"
+                              class="decision-pill"
+                              th:classappend="${selecionado.estado == 'VALIDO' ? 'decision-ok' : 'decision-err'}"
+                              th:text="${selecionado.estado == 'VALIDO' ? ('✓ Aprovado para o NAP · ' + (selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'NeTEx 1.0-min')) : '✕ Bloqueado pelo Quality Gate (0 fugas)'}">✓ Aprovado para o NAP</span>
                     </div>
 
-                    <div class="flow-arrow" aria-hidden="true">
-                        <span class="flow-arrow-circle">→</span>
+                    <!-- Barra de alerta (apenas quando REJEITADO) -->
+                    <div class="rej-bar" id="visRejCallout"
+                         th:style="${selecionado.estado == 'VALIDO' ? 'display:none;' : ''}">
+                        <span class="badge b-err" id="visRejCalloutRegra" th:text="${selecionado.codigoRegra != null ? selecionado.codigoRegra : 'ERRO'}">VAL-SEM-001</span>
+                        <span class="rej-bar-field" id="visRejCalloutCampo">Campo afetado</span>
+                        <span id="visRejCalloutMotivo" th:text="${selecionado.motivoNaoTecnico}">Explicação da rejeição</span>
+                        <span class="rej-bar-tech" id="visRejCalloutTech" style="display:none;"></span>
                     </div>
 
-                    <!-- Coluna 2: Uniformização & Validação (P2) -->
-                    <div class="comp-col comp-col-visual">
-                        <div class="comp-col-head">
-                            <h3 class="comp-col-title">2. Uniformização &amp; Validação (P2)</h3>
-                            <span class="badge b-neutral">Mapeamento Campo a Campo</span>
-                        </div>
-                        <div class="visual-body">
-                            <div class="map-table-wrap">
-                                <table class="map-table" aria-label="Transformação campo a campo">
-                                    <thead>
-                                    <tr>
-                                        <th>Campo</th>
-                                        <th id="mapColOrigemHead">Origem (CSV / JSON)</th>
-                                        <th>Modelo Canónico (P2)</th>
-                                        <th id="mapColNapHead">Norma NAP (NeTEx)</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody id="mapTableBody"></tbody>
-                                </table>
-                            </div>
-
-                            <div class="val-chips-row">
-                                <span id="visChipF1" class="val-chip vc-ok">✓ Normalização</span>
-                                <span id="visChipF2" class="val-chip vc-ok">✓ Sintática</span>
-                                <span id="visChipF3" class="val-chip vc-ok">✓ Semântica</span>
-                            </div>
-
-                            <div class="rej-callout" id="visRejCallout" style="display:none;">
-                                <div class="rej-callout-head">
-                                    <span class="badge b-err" id="visRejCalloutRegra">VAL-SEM-001</span>
-                                    <span id="visRejCalloutCampo">Campo afetado</span>
-                                </div>
-                                <div id="visRejCalloutMotivo">Explicação da rejeição</div>
-                                <div class="rej-callout-tech" id="visRejCalloutTech" style="display:none;"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flow-arrow" aria-hidden="true">
-                        <span class="flow-arrow-circle">→</span>
-                    </div>
-
-                    <!-- Coluna 3: Saída (P3 — NAP) -->
-                    <div class="comp-col comp-col-visual">
-                        <div class="comp-col-head">
-                            <h3 class="comp-col-title">3. Saída (NAP)</h3>
-                            <span class="badge"
-                                  id="visFormatoNap"
-                                  th:classappend="${selecionado.formatoNap == 'RETIDO' ? 'b-err' : 'b-nap'}"
-                                  th:text="${selecionado.formatoNap == 'NETEX' ? 'NeTEx 1.0-min' : (selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO')}">NeTEx 1.0-min</span>
-                        </div>
-                        <div class="visual-body">
-                            <!-- Card Aprovado -->
-                            <div class="outcome-box outcome-valid" id="visOutcomeValid"
-                                 th:style="${selecionado.estado == 'VALIDO' ? '' : 'display:none;'}">
-                                <div class="outcome-head">
-                                    <span class="outcome-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                                            <polyline points="9 12 11 14 15 10"/>
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <h4 class="outcome-title">Aprovado para o NAP</h4>
-                                        <p class="outcome-text">Uniformizado e validado com sucesso para exportação europeia.</p>
-                                    </div>
-                                </div>
-                                <div class="outcome-meta">
-                                    <div class="outcome-meta-row">
-                                        <span class="outcome-meta-label">Norma europeia</span>
-                                        <span class="outcome-meta-val" id="visNapNorma"
-                                              th:text="${selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'NeTEx 1.0-min'}">NeTEx 1.0-min</span>
-                                    </div>
-                                    <div class="outcome-meta-row">
-                                        <span class="outcome-meta-label">Estado de envio</span>
-                                        <span class="outcome-meta-val" id="visNapEstado"
-                                              th:text="${selecionado.estadoExportacaoNap == 'CONFIRMADO' ? 'Confirmado no NAP' : 'Pronto / em agregação'}">Confirmado no NAP</span>
-                                    </div>
-                                    <div class="outcome-meta-row">
-                                        <span class="outcome-meta-label">Destino</span>
-                                        <span class="outcome-meta-val">NAP / IMT</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card Bloqueado pelo Quality Gate -->
-                            <div class="outcome-box outcome-rejected" id="visOutcomeRejected"
-                                 th:style="${selecionado.estado == 'VALIDO' ? 'display:none;' : ''}">
-                                <div class="outcome-head">
-                                    <span class="outcome-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                            <circle cx="12" cy="12" r="9"/>
-                                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <h4 class="outcome-title">Bloqueado pelo Quality Gate (Zero Fugas)</h4>
-                                        <p class="outcome-text">Este registo não foi enviado para o NAP e ficou retido no Painel de Qualidade para correção na origem.</p>
-                                    </div>
-                                </div>
-                                <div class="outcome-meta">
-                                    <div class="outcome-meta-row">
-                                        <span class="outcome-meta-label">Regra violada</span>
-                                        <span class="outcome-meta-val" id="visRejRegra" th:text="${selecionado.codigoRegra != null ? selecionado.codigoRegra : '—'}">—</span>
-                                    </div>
-                                    <div class="outcome-meta-row">
-                                        <span class="outcome-meta-label">Exportação NAP</span>
-                                        <span class="outcome-meta-val">Bloqueada (0 fugas)</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <!-- Faixa 2: Tabela Única de Transformação (100% da largura) -->
+                    <div class="table-wrap">
+                        <table class="map-table" aria-label="Transformação campo a campo">
+                            <thead>
+                            <tr>
+                                <th>Campo</th>
+                                <th id="mapColOrigemHead">1. Entrada (Origem)</th>
+                                <th>2. Modelo Canónico (P2)</th>
+                                <th id="mapColNapHead">3. Saída NAP</th>
+                            </tr>
+                            </thead>
+                            <tbody id="mapTableBody"></tbody>
+                        </table>
                     </div>
                 </div>
 
@@ -1603,19 +1380,7 @@
         var codeNap = document.getElementById('codeNap');
 
         // Visual Mode Elements
-        var visFormatoBadge = document.getElementById('visFormatoBadge');
-        var visFormato = document.getElementById('visFormato');
-        var visAutoridade = document.getElementById('visAutoridade');
-        var visLinha = document.getElementById('visLinha');
-        var visViagem = document.getElementById('visViagem');
-        var visHorario = document.getElementById('visHorario');
-        var visCoords = document.getElementById('visCoords');
-        var visFormatoNap = document.getElementById('visFormatoNap');
-        var visOutcomeValid = document.getElementById('visOutcomeValid');
-        var visOutcomeRejected = document.getElementById('visOutcomeRejected');
-        var visNapNorma = document.getElementById('visNapNorma');
-        var visNapEstado = document.getElementById('visNapEstado');
-        var visRejRegra = document.getElementById('visRejRegra');
+        var visDecisionPill = document.getElementById('visDecisionPill');
         var mapColOrigemHead = document.getElementById('mapColOrigemHead');
         var mapColNapHead = document.getElementById('mapColNapHead');
         var mapTableBody = document.getElementById('mapTableBody');
@@ -1746,15 +1511,15 @@
             var ehValido = item.estado === 'VALIDO';
             var isRt = origem.isTempoReal || item.formatoNap === 'SIRI';
 
-            if (mapColOrigemHead) mapColOrigemHead.textContent = 'Origem (' + formato + ')';
+            if (mapColOrigemHead) mapColOrigemHead.textContent = '1. Entrada (Origem · ' + formato + ')';
             if (mapColNapHead) {
                 mapColNapHead.textContent = !ehValido
-                    ? 'Norma NAP (Retido)'
-                    : (isRt ? 'Norma NAP (SIRI)' : 'Norma NAP (NeTEx)');
+                    ? '3. Saída NAP (Retido)'
+                    : (isRt ? '3. Saída NAP (SIRI 2.0-min)' : '3. Saída NAP (NeTEx 1.0-min)');
             }
 
             var linhasMap = [];
-            var linhaTxt = origem.linha && String(origem.linha).trim() !== '' ? origem.linha : '(vazio)';
+            var linhaTxt = origem.linha && String(origem.linha).trim() !== '' ? origem.linha : '(em falta)';
             var viagemTxt = origem.viagem || '—';
             var coordsTxt = origem.coords || '—';
 
@@ -1763,14 +1528,14 @@
                     campo: 'Linha',
                     orig: 'linhaId: ' + linhaTxt,
                     canon: 'linhaId: "' + linhaTxt + '"',
-                    nap: ehValido ? '<LineRef>' + linhaTxt + '</LineRef>' : 'Bloqueado',
+                    nap: ehValido ? '<LineRef>' + linhaTxt + '</LineRef>' : null,
                     erro: !ehValido && campoAfetado === 'linhaId'
                 });
                 linhasMap.push({
                     campo: 'Veículo',
                     orig: 'idVeiculo: ' + viagemTxt,
                     canon: 'idVeiculo: "' + viagemTxt + '"',
-                    nap: ehValido ? '<VehicleRef>' + viagemTxt + '</VehicleRef>' : 'Bloqueado',
+                    nap: ehValido ? '<VehicleRef>' + viagemTxt + '</VehicleRef>' : null,
                     erro: !ehValido && campoAfetado === 'idVeiculo'
                 });
                 var velTxt = origem.velocidade != null ? (origem.velocidade + ' km/h') : '—';
@@ -1778,52 +1543,52 @@
                     campo: 'Velocidade',
                     orig: 'velocidadeKmh: ' + velTxt,
                     canon: 'velocidadeKmh: ' + (origem.velocidade != null ? origem.velocidade : 'null'),
-                    nap: ehValido ? '<VelocityKmh>' + (origem.velocidade != null ? origem.velocidade : 0) + '</VelocityKmh>' : 'Bloqueado',
+                    nap: ehValido ? '<VelocityKmh>' + (origem.velocidade != null ? origem.velocidade : 0) + '</VelocityKmh>' : null,
                     erro: !ehValido && campoAfetado === 'velocidadeKmh'
                 });
                 linhasMap.push({
                     campo: 'Coordenadas',
                     orig: coordsTxt,
-                    canon: 'lat/lon: ' + coordsTxt,
-                    nap: ehValido ? '<VehicleLocation>' : 'Bloqueado',
+                    canon: 'latitude, longitude: ' + coordsTxt,
+                    nap: ehValido ? '<VehicleLocation>' + coordsTxt + '</VehicleLocation>' : null,
                     erro: !ehValido && (campoAfetado === 'latitude' || campoAfetado === 'longitude')
                 });
             } else {
                 linhasMap.push({
                     campo: 'Linha',
-                    orig: (ehJson ? 'codigoLinha: ' : 'col[1]: ') + linhaTxt,
+                    orig: (ehJson ? 'codigoLinha: ' : 'CSV col[1]: ') + linhaTxt,
                     canon: 'linhaId: "' + linhaTxt + '"',
-                    nap: ehValido ? '<LineRef>' + linhaTxt + '</LineRef>' : 'Bloqueado',
+                    nap: ehValido ? '<LineRef>' + linhaTxt + '</LineRef>' : null,
                     erro: !ehValido && campoAfetado === 'linhaId'
                 });
                 linhasMap.push({
                     campo: 'Viagem',
-                    orig: (ehJson ? 'codigoViagem: ' : 'col[2]: ') + viagemTxt,
+                    orig: (ehJson ? 'codigoViagem: ' : 'CSV col[2]: ') + viagemTxt,
                     canon: 'viagemId: "' + viagemTxt + '"',
-                    nap: ehValido ? '<ServiceJourneyRef>' + viagemTxt + '</ServiceJourneyRef>' : 'Bloqueado',
+                    nap: ehValido ? '<ServiceJourneyRef>' + viagemTxt + '</ServiceJourneyRef>' : null,
                     erro: !ehValido && (campoAfetado === 'viagemId' || campoAfetado === 'paragemId')
                 });
                 var horTxt = origem.horario || '—';
                 linhasMap.push({
                     campo: 'Horário',
-                    orig: (ehJson ? 'partida/chegada: ' : 'col[4..5]: ') + horTxt,
-                    canon: 'horaPartida → horaChegada',
-                    nap: ehValido ? '<DepartureTime> / <ArrivalTime>' : 'Bloqueado',
+                    orig: (ehJson ? 'partida → chegada: ' : 'CSV col[4..5]: ') + horTxt,
+                    canon: 'horaPartida → horaChegada: ' + horTxt,
+                    nap: ehValido ? '<DepartureTime>' + (origem.partida || '—') + '</DepartureTime> <ArrivalTime>' + (origem.chegada || '—') + '</ArrivalTime>' : null,
                     erro: !ehValido && (campoAfetado === 'horaPartida' || campoAfetado === 'horaChegada')
                 });
                 linhasMap.push({
                     campo: 'Coordenadas',
-                    orig: (ehJson ? 'lat, lon: ' : 'col[6..7]: ') + coordsTxt,
-                    canon: 'latitude, longitude',
-                    nap: ehValido ? '<Location>' + coordsTxt + '</Location>' : 'Bloqueado',
+                    orig: (ehJson ? 'lat, lon: ' : 'CSV col[6..7]: ') + coordsTxt,
+                    canon: 'latitude, longitude: ' + coordsTxt,
+                    nap: ehValido ? '<Location>' + coordsTxt + '</Location>' : null,
                     erro: !ehValido && (campoAfetado === 'latitude' || campoAfetado === 'longitude')
                 });
                 if (origem.paragem) {
                     linhasMap.push({
                         campo: 'Paragem',
-                        orig: (ehJson ? 'codigoParagem: ' : 'col[3]: ') + origem.paragem,
+                        orig: (ehJson ? 'codigoParagem: ' : 'CSV col[3]: ') + origem.paragem,
                         canon: 'paragemId: "' + origem.paragem + '"',
-                        nap: ehValido ? '<ScheduledStopPoint id="' + origem.paragem + '">' : 'Bloqueado',
+                        nap: ehValido ? '<ScheduledStopPoint id="' + origem.paragem + '">' : null,
                         erro: !ehValido && campoAfetado === 'paragemId'
                     });
                 }
@@ -1847,8 +1612,15 @@
                 tdCanon.textContent = row.canon;
 
                 var tdNap = document.createElement('td');
-                tdNap.className = 'map-code-nap';
-                tdNap.textContent = row.nap;
+                if (row.nap !== null) {
+                    tdNap.className = 'map-code-nap';
+                    tdNap.textContent = row.nap;
+                } else {
+                    var pill = document.createElement('span');
+                    pill.className = 'pill-retido';
+                    pill.textContent = row.erro ? 'Retido (erro)' : 'Retido';
+                    tdNap.appendChild(pill);
+                }
 
                 tr.appendChild(tdField);
                 tr.appendChild(tdOrig);
@@ -1894,35 +1666,30 @@
             }
             if (compLote) compLote.textContent = lote;
 
-            // --- MODO VISUAL (Humano) ---
+            // --- MODO VISUAL (Layout limpo a 100% da largura) ---
             var origem = extrairCamposOrigem(item);
             var diag = estado !== 'VALIDO' ? safeJsonParse(item.payloadCanonico) : null;
             var campoAfetado = diag && diag.campoAfetado ? diag.campoAfetado : null;
             var motivoClaro = item.motivoNaoTecnico || (diag && diag.motivoNaoTecnico) || 'Regra de qualidade violada.';
             var motivoTec = diag && diag.motivoTecnico ? diag.motivoTecnico : '';
 
-            if (visFormatoBadge) { visFormatoBadge.className = formatoBadgeClass; visFormatoBadge.textContent = formato; }
-            if (visFormato) {
-                var fluxoTxt = origem.isTempoReal ? 'Tempo Real' : 'Estático';
-                visFormato.textContent = formato + ' (' + fluxoTxt + ')';
-            }
-            if (visAutoridade) visAutoridade.textContent = autoridade;
-            setKv(visLinha, origem.linha, estado !== 'VALIDO' && campoAfetado === 'linhaId');
-            setKv(visViagem, origem.viagem + (origem.isTempoReal && origem.velocidade != null ? (' (' + origem.velocidade + ' km/h)') : ''), false);
-            setKv(visHorario, origem.horario, false);
-            setKv(visCoords, origem.coords, false);
-
-            // Coluna 2: Tabela campo-a-campo + 3 chips compactos + callout só se rejeitado
-            renderTabelaMapeamento(item, origem, campoAfetado);
             atualizarChipValidacao(visChipF1, 'Normalização', f1, true);
             atualizarChipValidacao(visChipF2, 'Sintática', f2, f1);
             atualizarChipValidacao(visChipF3, 'Semântica', f3, f2);
+
+            if (visDecisionPill) {
+                var ehValido = estado === 'VALIDO';
+                visDecisionPill.className = 'decision-pill ' + (ehValido ? 'decision-ok' : 'decision-err');
+                visDecisionPill.textContent = ehValido
+                    ? ('✓ Aprovado para o NAP · ' + napBadgeText)
+                    : '✕ Bloqueado pelo Quality Gate (0 fugas)';
+            }
 
             if (visRejCallout) {
                 if (estado !== 'VALIDO') {
                     visRejCallout.style.display = '';
                     if (visRejCalloutRegra) visRejCalloutRegra.textContent = item.codigoRegra || 'ERRO';
-                    if (visRejCalloutCampo) visRejCalloutCampo.textContent = campoAfetado && campoAfetado !== '—' ? ('Campo: ' + campoAfetado) : 'Rejeição na validação';
+                    if (visRejCalloutCampo) visRejCalloutCampo.textContent = campoAfetado && campoAfetado !== '—' ? ('Campo: ' + campoAfetado) : 'Rejeição';
                     if (visRejCalloutMotivo) visRejCalloutMotivo.textContent = motivoClaro;
                     if (visRejCalloutTech) {
                         if (motivoTec) {
@@ -1937,22 +1704,7 @@
                 }
             }
 
-            // Coluna 3: Decisão & Saída
-            if (visFormatoNap) { visFormatoNap.className = napBadgeClass; visFormatoNap.textContent = napBadgeText; }
-            if (visOutcomeValid && visOutcomeRejected) {
-                var ehValido = estado === 'VALIDO';
-                visOutcomeValid.style.display = ehValido ? '' : 'none';
-                visOutcomeRejected.style.display = ehValido ? 'none' : '';
-            }
-            if (visNapNorma) {
-                visNapNorma.textContent = formatoNap === 'SIRI' ? 'SIRI 2.0-min' : 'NeTEx 1.0-min';
-            }
-            if (visNapEstado) {
-                visNapEstado.textContent = estadoNap === 'CONFIRMADO' ? 'Confirmado no NAP' : 'Pronto / em agregação';
-            }
-            if (visRejRegra) {
-                visRejRegra.textContent = item.codigoRegra || '—';
-            }
+            renderTabelaMapeamento(item, origem, campoAfetado);
 
             // --- MODO CÓDIGO TÉCNICO ---
             if (compFormatoEntrada) { compFormatoEntrada.className = formatoBadgeClass; compFormatoEntrada.textContent = formato; }
