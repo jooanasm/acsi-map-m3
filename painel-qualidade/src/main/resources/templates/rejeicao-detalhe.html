@@ -85,7 +85,7 @@
             align-items: center;
             gap: 10px;
             padding: 10px 12px;
-            border-radius: 9px;
+            border-radius: 8px;
             border-left: 3px solid transparent;
             color: #E2E8F0;
             text-decoration: none;
@@ -131,12 +131,11 @@
         .user-meta { min-width: 0; flex: 1; }
         .user-name {
             display: block;
-            font-size: 0.83rem;
+            font-size: 13px;
             font-weight: 600;
             color: #FFFFFF;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
+            word-break: break-word;
             line-height: 1.3;
         }
         .scope-badge {
@@ -456,12 +455,12 @@
 
     <main class="main-content">
         <div class="container">
-            <a th:href="@{/painel}" class="back-link">
+            <a th:href="@{/painel#resumo}" class="back-link">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="19" y1="12" x2="5" y2="12"/>
                     <polyline points="12 19 5 12 12 5"/>
                 </svg>
-                <span>Voltar ao painel</span>
+                <span>Voltar ao Resumo</span>
             </a>
 
             <div class="card">

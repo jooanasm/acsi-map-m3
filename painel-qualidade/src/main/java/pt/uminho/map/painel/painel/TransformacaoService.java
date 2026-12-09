@@ -412,7 +412,7 @@ public class TransformacaoService {
             String codRegra = rs.getString("codigo_regra");
             String campo = rs.getString("campo_afetado");
             String motivoTec = rs.getString("motivo_tecnico");
-            String motivoClaro = rs.getString("motivo_nao_tecnico");
+            String motivoClaro = RepositorioPainel.normalizarMotivoPt(rs.getString("motivo_nao_tecnico"));
             String payloadOrig = rs.getString("payload_original");
             Timestamp tsRej = rs.getTimestamp("data_hora_rejeicao");
             String tsStr = tsRej != null ? tsRej.toInstant().toString() : "";
@@ -423,7 +423,7 @@ public class TransformacaoService {
 
             String bruto = (payloadOrig != null && !payloadOrig.isBlank())
                     ? formatarJsonSePossivel(payloadOrig)
-                    : "// Payload original indisponivel (rejeicao ao nivel do lote)";
+                    : "// Payload original indisponível (rejeição ao nível do lote)";
 
             Map<String, Object> diag = new LinkedHashMap<>();
             diag.put("estadoValidacao", "REJEITADO");
@@ -436,9 +436,9 @@ public class TransformacaoService {
 
             String napRetido = """
                     <!-- QUALITY GATE (P2 -> P3) -->
-                    <!-- Registo RETIDO em registos_rejeitados: nao exportado para o NAP -->
+                    <!-- Registo RETIDO em registos_rejeitados: não exportado para o NAP -->
                     <!-- Regra violada: %s (%s) -->
-                    <!-- Explicacao: %s -->""".formatted(codRegra, fase, motivoClaro);
+                    <!-- Explicação: %s -->""".formatted(codRegra, fase, motivoClaro);
 
             return new RegistoTransformacaoView(
                     idRej, idLote, aut, "ESTATICO", formatoEntrada, "REJEITADO",

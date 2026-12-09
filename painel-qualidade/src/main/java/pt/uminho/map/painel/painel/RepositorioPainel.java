@@ -330,10 +330,34 @@ public class RepositorioPainel {
                 rs.getString("codigo_regra"),
                 rs.getString("campo_afetado"),
                 rs.getString("motivo_tecnico"),
-                rs.getString("motivo_nao_tecnico"),
+                normalizarMotivoPt(rs.getString("motivo_nao_tecnico")),
                 rs.getBoolean("origem_desconhecida"),
                 rs.getString("payload_original"),
                 ts != null ? ts.toInstant().toString() : ""
         );
+    }
+
+    public static String normalizarMotivoPt(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return texto;
+        }
+        return texto
+                .replace("nao esta", "não está")
+                .replace("nao possui", "não possui")
+                .replace("Nao foi possivel", "Não foi possível")
+                .replace("nao cumpriu", "não cumpriu")
+                .replace("ilegivel", "ilegível")
+                .replace("obrigatorios", "obrigatórios")
+                .replace("e invalido", "é inválido")
+                .replace("geograficas", "geográficas")
+                .replace("geografica", "geográfica")
+                .replace("validas", "válidas")
+                .replace("valida", "válida")
+                .replace("veiculo", "veículo")
+                .replace("e anterior ou igual a hora", "é anterior ou igual à hora")
+                .replace("estao fora da area", "estão fora da área")
+                .replace("plausivel", "plausível")
+                .replace("transporte publico", "transporte público")
+                .replace("e incoerente face ao relogio de referencia", "é incoerente face ao relógio de referência");
     }
 }

@@ -89,7 +89,7 @@
             align-items: center;
             gap: 10px;
             padding: 10px 12px;
-            border-radius: 9px;
+            border-radius: 8px;
             border-left: 3px solid transparent;
             color: #E2E8F0;
             text-decoration: none;
@@ -135,12 +135,11 @@
         .user-meta { min-width: 0; flex: 1; }
         .user-name {
             display: block;
-            font-size: 0.83rem;
+            font-size: 13px;
             font-weight: 600;
             color: #FFFFFF;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
+            word-break: break-word;
             line-height: 1.3;
         }
         .scope-badge {
@@ -329,13 +328,13 @@
             border-color: #53D1EC;
             box-shadow: 0 0 0 3px rgba(83, 209, 236, 0.25);
         }
-        .btn-lime {
+        .btn-demo {
             height: 38px;
             padding: 0 18px;
             border-radius: 9px;
-            border: 1px solid #C5DF16;
-            background: #C5DF16;
-            color: #0B4F5C;
+            border: 1px solid #078CA9;
+            background: #078CA9;
+            color: #FFFFFF;
             font-family: inherit;
             font-size: 0.84rem;
             font-weight: 700;
@@ -344,14 +343,15 @@
             align-items: center;
             gap: 8px;
             white-space: nowrap;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
-        .btn-lime svg { width: 15px; height: 15px; }
-        .btn-lime:hover {
-            background: #DDF156;
-            border-color: #DDF156;
+        .btn-demo svg { width: 15px; height: 15px; }
+        .btn-demo:hover {
+            background: #53D1EC;
+            border-color: #53D1EC;
+            color: #0B4F5C;
         }
-        .btn-lime:disabled {
+        .btn-demo:disabled {
             opacity: 0.75;
             cursor: wait;
         }
@@ -436,13 +436,17 @@
             color: #0B4F5C;
             margin: 0;
         }
-        .filters-bar-inline {
-            padding: 8px 12px;
+        .comp-col-strip {
+            min-height: 38px;
+            padding: 7px 12px;
             background: #F8FAFC;
             border-bottom: 1px solid #E2E8F0;
             display: flex;
+            align-items: center;
             flex-wrap: wrap;
             gap: 6px;
+            font-size: 0.73rem;
+            color: #64748B;
         }
         .filter-pill {
             display: inline-flex;
@@ -450,7 +454,7 @@
             gap: 4px;
             padding: 2px 8px;
             border-radius: 999px;
-            font-size: 0.7rem;
+            font-size: 0.69rem;
             font-weight: 600;
         }
         .fp-ok { background: #E6F8FC; color: #0B4F5C; }
@@ -465,13 +469,22 @@
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.75rem;
             line-height: 1.5;
+            flex: 1;
+            height: 240px;
+            min-height: 240px;
+            max-height: 240px;
+            overflow-y: auto;
+            tab-size: 2;
+        }
+        .code-viewer-raw {
+            white-space: pre;
+            overflow-x: auto;
+            word-break: normal;
+        }
+        .code-viewer-wrap {
             white-space: pre-wrap;
             word-break: break-word;
             overflow-x: hidden;
-            overflow-y: auto;
-            height: 240px;
-            max-height: 240px;
-            tab-size: 2;
         }
 
         /* Selectable Table + 8/page Pagination */
@@ -858,7 +871,7 @@
                                     th:text="${a.nomeExibicao}"
                                     th:selected="${filtroAutoridade == a.autoridadeId}"></option>
                         </select>
-                        <button type="submit" class="btn-lime" id="btnIngerirDemo">
+                        <button type="submit" class="btn-demo" id="btnIngerirDemo">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="5 3 19 12 5 21 5 3"/>
                             </svg>
@@ -872,8 +885,8 @@
                      th:text="${demoMensagem}">Resultado da ingestão</div>
             </section>
 
-            <!-- 3. Comparador 3 colunas ("Antes -> Durante -> Depois") sem scroll horizontal -->
-            <section class="comparator-card" aria-label="Comparador visual de transformação">
+            <!-- 3. Comparador 3 colunas ("Antes -> Durante -> Depois") -->
+            <section class="comparator-card" id="comparador-section" aria-label="Comparador visual de transformação">
                 <div class="comparator-head">
                     <h2>Antes → Durante → Depois</h2>
                     <div class="comparator-meta" th:if="${selecionado != null}">
@@ -900,7 +913,9 @@
                                   th:classappend="${selecionado.formatoEntrada == 'JSON' ? 'b-json' : (selecionado.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
                                   th:text="${selecionado.formatoEntrada}">CSV</span>
                         </div>
-                        <pre class="code-viewer" id="codeBruto" th:text="${selecionado.payloadBruto}"></pre>
+                        <div class="comp-col-strip" id="compStripEntrada"
+                             th:text="${'Origem: ' + selecionado.autoridadeId + ' · Payload original recebido em P1'}">Origem</div>
+                        <pre class="code-viewer code-viewer-raw" id="codeBruto" th:text="${selecionado.payloadBruto}"></pre>
                     </div>
 
                     <!-- Coluna 2: Uniformização -->
@@ -909,7 +924,7 @@
                             <h3 class="comp-col-title">2. Uniformização (n2-validacao)</h3>
                             <span class="badge b-neutral">Canónico</span>
                         </div>
-                        <div class="filters-bar-inline">
+                        <div class="comp-col-strip">
                             <span id="pillF1"
                                   class="filter-pill"
                                   th:classappend="${selecionado.filtro1NormalizacaoOk ? 'fp-ok' : 'fp-fail'}"
@@ -923,7 +938,7 @@
                                   th:classappend="${selecionado.filtro3SemanticaOk ? 'fp-ok' : (selecionado.filtro2SintaticaOk ? 'fp-fail' : 'fp-skip')}"
                                   th:text="${selecionado.filtro3SemanticaOk ? '✓ F3 Semântica' : (selecionado.filtro2SintaticaOk ? '✕ F3 Semântica' : '— F3 Semântica')}">✓ F3 Semântica</span>
                         </div>
-                        <pre class="code-viewer" id="codeCanonico" th:text="${selecionado.payloadCanonico}"></pre>
+                        <pre class="code-viewer code-viewer-wrap" id="codeCanonico" th:text="${selecionado.payloadCanonico}"></pre>
                     </div>
 
                     <!-- Coluna 3: Saída NAP -->
@@ -935,7 +950,9 @@
                                   th:classappend="${selecionado.formatoNap == 'RETIDO' ? 'b-err' : 'b-nap'}"
                                   th:text="${selecionado.formatoNap == 'NETEX' ? 'NeTEx 1.0-min' : (selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO')}">NeTEx 1.0-min</span>
                         </div>
-                        <pre class="code-viewer" id="codeNap" th:text="${selecionado.payloadNap}"></pre>
+                        <div class="comp-col-strip" id="compStripSaida"
+                             th:text="${selecionado.estadoExportacaoNap == 'CONFIRMADO' ? 'Destino: NAP (IMT) · Entrega confirmada' : (selecionado.estadoExportacaoNap == 'RETIDO' ? 'Quality Gate: bloqueado antes do NAP' : 'Destino: NAP (IMT) · Pronto para exportação')}">Destino</div>
+                        <pre class="code-viewer code-viewer-wrap" id="codeNap" th:text="${selecionado.payloadNap}"></pre>
                     </div>
                 </div>
             </section>
@@ -982,18 +999,10 @@
                             </tr>
                             </thead>
                             <tbody id="tabelaTransformacao">
-                            <tr th:each="r : ${registos}"
+                            <tr th:each="r, stat : ${registos}"
                                 class="rec-row"
                                 th:classappend="${selecionado != null and selecionado.idRegisto == r.idRegisto ? 'selected' : ''}"
-                                th:attr="data-estado=${r.estado},
-                                         data-formato=${r.formatoEntrada},
-                                         data-autoridade=${r.autoridadeId},
-                                         data-lote=${r.idLote},
-                                         data-f1=${r.filtro1NormalizacaoOk},
-                                         data-f2=${r.filtro2SintaticaOk},
-                                         data-f3=${r.filtro3SemanticaOk},
-                                         data-formato-nap=${r.formatoNap},
-                                         data-estado-nap=${r.estadoExportacaoNap}">
+                                th:attr="data-index=${stat.index},data-estado=${r.estado},data-formato=${r.formatoEntrada}">
                                 <td class="mono"
                                     th:text="${#strings.length(r.timestamp) >= 19 ? #strings.replace(#strings.substring(r.timestamp, 0, 19), 'T', ' ') : r.timestamp}">2026-12-09 21:00:00</td>
                                 <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
@@ -1014,10 +1023,7 @@
                                           th:text="${r.formatoNap == 'RETIDO' ? 'RETIDO' : (r.formatoNap + ' · ' + (r.estadoExportacaoNap == 'CONFIRMADO' ? 'Confirmado' : 'Pronto'))}">NETEX</span>
                                 </td>
                                 <td>
-                                    <button type="button" class="btn-inspect">Inspecionar &rsaquo;</button>
-                                    <textarea hidden class="js-bruto" th:text="${r.payloadBruto}"></textarea>
-                                    <textarea hidden class="js-canonico" th:text="${r.payloadCanonico}"></textarea>
-                                    <textarea hidden class="js-nap" th:text="${r.payloadNap}"></textarea>
+                                    <button type="button" class="btn-inspect" th:attr="data-index=${stat.index}">Inspecionar &rsaquo;</button>
                                 </td>
                             </tr>
                             </tbody>
@@ -1037,11 +1043,22 @@
     </main>
 </div>
 
+<script id="registos-data" type="application/json" th:utext="${registosJson}">[]</script>
 <script>
     (function () {
         var PAGE_SIZE = 8;
         var currentFilter = 'ALL';
         var currentPage = 1;
+
+        var registosData = [];
+        try {
+            var dataEl = document.getElementById('registos-data');
+            if (dataEl && dataEl.textContent) {
+                registosData = JSON.parse(dataEl.textContent);
+            }
+        } catch (e) {
+            registosData = [];
+        }
 
         var formDemo = document.getElementById('formDemoReal');
         var btnDemo = document.getElementById('btnIngerirDemo');
@@ -1053,12 +1070,15 @@
             });
         }
 
+        var comparadorEl = document.getElementById('comparador-section');
         var allRows = Array.prototype.slice.call(document.querySelectorAll('#tabelaTransformacao tr.rec-row'));
         var compAut = document.getElementById('compAutoridade');
         var compEstado = document.getElementById('compEstado');
         var compLote = document.getElementById('compLote');
         var compFormatoEntrada = document.getElementById('compFormatoEntrada');
+        var compStripEntrada = document.getElementById('compStripEntrada');
         var compFormatoNap = document.getElementById('compFormatoNap');
+        var compStripSaida = document.getElementById('compStripSaida');
         var pillF1 = document.getElementById('pillF1');
         var pillF2 = document.getElementById('pillF2');
         var pillF3 = document.getElementById('pillF3');
@@ -1079,18 +1099,24 @@
             el.textContent = (ok ? '✓ ' : (anteriorOk ? '✕ ' : '— ')) + label;
         }
 
-        function selecionarLinha(tr) {
-            allRows.forEach(function (r) { r.classList.remove('selected'); });
-            tr.classList.add('selected');
+        function selecionarPorIndice(idx, scrollToComparator) {
+            var item = registosData[idx];
+            if (!item) return;
 
-            var estado = tr.getAttribute('data-estado') || '';
-            var formato = tr.getAttribute('data-formato') || 'CSV';
-            var autoridade = tr.getAttribute('data-autoridade') || '';
-            var lote = tr.getAttribute('data-lote') || '';
-            var f1 = tr.getAttribute('data-f1') === 'true';
-            var f2 = tr.getAttribute('data-f2') === 'true';
-            var f3 = tr.getAttribute('data-f3') === 'true';
-            var formatoNap = tr.getAttribute('data-formato-nap') || '';
+            allRows.forEach(function (r) {
+                var rowIdx = parseInt(r.getAttribute('data-index'), 10);
+                r.classList.toggle('selected', rowIdx === idx);
+            });
+
+            var estado = item.estado || '';
+            var formato = item.formatoEntrada || 'CSV';
+            var autoridade = item.autoridadeId || '';
+            var lote = item.idLote || '';
+            var f1 = Boolean(item.filtro1NormalizacaoOk);
+            var f2 = Boolean(item.filtro2SintaticaOk);
+            var f3 = Boolean(item.filtro3SemanticaOk);
+            var formatoNap = item.formatoNap || '';
+            var estadoNap = item.estadoExportacaoNap || '';
 
             if (compAut) compAut.textContent = autoridade;
             if (compEstado) {
@@ -1102,6 +1128,10 @@
                 compFormatoEntrada.className = 'badge ' + (formato === 'JSON' ? 'b-json' : (formato === 'SIMULADOR' ? 'b-sim' : 'b-csv'));
                 compFormatoEntrada.textContent = formato;
             }
+            if (compStripEntrada) {
+                compStripEntrada.textContent = 'Origem: ' + autoridade + ' · Payload original recebido em P1';
+            }
+
             atualizarFiltroPill(pillF1, 'F1 Normalização', f1, true);
             atualizarFiltroPill(pillF2, 'F2 Sintática', f2, f1);
             atualizarFiltroPill(pillF3, 'F3 Semântica', f3, f2);
@@ -1110,13 +1140,21 @@
                 compFormatoNap.className = 'badge ' + (formatoNap === 'RETIDO' ? 'b-err' : 'b-nap');
                 compFormatoNap.textContent = formatoNap === 'NETEX' ? 'NeTEx 1.0-min' : (formatoNap === 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO');
             }
+            if (compStripSaida) {
+                compStripSaida.textContent = estadoNap === 'CONFIRMADO'
+                    ? 'Destino: NAP (IMT) · Entrega confirmada'
+                    : (estadoNap === 'RETIDO'
+                        ? 'Quality Gate: bloqueado antes do NAP'
+                        : 'Destino: NAP (IMT) · Pronto para exportação');
+            }
 
-            var tBruto = tr.querySelector('.js-bruto');
-            var tCanon = tr.querySelector('.js-canonico');
-            var tNap = tr.querySelector('.js-nap');
-            if (codeBruto && tBruto) codeBruto.textContent = tBruto.value;
-            if (codeCanonico && tCanon) codeCanonico.textContent = tCanon.value;
-            if (codeNap && tNap) codeNap.textContent = tNap.value;
+            if (codeBruto) codeBruto.textContent = item.payloadBruto || '';
+            if (codeCanonico) codeCanonico.textContent = item.payloadCanonico || '';
+            if (codeNap) codeNap.textContent = item.payloadNap || '';
+
+            if (scrollToComparator && comparadorEl) {
+                comparadorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         function obterFiltradas() {
@@ -1156,12 +1194,30 @@
             if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
 
             if (selectFirst && filtered.length > start) {
-                selecionarLinha(filtered[start]);
+                var firstIdx = parseInt(filtered[start].getAttribute('data-index'), 10);
+                if (!isNaN(firstIdx)) {
+                    selecionarPorIndice(firstIdx, false);
+                }
             }
         }
 
         allRows.forEach(function (tr) {
-            tr.addEventListener('click', function () { selecionarLinha(tr); });
+            tr.addEventListener('click', function () {
+                var idx = parseInt(tr.getAttribute('data-index'), 10);
+                if (!isNaN(idx)) {
+                    selecionarPorIndice(idx, true);
+                }
+            });
+            var btn = tr.querySelector('.btn-inspect');
+            if (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var idx = parseInt(btn.getAttribute('data-index'), 10);
+                    if (!isNaN(idx)) {
+                        selecionarPorIndice(idx, true);
+                    }
+                });
+            }
         });
 
         var chips = Array.prototype.slice.call(document.querySelectorAll('.tab-chip'));

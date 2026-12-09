@@ -1,5 +1,6 @@
 package pt.uminho.map.painel.painel;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,16 +27,19 @@ public class TransformacaoWebController {
     private final ControladorPainel controladorPainel;
     private final RepositorioPainel repositorioPainel;
     private final TransformacaoService transformacaoService;
+    private final ObjectMapper objectMapper;
 
     public TransformacaoWebController(
             ControladorAcessos controladorAcessos,
             ControladorPainel controladorPainel,
             RepositorioPainel repositorioPainel,
-            TransformacaoService transformacaoService) {
+            TransformacaoService transformacaoService,
+            ObjectMapper objectMapper) {
         this.controladorAcessos = controladorAcessos;
         this.controladorPainel = controladorPainel;
         this.repositorioPainel = repositorioPainel;
         this.transformacaoService = transformacaoService;
+        this.objectMapper = objectMapper;
     }
 
     @GetMapping("/painel/transformacao")
@@ -73,10 +77,17 @@ public class TransformacaoWebController {
             }
         }
 
+        String registosJson = "[]";
+        try {
+            registosJson = objectMapper.writeValueAsString(registos).replace("</", "<\\/");
+        } catch (Exception ignored) {
+        }
+
         model.addAttribute("sessao", sessao);
         model.addAttribute("isGlobal", isGlobal);
         model.addAttribute("metricas", metricas);
         model.addAttribute("registos", registos);
+        model.addAttribute("registosJson", registosJson);
         model.addAttribute("selecionado", selecionado);
         model.addAttribute("amostras", amostras);
         model.addAttribute("autoridades", isGlobal ? repositorioPainel.listarAutoridadesDisponiveis() : List.of(sessao.autoridadeId()));

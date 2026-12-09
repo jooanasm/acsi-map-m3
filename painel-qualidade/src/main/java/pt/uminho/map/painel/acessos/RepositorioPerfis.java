@@ -22,9 +22,9 @@ public class RepositorioPerfis {
     private final JdbcTemplate jdbcTemplate;
 
     private final Map<String, Utilizador> utilizadoresFallback = Map.of(
-            "braga@map.pt", new Utilizador("U-01", "Tecnico Autoridade A (Braga)", "braga@map.pt", "braga123", "TECNICO_AT", "AT-BRAGA"),
-            "autoridadeb@map.pt", new Utilizador("U-02", "Tecnico Autoridade B", "autoridadeb@map.pt", "atb123", "TECNICO_AT", "AT-B"),
-            "pentagono@map.pt", new Utilizador("U-03", "Tecnico Pentagono Urbano", "pentagono@map.pt", "pentagono123", "TECNICO_PENTAGONO", "GLOBAL"),
+            "braga@map.pt", new Utilizador("U-01", "Técnico Autoridade A (Braga)", "braga@map.pt", "braga123", "TECNICO_AT", "AT-BRAGA"),
+            "autoridadeb@map.pt", new Utilizador("U-02", "Técnico Autoridade B", "autoridadeb@map.pt", "atb123", "TECNICO_AT", "AT-B"),
+            "pentagono@map.pt", new Utilizador("U-03", "Técnico Pentágono Urbano", "pentagono@map.pt", "pentagono123", "TECNICO_PENTAGONO", "GLOBAL"),
             "admin@map.pt", new Utilizador("U-04", "Administrador MAP", "admin@map.pt", "admin123", "ADMIN", "GLOBAL")
     );
 
@@ -58,7 +58,7 @@ public class RepositorioPerfis {
                         """,
                         (rs, rowNum) -> new Utilizador(
                                 rs.getString("id_utilizador"),
-                                rs.getString("nome"),
+                                normalizarNomePt(rs.getString("nome")),
                                 rs.getString("email"),
                                 rs.getString("password_hash"),
                                 rs.getString("perfil"),
@@ -78,5 +78,14 @@ public class RepositorioPerfis {
 
     public List<String> obterPermissoes(String perfil) {
         return permissoesPorPerfil.getOrDefault(perfil, List.of());
+    }
+
+    private String normalizarNomePt(String nome) {
+        if (nome == null) {
+            return null;
+        }
+        return nome
+                .replace("Tecnico ", "Técnico ")
+                .replace("Pentagono ", "Pentágono ");
     }
 }

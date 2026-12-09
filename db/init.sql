@@ -217,14 +217,14 @@ ON CONFLICT (id_fonte) DO NOTHING;
 
 INSERT INTO regras_validacao (codigo_regra, tipo_regra, tipo_fluxo_alvo, campo_alvo, expressao_condicao, parametros_json, mensagem_nao_tecnica, ativa) VALUES
     ('VAL-SIN-001', 'SINTATICA', 'AMBOS',      'linhaId',         'NOT_BLANK',            '{}'::jsonb, 'Falta identificar a linha ou rota de transporte neste registo.', TRUE),
-    ('VAL-SIN-002', 'SINTATICA', 'ESTATICO',   'viagemId',        'NOT_BLANK_AND_STOP',   '{}'::jsonb, 'Faltam dados obrigatorios da viagem ou da paragem.', TRUE),
-    ('VAL-SIN-003', 'SINTATICA', 'ESTATICO',   'horaPartida',     'REGEX_HH_MM_SS',       '{"regex":"^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"}'::jsonb, 'O formato da hora e invalido; utilize HH:MM:SS (ex.: 08:30:00).', TRUE),
-    ('VAL-SIN-004', 'SINTATICA', 'AMBOS',      'latitude',        'COORDS_NOT_NULL',      '{}'::jsonb, 'Faltam coordenadas geograficas validas neste registo.', TRUE),
-    ('VAL-SIN-005', 'SINTATICA', 'TEMPO_REAL', 'idVeiculo',       'VEHICLE_AND_SPEED',    '{}'::jsonb, 'Faltam dados obrigatorios do veiculo ou da velocidade no evento em tempo real.', TRUE),
-    ('VAL-SEM-001', 'SEMANTICA', 'ESTATICO',   'horaChegada',     'CHEGADA_GT_PARTIDA',   '{}'::jsonb, 'A hora de chegada indicada e anterior ou igual a hora de partida.', TRUE),
-    ('VAL-SEM-002', 'SEMANTICA', 'AMBOS',      'latitude',        'GEO_BOUNDING_BOX',     '{"minLat":36.9,"maxLat":42.2,"minLon":-9.6,"maxLon":-6.1}'::jsonb, 'As coordenadas geograficas estao fora da area geografica valida de Portugal/Minho.', TRUE),
-    ('VAL-SEM-003', 'SEMANTICA', 'TEMPO_REAL', 'velocidadeKmh',   'SPEED_RANGE',          '{"min":0,"max":140}'::jsonb, 'A velocidade registada excede o limite operacional plausivel para transporte publico.', TRUE),
-    ('VAL-SEM-004', 'SEMANTICA', 'TEMPO_REAL', 'timestampEvento', 'EVENT_TIME_COHERENT',  '{"maxFutureSeconds":60}'::jsonb, 'A data/hora do evento e incoerente face ao relogio de referencia.', TRUE)
+    ('VAL-SIN-002', 'SINTATICA', 'ESTATICO',   'viagemId',        'NOT_BLANK_AND_STOP',   '{}'::jsonb, 'Faltam dados obrigatórios da viagem ou da paragem.', TRUE),
+    ('VAL-SIN-003', 'SINTATICA', 'ESTATICO',   'horaPartida',     'REGEX_HH_MM_SS',       '{"regex":"^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"}'::jsonb, 'O formato da hora é inválido; utilize HH:MM:SS (ex.: 08:30:00).', TRUE),
+    ('VAL-SIN-004', 'SINTATICA', 'AMBOS',      'latitude',        'COORDS_NOT_NULL',      '{}'::jsonb, 'Faltam coordenadas geográficas válidas neste registo.', TRUE),
+    ('VAL-SIN-005', 'SINTATICA', 'TEMPO_REAL', 'idVeiculo',       'VEHICLE_AND_SPEED',    '{}'::jsonb, 'Faltam dados obrigatórios do veículo ou da velocidade no evento em tempo real.', TRUE),
+    ('VAL-SEM-001', 'SEMANTICA', 'ESTATICO',   'horaChegada',     'CHEGADA_GT_PARTIDA',   '{}'::jsonb, 'A hora de chegada indicada é anterior ou igual à hora de partida.', TRUE),
+    ('VAL-SEM-002', 'SEMANTICA', 'AMBOS',      'latitude',        'GEO_BOUNDING_BOX',     '{"minLat":36.9,"maxLat":42.2,"minLon":-9.6,"maxLon":-6.1}'::jsonb, 'As coordenadas geográficas estão fora da área geográfica válida de Portugal/Minho.', TRUE),
+    ('VAL-SEM-003', 'SEMANTICA', 'TEMPO_REAL', 'velocidadeKmh',   'SPEED_RANGE',          '{"min":0,"max":140}'::jsonb, 'A velocidade registada excede o limite operacional plausível para transporte público.', TRUE),
+    ('VAL-SEM-004', 'SEMANTICA', 'TEMPO_REAL', 'timestampEvento', 'EVENT_TIME_COHERENT',  '{"maxFutureSeconds":60}'::jsonb, 'A data/hora do evento é incoerente face ao relógio de referência.', TRUE)
 ON CONFLICT (codigo_regra) DO NOTHING;
 
 INSERT INTO consumidores_externos (consumidor_id, nome, api_key, ativo) VALUES
@@ -233,9 +233,9 @@ INSERT INTO consumidores_externos (consumidor_id, nome, api_key, ativo) VALUES
 ON CONFLICT (consumidor_id) DO NOTHING;
 
 INSERT INTO utilizadores (id_utilizador, nome, email, password_hash, perfil, autoridade_id, ativo) VALUES
-    ('U-01', 'Tecnico Autoridade A (Braga)', 'braga@map.pt',       'braga123',     'TECNICO_AT',        'AT-BRAGA', TRUE),
-    ('U-02', 'Tecnico Autoridade B',         'autoridadeb@map.pt', 'atb123',       'TECNICO_AT',        'AT-B',     TRUE),
-    ('U-03', 'Tecnico Pentagono Urbano',     'pentagono@map.pt',   'pentagono123', 'TECNICO_PENTAGONO', 'GLOBAL',   TRUE),
+    ('U-01', 'Técnico Autoridade A (Braga)', 'braga@map.pt',       'braga123',     'TECNICO_AT',        'AT-BRAGA', TRUE),
+    ('U-02', 'Técnico Autoridade B',         'autoridadeb@map.pt', 'atb123',       'TECNICO_AT',        'AT-B',     TRUE),
+    ('U-03', 'Técnico Pentágono Urbano',     'pentagono@map.pt',   'pentagono123', 'TECNICO_PENTAGONO', 'GLOBAL',   TRUE),
     ('U-04', 'Administrador MAP',            'admin@map.pt',       'admin123',     'ADMIN',             'GLOBAL',   TRUE)
 ON CONFLICT (id_utilizador) DO NOTHING;
 
