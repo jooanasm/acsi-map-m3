@@ -224,16 +224,10 @@ public class TransformacaoService {
     }
 
     public PipelineMetricas obterMetricasPipeline(String autoridadeFiltro) {
-        long recebidosP1 = queryLong(
-                autoridadeFiltro == null
-                        ? "SELECT COALESCE(SUM(total_registos_brutos), 0) FROM lotes_rececao WHERE estado_lote = 'ACEITE'"
-                        : "SELECT COALESCE(SUM(total_registos_brutos), 0) FROM lotes_rececao WHERE estado_lote = 'ACEITE' AND UPPER(autoridade_id) = UPPER(?)",
-                autoridadeFiltro
-        );
         long lotesP1 = queryLong(
                 autoridadeFiltro == null
-                        ? "SELECT COUNT(*) FROM lotes_rececao WHERE estado_lote = 'ACEITE'"
-                        : "SELECT COUNT(*) FROM lotes_rececao WHERE estado_lote = 'ACEITE' AND UPPER(autoridade_id) = UPPER(?)",
+                        ? "SELECT COUNT(*) FROM lotes_rececao"
+                        : "SELECT COUNT(*) FROM lotes_rececao WHERE UPPER(autoridade_id) = UPPER(?)",
                 autoridadeFiltro
         );
         long validosP2 = queryLong(
@@ -248,12 +242,14 @@ public class TransformacaoService {
                         : "SELECT COUNT(*) FROM registos_rejeitados WHERE UPPER(autoridade_id) = UPPER(?)",
                 autoridadeFiltro
         );
-        long normalizadosP2 = validosP2 + queryLong(
+        long rejeitadosValidacaoP2 = queryLong(
                 autoridadeFiltro == null
                         ? "SELECT COUNT(*) FROM registos_rejeitados WHERE fase_falha IN ('VALIDACAO_SINTATICA', 'VALIDACAO_SEMANTICA')"
                         : "SELECT COUNT(*) FROM registos_rejeitados WHERE fase_falha IN ('VALIDACAO_SINTATICA', 'VALIDACAO_SEMANTICA') AND UPPER(autoridade_id) = UPPER(?)",
                 autoridadeFiltro
         );
+        long normalizadosP2 = validosP2 + rejeitadosValidacaoP2;
+        long retidosAntesNormalizacao = Math.max(0L, rejeitadosP2 - rejeitadosValidacaoP2);
 
         long exportadosP3;
         long conjuntosConfirmadosP3;
@@ -302,13 +298,15 @@ public class TransformacaoService {
 
         exportadosP3 = Math.min(exportadosP3, validosP2);
 
-        // Incluir eventos em tempo real no contador de entrada quando enviados via simulador sem lote estatico
-        long entradaTotal = Math.max(recebidosP1, validosP2 + rejeitadosP2);
+        // Total processado reconciliado: Válidos + Rejeitados == Normalizados + Retidos na receção/normalização
+        long totalProcessadosP1 = validosP2 + rejeitadosP2;
         return new PipelineMetricas(
-                entradaTotal,
+                totalProcessadosP1,
                 lotesP1,
                 normalizadosP2,
+                retidosAntesNormalizacao,
                 validosP2,
+                rejeitadosValidacaoP2,
                 rejeitadosP2,
                 exportadosP3,
                 conjuntosConfirmadosP3
@@ -538,8 +536,8 @@ public class TransformacaoService {
         String diagJson = serializarBonito(diag);
 
         String napRetido = """
-                <!-- QUALITY GATE (P2 -> P3) -->
-                <!-- Registo RETIDO em registos_rejeitados: não exportado para o NAP -->
+                <!-- BARREIRA DE QUALIDADE (P2 -> P3) -->
+                <!-- Registo retido em registos_rejeitados: não exportado para o NAP -->
                 <!-- Regra violada: %s (%s) -->
                 <!-- Explicação: %s -->""".formatted(codRegra, fase, motivoClaro);
 

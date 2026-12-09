@@ -1,6 +1,10 @@
 package pt.uminho.map.painel.painel;
 
 import jakarta.servlet.http.HttpSession;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,10 +14,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 import pt.uminho.map.painel.acessos.ControladorAcessos;
 import pt.uminho.map.painel.acessos.SessaoUtilizador;
 
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Interface Web do Painel de Qualidade ({O.4.0.1.i} / INT-05 - MVC com Thymeleaf).
@@ -50,6 +61,19 @@ public class PainelWebController {
             Map.entry("AT-B", "Autoridade B (Teste)"),
             Map.entry("DESCONHECIDA", "Entidade Não Registada")
     );
+
+    private static final Set<String> ENTIDADES_REAIS_MAP = Set.of(
+            "AT-BRAGA",
+            "AT-BARCELOS",
+            "AT-FAMALICAO",
+            "AT-GUIMARAES",
+            "AT-CIM-AVE",
+            "AT-CIM-CAVADO"
+    );
+
+    private static final ZoneId ZONA_LISBOA = ZoneId.of("Europe/Lisbon");
+    private static final DateTimeFormatter FMT_HORA = DateTimeFormatter.ofPattern("HH:mm").withZone(ZONA_LISBOA);
+    private static final DateTimeFormatter FMT_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZONA_LISBOA);
 
     private final ControladorAcessos controladorAcessos;
     private final ControladorPainel controladorPainel;
@@ -137,6 +161,21 @@ public class PainelWebController {
         List<ResumoAutoridadeView> resumoAutoridades = repositorioPainel.listarResumoPorAutoridade(
                 autoridadeEfetiva, dataInicio, dataFim
         );
+        List<ResumoAutoridadeView> resumoAutoridadesReais = new ArrayList<>();
+        List<ResumoAutoridadeView> resumoAutoridadesSimulacao = new ArrayList<>();
+        for (ResumoAutoridadeView item : resumoAutoridades) {
+            String cod = item.autoridadeId() != null ? item.autoridadeId().trim().toUpperCase(Locale.ROOT) : "";
+            if (ENTIDADES_REAIS_MAP.contains(cod)) {
+                resumoAutoridadesReais.add(item);
+            } else {
+                resumoAutoridadesSimulacao.add(item);
+            }
+        }
+
+        Instant ultimaAtualizacao = repositorioPainel.obterUltimaAtualizacao(autoridadeEfetiva)
+                .orElseGet(Instant::now);
+        String horaAtualizacao = FMT_HORA.format(ultimaAtualizacao);
+        String dataHoraAtualizacao = FMT_DATA_HORA.format(ultimaAtualizacao);
 
         boolean temFiltrosAtivos = (autoridade != null && !autoridade.isBlank())
                 || (motivo != null && !motivo.isBlank())
@@ -164,6 +203,10 @@ public class PainelWebController {
         model.addAttribute("aceites", aceites);
         model.addAttribute("topMotivos", topMotivos);
         model.addAttribute("resumoAutoridades", resumoAutoridades);
+        model.addAttribute("resumoAutoridadesReais", resumoAutoridadesReais);
+        model.addAttribute("resumoAutoridadesSimulacao", resumoAutoridadesSimulacao);
+        model.addAttribute("horaAtualizacao", horaAtualizacao);
+        model.addAttribute("dataHoraAtualizacao", dataHoraAtualizacao);
         model.addAttribute("nomesEntidades", NOMES_ENTIDADES);
         model.addAttribute("vistaAtiva", vistaAtiva);
         model.addAttribute("autoridades", isGlobal ? repositorioPainel.listarAutoridadesDisponiveis() : List.of(sessao.autoridadeId()));
@@ -177,6 +220,61 @@ public class PainelWebController {
         model.addAttribute("filtroDataFim", dataFim != null ? dataFim : "");
 
         return "painel";
+    }
+
+    @GetMapping("/painel/rejeicoes/exportar")
+    public ResponseEntity<byte[]> exportarRejeicoesCsv(
+            @RequestParam(name = "autoridade", required = false) String autoridade,
+            @RequestParam(name = "motivo", required = false) String motivo,
+            @RequestParam(name = "dataInicio", required = false) String dataInicio,
+            @RequestParam(name = "dataFim", required = false) String dataFim,
+            HttpSession httpSession) {
+
+        String token = (String) httpSession.getAttribute(SESSION_TOKEN_KEY);
+        Optional<SessaoUtilizador> sessaoOpt = controladorAcessos.obterSessao(token);
+        if (sessaoOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .header(HttpHeaders.LOCATION, "/login")
+                    .build();
+        }
+
+        SessaoUtilizador sessao = sessaoOpt.get();
+        String autoridadeEfetiva = controladorPainel.resolverAutoridadeEfetiva(sessao, autoridade);
+        List<RegistoRejeicaoView> lista = repositorioPainel.listarRejeicoesParaExportacao(
+                autoridadeEfetiva, dataInicio, dataFim, motivo
+        );
+
+        StringBuilder csv = new StringBuilder();
+        csv.append("data_hora,autoridade,lote,id_registo,codigo_regra,fase,campo_afetado,motivo\n");
+        for (RegistoRejeicaoView r : lista) {
+            csv.append(escaparCsv(r.dataHoraRejeicao())).append(',')
+                    .append(escaparCsv(r.autoridadeId())).append(',')
+                    .append(escaparCsv(r.idLote())).append(',')
+                    .append(escaparCsv(r.idRegisto() != null ? r.idRegisto() : "")).append(',')
+                    .append(escaparCsv(r.codigoRegra())).append(',')
+                    .append(escaparCsv(r.faseFalha())).append(',')
+                    .append(escaparCsv(r.campoAfetado() != null ? r.campoAfetado() : "")).append(',')
+                    .append(escaparCsv(r.motivoNaoTecnico()))
+                    .append('\n');
+        }
+
+        byte[] bytes = csv.toString().getBytes(StandardCharsets.UTF_8);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"rejeicoes-map.csv\"")
+                .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))
+                .body(bytes);
+    }
+
+    private static String escaparCsv(String valor) {
+        if (valor == null) {
+            return "";
+        }
+        boolean precisaAspas = valor.contains(",") || valor.contains("\"")
+                || valor.contains("\n") || valor.contains("\r");
+        if (!precisaAspas) {
+            return valor;
+        }
+        return "\"" + valor.replace("\"", "\"\"") + "\"";
     }
 
     @GetMapping("/painel/rejeicoes/{idRejeicao}")

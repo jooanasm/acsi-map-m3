@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
@@ -57,6 +58,25 @@ public class RepositorioPainel {
             int limite) {
 
         int lim = Math.max(1, Math.min(limite, 200));
+        return executarListarRejeicoes(autoridadeFiltro, dataInicio, dataFim, motivo, lim);
+    }
+
+    public List<RegistoRejeicaoView> listarRejeicoesParaExportacao(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim,
+            String motivo) {
+
+        return executarListarRejeicoes(autoridadeFiltro, dataInicio, dataFim, motivo, 10000);
+    }
+
+    private List<RegistoRejeicaoView> executarListarRejeicoes(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim,
+            String motivo,
+            int lim) {
+
         StringBuilder sql = new StringBuilder(
                 """
                 SELECT id_rejeicao, id_registo, id_lote, id_fonte, autoridade_id,
@@ -73,6 +93,44 @@ public class RepositorioPainel {
         params.add(lim);
 
         return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> mapRejeicao(rs), params.toArray());
+    }
+
+    public Optional<Instant> obterUltimaAtualizacao(String autoridadeFiltro) {
+        try {
+            Timestamp ts;
+            if (autoridadeFiltro == null || autoridadeFiltro.isBlank()) {
+                ts = jdbcTemplate.queryForObject(
+                        """
+                        SELECT MAX(ts) FROM (
+                            SELECT MAX(timestamp_validacao) AS ts FROM registos_validos
+                            UNION ALL
+                            SELECT MAX(data_hora_rejeicao) AS ts FROM registos_rejeitados
+                            UNION ALL
+                            SELECT MAX(data_hora_rececao) AS ts FROM lotes_rececao
+                        ) t
+                        """,
+                        Timestamp.class
+                );
+            } else {
+                String aut = autoridadeFiltro.trim();
+                ts = jdbcTemplate.queryForObject(
+                        """
+                        SELECT MAX(ts) FROM (
+                            SELECT MAX(timestamp_validacao) AS ts FROM registos_validos WHERE UPPER(autoridade_id) = UPPER(?)
+                            UNION ALL
+                            SELECT MAX(data_hora_rejeicao) AS ts FROM registos_rejeitados WHERE UPPER(autoridade_id) = UPPER(?)
+                            UNION ALL
+                            SELECT MAX(data_hora_rececao) AS ts FROM lotes_rececao WHERE UPPER(autoridade_id) = UPPER(?)
+                        ) t
+                        """,
+                        Timestamp.class,
+                        aut, aut, aut
+                );
+            }
+            return ts != null ? Optional.of(ts.toInstant()) : Optional.empty();
+        } catch (Exception e) {
+            return Optional.empty();
+        }
     }
 
     public Optional<RegistoRejeicaoView> procurarRejeicaoPorId(String idRejeicao) {

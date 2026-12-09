@@ -196,14 +196,14 @@
         .page-header p {
             margin: 4px 0 0;
             font-size: 0.85rem;
-            color: #64748B;
+            color: #475569;
         }
 
         /* 1. Compact 4-Step Horizontal Stepper */
         .stepper-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 14px;
+            border-radius: 8px;
             padding: 15px 22px;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
             margin-bottom: 16px;
@@ -218,18 +218,19 @@
         .step-num {
             width: 30px;
             height: 30px;
-            border-radius: 999px;
-            background: #E6F8FC;
+            border-radius: 6px;
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
             color: #0B4F5C;
             font-size: 0.74rem;
-            font-weight: 800;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
         .step-body { min-width: 0; }
-        .step-name { font-size: 0.76rem; font-weight: 600; color: #64748B; line-height: 1.2; }
+        .step-name { font-size: 0.76rem; font-weight: 600; color: #475569; line-height: 1.2; }
         .step-metric { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
         .step-val {
             font-size: 1.28rem;
@@ -238,17 +239,17 @@
             font-variant-numeric: tabular-nums;
             line-height: 1.1;
         }
-        .step-sub { font-size: 0.73rem; color: #64748B; font-variant-numeric: tabular-nums; }
-        .step-arrow { color: #53D1EC; display: inline-flex; align-items: center; justify-content: center; }
+        .step-sub { font-size: 0.74rem; color: #475569; font-variant-numeric: tabular-nums; }
+        .step-arrow { color: #94A3B8; display: inline-flex; align-items: center; justify-content: center; }
         .step-arrow svg { width: 18px; height: 18px; }
 
-        /* 2. Dark Petrol Live Demo Bar */
+        /* 2. Dark Petrol Real Sample Ingestion Bar */
         .demo-hero {
             background: #0B4F5C;
             color: #FFFFFF;
-            border-radius: 14px;
+            border-radius: 8px;
             padding: 18px 22px;
-            box-shadow: 0 2px 8px rgba(11, 79, 92, 0.16);
+            box-shadow: 0 2px 6px rgba(11, 79, 92, 0.14);
             margin-bottom: 18px;
         }
         .demo-row {
@@ -323,7 +324,7 @@
         .card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 14px;
+            border-radius: 8px;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
             overflow: hidden;
         }
@@ -381,7 +382,7 @@
             background: #F8FAFC;
             border-top: 1px solid #E2E8F0;
             border-bottom: 1px solid #E2E8F0;
-            color: #64748B;
+            color: #475569;
             font-size: 0.71rem;
             font-weight: 600;
             text-transform: uppercase;
@@ -409,7 +410,7 @@
         }
         .authority-cell { font-weight: 600; color: #0B4F5C; white-space: nowrap; }
 
-        /* Badges */
+        /* Badges (apenas estado/regra) */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -422,12 +423,10 @@
         }
         .b-ok { background: #E6F8FC; border-color: #A5E8F7; color: #0B4F5C; }
         .b-err { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
-        .b-csv { background: #E6F8FC; border-color: #53D1EC; color: #0B4F5C; }
-        .b-json { background: #F4FAD0; border-color: #DDF156; color: #0B4F5C; }
-        .b-sim { background: #E0F7FA; border-color: #53D1EC; color: #078CA9; }
-        .b-nap { background: #F4FAD0; border-color: #C5DF16; color: #0B4F5C; }
-        .b-warn { background: #FFFBEB; border-color: #FDE68A; color: #B45309; }
-        .b-neutral { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
+        .b-sin { background: #FFFBEB; border-color: #FDE68A; color: #B45309; }
+        .b-rec { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
+        .nap-text-ok { font-size: 0.82rem; font-weight: 500; color: #0B4F5C; white-space: nowrap; }
+        .nap-text-muted { font-size: 0.82rem; color: #475569; white-space: nowrap; }
 
         .btn-inspect {
             display: inline-flex;
@@ -461,7 +460,7 @@
             border-top: 1px solid #E2E8F0;
             background: #FAFCFD;
             font-size: 0.8rem;
-            color: #64748B;
+            color: #475569;
             flex-wrap: wrap;
         }
         .pager-controls { display: flex; align-items: center; gap: 8px; }
@@ -489,7 +488,7 @@
         .empty-state {
             padding: 26px 22px;
             margin: 0;
-            color: #64748B;
+            color: #475569;
             font-size: 0.86rem;
             border-top: 1px solid #F1F5F9;
         }
@@ -515,8 +514,9 @@
             width: 100%;
             max-width: 760px;
             max-height: 90vh;
-            border-radius: 16px;
-            box-shadow: 0 20px 50px rgba(11, 79, 92, 0.25);
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 20px 50px rgba(11, 79, 92, 0.24);
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -552,7 +552,7 @@
         .modal-sub {
             margin-top: 4px;
             font-size: 0.79rem;
-            color: #64748B;
+            color: #475569;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -561,10 +561,10 @@
         .btn-close-modal {
             width: 32px;
             height: 32px;
-            border-radius: 8px;
+            border-radius: 6px;
             border: 1px solid #E2E8F0;
             background: #FFFFFF;
-            color: #64748B;
+            color: #475569;
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
@@ -596,7 +596,7 @@
             font-family: inherit;
             font-size: 0.8rem;
             font-weight: 600;
-            color: #64748B;
+            color: #475569;
             cursor: pointer;
             border-bottom: 2px solid transparent;
             margin-bottom: -1px;
@@ -634,7 +634,7 @@
         .pane-intro {
             margin: 0 0 16px;
             font-size: 0.84rem;
-            color: #64748B;
+            color: #475569;
         }
 
         /* Tab 1: Spacious Key-Value Grid */
@@ -646,7 +646,7 @@
         }
         .kv-box {
             padding: 10px 14px;
-            border-radius: 10px;
+            border-radius: 6px;
             background: #F8FAFC;
             border: 1px solid #E2E8F0;
         }
@@ -660,7 +660,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #64748B;
+            color: #475569;
             margin-bottom: 3px;
         }
         .kv-value {
@@ -682,7 +682,7 @@
             align-items: center;
             gap: 10px;
             padding: 11px 14px;
-            border-radius: 10px;
+            border-radius: 6px;
             margin-bottom: 16px;
             font-size: 0.84rem;
             font-weight: 600;
@@ -702,7 +702,7 @@
             align-items: center;
             gap: 10px;
             padding: 10px 14px;
-            border-radius: 10px;
+            border-radius: 6px;
             background: #F8FAFC;
             border: 1px solid #E2E8F0;
             font-size: 0.82rem;
@@ -729,32 +729,30 @@
         }
         .norm-row-err .norm-canon, .norm-row-err .norm-orig { color: #DC2626; }
 
-        /* Tab 3: 2 Large Clear Validation Cards */
+        /* Tab 3: 2 Clear Validation Cards (without thick left border) */
         .val-cards {
             display: grid;
             grid-template-columns: 1fr;
             gap: 14px;
         }
         .val-card {
-            border-radius: 12px;
+            border-radius: 8px;
             padding: 16px 18px;
             border: 1px solid #E2E8F0;
             background: #F8FAFC;
         }
         .val-card.vc-pass {
             background: #F0FAFC;
-            border-color: #A5E8F7;
-            border-left: 4px solid #078CA9;
+            border-color: #BAE6FD;
         }
         .val-card.vc-fail {
             background: #FEF2F2;
             border-color: #FECACA;
-            border-left: 4px solid #DC2626;
         }
         .val-card.vc-skip {
             background: #F8FAFC;
             border-color: #E2E8F0;
-            opacity: 0.8;
+            opacity: 0.85;
         }
         .val-card-head {
             display: flex;
@@ -816,50 +814,46 @@
             word-break: break-word;
         }
 
-        /* Tab 4: NAP Outcome Card */
+        /* Tab 4: NAP Outcome Card (clean border, no thick left accent) */
         .nap-outcome {
-            border-radius: 12px;
-            padding: 20px 22px;
+            border-radius: 8px;
+            padding: 18px 20px;
             margin-bottom: 18px;
         }
         .nap-ok {
             background: #F0FAFC;
-            border: 1px solid #A5E8F7;
-            border-left: 5px solid #078CA9;
+            border: 1px solid #BAE6FD;
         }
         .nap-blocked {
             background: #FEF2F2;
             border: 1px solid #FECACA;
-            border-left: 5px solid #DC2626;
         }
         .nap-head {
             display: flex;
             align-items: flex-start;
-            gap: 14px;
+            gap: 12px;
             margin-bottom: 14px;
         }
         .nap-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 999px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            margin-top: 2px;
         }
-        .nap-ok .nap-icon { background: #078CA9; color: #FFFFFF; }
-        .nap-blocked .nap-icon { background: #DC2626; color: #FFFFFF; }
+        .nap-ok .nap-icon { color: #078CA9; }
+        .nap-blocked .nap-icon { color: #DC2626; }
         .nap-icon svg { width: 20px; height: 20px; }
         .nap-title {
             margin: 0 0 4px;
-            font-size: 1.04rem;
+            font-size: 1rem;
             font-weight: 700;
         }
         .nap-ok .nap-title { color: #0B4F5C; }
         .nap-blocked .nap-title { color: #991B1B; }
         .nap-desc {
             margin: 0;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             line-height: 1.5;
         }
         .nap-ok .nap-desc { color: #334155; }
@@ -872,8 +866,9 @@
             border-top: 1px solid rgba(15, 23, 42, 0.08);
         }
         .nap-spec-item {
-            background: rgba(255, 255, 255, 0.72);
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            border-radius: 6px;
             padding: 9px 12px;
         }
         .nap-spec-label {
@@ -882,7 +877,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            color: #64748B;
+            color: #475569;
         }
         .nap-spec-val {
             display: block;
@@ -896,7 +891,7 @@
         /* Discrete <details> Code Drawer inside Modal Tabs */
         details.code-drawer {
             border: 1px solid #E2E8F0;
-            border-radius: 10px;
+            border-radius: 6px;
             background: #F8FAFC;
             overflow: hidden;
         }
@@ -947,7 +942,7 @@
         .modal-step-indicator {
             font-size: 0.79rem;
             font-weight: 600;
-            color: #64748B;
+            color: #475569;
             font-variant-numeric: tabular-nums;
         }
         .btn-modal-nav {
@@ -1081,10 +1076,10 @@
         <div class="container">
             <header class="page-header">
                 <h1>Transformação &amp; Pipeline</h1>
-                <p>Uniformização multientidade ao vivo — clique em qualquer registo para inspecionar as 4 fases do pipeline</p>
+                <p>Processamento multientidade no pipeline P1 &rarr; P2 &rarr; P3 — selecione um registo para inspecionar cada etapa</p>
             </header>
 
-            <!-- 1. Stepper horizontal compacto -->
+            <!-- 1. Stepper horizontal compacto (contagens reconciliadas) -->
             <section class="stepper-card" aria-label="Etapas do pipeline">
                 <div class="stepper">
                     <div class="step-item">
@@ -1093,13 +1088,14 @@
                             <div class="step-name">Ingestão</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalRecebidosP1}">0</span>
-                                <span class="step-sub" th:text="${metricas.totalLotesP1 + ' lotes'}">0 lotes</span>
+                                <span class="step-sub"
+                                      th:text="${'registos (' + metricas.totalLotesP1 + (metricas.totalLotesP1 == 1 ? ' lote)' : ' lotes)')}">registos (0 lotes)</span>
                             </div>
                         </div>
                     </div>
 
                     <span class="step-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
                         </svg>
@@ -1111,13 +1107,14 @@
                             <div class="step-name">Normalização</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalNormalizadosP2}">0</span>
-                                <span class="step-sub">canónicos</span>
+                                <span class="step-sub"
+                                      th:text="${metricas.retidosAntesNormalizacao > 0 ? ('canónicos · ' + metricas.retidosAntesNormalizacao + ' na receção') : 'canónicos'}">canónicos</span>
                             </div>
                         </div>
                     </div>
 
                     <span class="step-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
                         </svg>
@@ -1129,13 +1126,14 @@
                             <div class="step-name">Validação</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalValidosP2}">0</span>
-                                <span class="step-sub" th:text="${'· ' + metricas.totalRejeitadosP2 + ' rej.'}">· 0 rej.</span>
+                                <span class="step-sub"
+                                      th:text="${'válidos · ' + metricas.rejeitadosValidacaoP2 + ' rej.'}">válidos · 0 rej.</span>
                             </div>
                         </div>
                     </div>
 
                     <span class="step-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
                         </svg>
@@ -1147,33 +1145,34 @@
                             <div class="step-name">Exportação NAP</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalExportadosP3}">0</span>
-                                <span class="step-sub" th:text="${metricas.conjuntosConfirmadosP3 + ' conj.'}">0 conj.</span>
+                                <span class="step-sub"
+                                      th:text="${'registos (' + metricas.conjuntosConfirmadosP3 + (metricas.conjuntosConfirmadosP3 == 1 ? ' lote NeTEx/SIRI)' : ' lotes NeTEx/SIRI)')}">registos (0 lotes NeTEx/SIRI)</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 2. Barra escura de demonstração ao vivo -->
-            <section class="demo-hero" aria-label="Demonstração ao vivo">
+            <!-- 2. Submissão de amostras reais do MAP -->
+            <section class="demo-hero" aria-label="Submissão de amostras reais do MAP">
                 <div class="demo-row">
                     <div class="demo-copy">
-                        <h2>Demonstração ao vivo — Dados Reais do MAP</h2>
-                        <p>Submete feeds GTFS reais do Minho (CSV e JSON) diretamente para <code>n1-ingestao</code>.</p>
+                        <h2>Submissão de amostras reais do MAP</h2>
+                        <p>Envia amostras GTFS reais do Minho (CSV e JSON) diretamente para <code>n1-ingestao</code>.</p>
                     </div>
                     <form method="post" th:action="@{/painel/transformacao/ingerir}" class="demo-form" id="formDemoReal">
                         <select id="autoridadeDemo" name="autoridadeDemo" class="demo-select" aria-label="Selecionar entidade do MAP">
-                            <option value="TODAS" th:if="${isGlobal}">Todas as entidades do MAP (6 feeds reais)</option>
+                            <option value="TODAS" th:if="${isGlobal}">Todas as entidades do MAP (6 fontes reais)</option>
                             <option th:each="a : ${amostras}"
                                     th:value="${a.autoridadeId}"
                                     th:text="${a.nomeExibicao}"
                                     th:selected="${filtroAutoridade == a.autoridadeId}"></option>
                         </select>
                         <button type="submit" class="btn-demo" id="btnIngerirDemo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="5 3 19 12 5 21 5 3"/>
                             </svg>
-                            <span>Ingerir e Transformar Dados Reais do MAP</span>
+                            <span>Submeter amostras reais do MAP</span>
                         </button>
                     </form>
                 </div>
@@ -1233,22 +1232,15 @@
                                 <td class="mono"
                                     th:text="${#strings.length(r.timestamp) >= 19 ? #strings.replace(#strings.substring(r.timestamp, 0, 19), 'T', ' ') : r.timestamp}">2026-12-09 21:00:00</td>
                                 <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
-                                <td>
-                                    <span class="badge"
-                                          th:classappend="${r.formatoEntrada == 'JSON' ? 'b-json' : (r.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
-                                          th:text="${r.formatoEntrada}">CSV</span>
-                                </td>
+                                <td class="mono" th:text="${r.formatoEntrada}">CSV</td>
                                 <td class="mono" th:text="${r.linhaId != null ? r.linhaId : '—'}">995</td>
                                 <td>
                                     <span class="badge"
-                                          th:classappend="${r.estado == 'VALIDO' ? 'b-ok' : 'b-err'}"
+                                          th:classappend="${r.estado == 'VALIDO' ? 'b-ok' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'VAL-SIN-') ? 'b-sin' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'REC-') ? 'b-rec' : 'b-err'))}"
                                           th:text="${r.estado == 'VALIDO' ? 'VÁLIDO' : r.codigoRegra}">VÁLIDO</span>
                                 </td>
-                                <td>
-                                    <span class="badge"
-                                          th:classappend="${r.formatoNap == 'RETIDO' ? 'b-neutral' : (r.estadoExportacaoNap == 'CONFIRMADO' ? 'b-nap' : 'b-warn')}"
-                                          th:text="${r.formatoNap == 'RETIDO' ? 'RETIDO' : (r.formatoNap + ' · ' + (r.estadoExportacaoNap == 'CONFIRMADO' ? 'Confirmado' : 'Pronto'))}">NETEX</span>
-                                </td>
+                                <td th:class="${r.formatoNap == 'RETIDO' ? 'nap-text-muted' : 'nap-text-ok'}"
+                                    th:text="${r.formatoNap == 'RETIDO' ? 'Retido' : ((r.formatoNap == 'SIRI' ? 'SIRI' : 'NeTEx') + ' · ' + (r.estadoExportacaoNap == 'CONFIRMADO' ? 'Confirmado' : 'Em agregação'))}">NeTEx · Confirmado</td>
                                 <td>
                                     <button type="button" class="btn-inspect" th:attr="data-index=${stat.index}">Inspecionar &rsaquo;</button>
                                 </td>
@@ -1271,16 +1263,17 @@
 </div>
 
 <!-- MODAL DE INSPEÇÃO POR FASE -->
-<div class="modal-backdrop" id="modalInspecao" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+<div class="modal-backdrop" id="modalInspecao" role="dialog" aria-modal="true" aria-label="Inspeção das fases de transformação" aria-labelledby="modalTitulo">
     <div class="modal-dialog">
         <div class="modal-header">
             <div class="modal-title-block">
                 <div class="modal-title-row">
                     <h2 class="modal-title" id="modalTitulo">Braga (TUB)</h2>
                     <span class="badge b-ok" id="modalEstadoBadge">VÁLIDO</span>
-                    <span class="badge b-csv" id="modalFormatoBadge">CSV</span>
                 </div>
                 <div class="modal-sub">
+                    <span class="mono" id="modalFormatoText">CSV</span>
+                    <span>·</span>
                     <span class="mono" id="modalTimestamp">—</span>
                     <span>·</span>
                     <span class="mono" id="modalLote">—</span>
@@ -1311,7 +1304,7 @@
         <div class="modal-body">
             <!-- ABA 1: ENTRADA (P1) -->
             <div class="modal-pane active" data-pane="0">
-                <p class="pane-intro">Dados originais recebidos pela interface de ingestão <strong>n1-ingestao</strong> antes de qualquer transformação.</p>
+                <p class="pane-intro">Dados recebidos por <strong>n1-ingestao</strong> antes da normalização.</p>
                 <div class="kv-grid" id="modalKvGrid"></div>
                 <details class="code-drawer">
                     <summary>Ver payload bruto original</summary>
@@ -1321,7 +1314,7 @@
 
             <!-- ABA 2: NORMALIZAÇÃO (P2) -->
             <div class="modal-pane" data-pane="1">
-                <p class="pane-intro">Conversão dos campos heterogéneos da entidade de origem para o <strong>Modelo Canónico Comum</strong> do MAP (Filtro 1).</p>
+                <p class="pane-intro">Mapeamento dos campos de origem para o <strong>Modelo Canónico Comum</strong> (Filtro 1).</p>
                 <div class="norm-banner norm-ok" id="modalNormBanner"></div>
                 <div class="norm-list" id="modalNormList"></div>
                 <details class="code-drawer">
@@ -1332,7 +1325,7 @@
 
             <!-- ABA 3: VALIDAÇÃO (P2) -->
             <div class="modal-pane" data-pane="2">
-                <p class="pane-intro">Verificação automática de qualidade em dois níveis (Filtros 2 e 3) para impedir dados incorretos no NAP.</p>
+                <p class="pane-intro">Verificação de conformidade sintática (Filtro 2) e semântica (Filtro 3).</p>
                 <div class="val-cards">
                     <div class="val-card vc-pass" id="modalCardSintatica">
                         <div class="val-card-head">
@@ -1356,19 +1349,19 @@
 
             <!-- ABA 4: SAÍDA NAP (P3) -->
             <div class="modal-pane" data-pane="3">
-                <p class="pane-intro">Decisão final do <strong>Quality Gate</strong> e conversão para a norma europeia exigida pelo Ponto de Acesso Nacional (IMT).</p>
+                <p class="pane-intro">Decisão da <strong>barreira de qualidade</strong> e preparação para o Ponto de Acesso Nacional (IMT).</p>
 
                 <div class="nap-outcome nap-ok" id="modalNapOk">
                     <div class="nap-head">
                         <span class="nap-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                                 <polyline points="9 12 11 14 15 10"/>
                             </svg>
                         </span>
                         <div>
                             <h3 class="nap-title">Aprovado para exportação europeia</h3>
-                            <p class="nap-desc">O registo cumpriu todas as regras sintáticas e semânticas e foi traduzido por <strong>n3-distribuicao</strong> para a norma europeia de mobilidade.</p>
+                            <p class="nap-desc">Registo conforme convertido por <strong>n3-distribuicao</strong> para a norma europeia de mobilidade.</p>
                         </div>
                     </div>
                     <div class="nap-specs">
@@ -1390,14 +1383,14 @@
                 <div class="nap-outcome nap-blocked" id="modalNapBlocked" style="display:none;">
                     <div class="nap-head">
                         <span class="nap-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="9"/>
                                 <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
                             </svg>
                         </span>
                         <div>
-                            <h3 class="nap-title">Bloqueado pelo Quality Gate (Zero Fugas)</h3>
-                            <p class="nap-desc">Este registo não saiu para o NAP e ficou retido no Painel de Qualidade para correção na entidade de origem.</p>
+                            <h3 class="nap-title">Retido pela barreira de qualidade</h3>
+                            <p class="nap-desc">Nenhuma rejeição exportada para o NAP. O registo permanece retido no Painel de Qualidade para correção na entidade de origem.</p>
                         </div>
                     </div>
                     <div class="nap-specs">
@@ -1407,7 +1400,7 @@
                         </div>
                         <div class="nap-spec-item">
                             <span class="nap-spec-label">Exportação NAP</span>
-                            <span class="nap-spec-val">Bloqueada (0 fugas)</span>
+                            <span class="nap-spec-val">Não exportado</span>
                         </div>
                         <div class="nap-spec-item">
                             <span class="nap-spec-label">Ação</span>
@@ -1485,7 +1478,7 @@
         var btnFechar = document.getElementById('btnFecharModal');
         var modalTitulo = document.getElementById('modalTitulo');
         var modalEstadoBadge = document.getElementById('modalEstadoBadge');
-        var modalFormatoBadge = document.getElementById('modalFormatoBadge');
+        var modalFormatoText = document.getElementById('modalFormatoText');
         var modalTimestamp = document.getElementById('modalTimestamp');
         var modalLote = document.getElementById('modalLote');
         var modalTabBtns = Array.prototype.slice.call(document.querySelectorAll('.modal-tab-btn'));
@@ -1657,7 +1650,10 @@
             });
             if (modalStepLabel) modalStepLabel.textContent = 'Fase ' + (currentPhase + 1) + ' de 4';
             if (btnFaseAnt) btnFaseAnt.disabled = currentPhase <= 0;
-            if (btnFaseProx) btnFaseProx.disabled = currentPhase >= 3;
+            if (btnFaseProx) {
+                btnFaseProx.disabled = false;
+                btnFaseProx.textContent = currentPhase >= 3 ? 'Concluir' : 'Próxima fase →';
+            }
         }
 
         function abrirModal(idx) {
@@ -1690,9 +1686,8 @@
                 modalEstadoBadge.className = 'badge ' + (ehValido ? 'b-ok' : 'b-err');
                 modalEstadoBadge.textContent = ehValido ? 'VÁLIDO' : 'REJEITADO';
             }
-            if (modalFormatoBadge) {
-                modalFormatoBadge.className = 'badge ' + (formato === 'JSON' ? 'b-json' : (formato === 'SIMULADOR' ? 'b-sim' : 'b-csv'));
-                modalFormatoBadge.textContent = formato;
+            if (modalFormatoText) {
+                modalFormatoText.textContent = 'Formato: ' + formato;
             }
             if (modalTimestamp) modalTimestamp.textContent = formatTs(item.timestamp);
             if (modalLote) modalLote.textContent = 'Lote: ' + (item.idLote || '—');
@@ -1860,7 +1855,13 @@
             });
         });
         if (btnFaseAnt) btnFaseAnt.addEventListener('click', function () { setTabPhase(currentPhase - 1); });
-        if (btnFaseProx) btnFaseProx.addEventListener('click', function () { setTabPhase(currentPhase + 1); });
+        if (btnFaseProx) btnFaseProx.addEventListener('click', function () {
+            if (currentPhase >= 3) {
+                fecharModal();
+            } else {
+                setTabPhase(currentPhase + 1);
+            }
+        });
 
         // Table pagination & filters
         function obterFiltradas() {
