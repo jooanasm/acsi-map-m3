@@ -7,7 +7,10 @@ import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -199,6 +202,53 @@ public class RepositorioPainel {
             ));
         }
         return resultado;
+    }
+
+    public List<ResumoAutoridadeView> listarResumoPorAutoridade(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim) {
+
+        Map<String, long[]> contadores = new LinkedHashMap<>();
+
+        StringBuilder sqlAceites = new StringBuilder(
+                "SELECT autoridade_id, COUNT(*) AS total FROM registos_validos WHERE estado_validacao = 'VALIDO'"
+        );
+        List<Object> paramsA = new ArrayList<>();
+        aplicarFiltrosAceite(sqlAceites, paramsA, autoridadeFiltro, dataInicio, dataFim);
+        sqlAceites.append(" GROUP BY autoridade_id");
+
+        jdbcTemplate.query(sqlAceites.toString(), rs -> {
+            String aut = rs.getString("autoridade_id");
+            long total = rs.getLong("total");
+            contadores.computeIfAbsent(aut, k -> new long[2])[0] = total;
+        }, paramsA.toArray());
+
+        StringBuilder sqlRej = new StringBuilder(
+                "SELECT autoridade_id, COUNT(*) AS total FROM registos_rejeitados WHERE 1=1"
+        );
+        List<Object> paramsR = new ArrayList<>();
+        aplicarFiltrosRejeicao(sqlRej, paramsR, autoridadeFiltro, dataInicio, dataFim, null);
+        sqlRej.append(" GROUP BY autoridade_id");
+
+        jdbcTemplate.query(sqlRej.toString(), rs -> {
+            String aut = rs.getString("autoridade_id");
+            long total = rs.getLong("total");
+            contadores.computeIfAbsent(aut, k -> new long[2])[1] = total;
+        }, paramsR.toArray());
+
+        List<ResumoAutoridadeView> lista = new ArrayList<>(contadores.size());
+        for (Map.Entry<String, long[]> entry : contadores.entrySet()) {
+            long aceites = entry.getValue()[0];
+            long rejeitados = entry.getValue()[1];
+            long total = aceites + rejeitados;
+            double taxa = ResumoQualidade.calcularTaxa(aceites, rejeitados);
+            lista.add(new ResumoAutoridadeView(entry.getKey(), aceites, rejeitados, total, taxa));
+        }
+
+        lista.sort(Comparator.comparingLong(ResumoAutoridadeView::totalRegistos).reversed()
+                .thenComparing(ResumoAutoridadeView::autoridadeId));
+        return lista;
     }
 
     private long contarAceites(String autoridadeFiltro, String dataInicio, String dataFim) {

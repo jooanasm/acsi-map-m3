@@ -92,6 +92,7 @@ public class PainelWebController {
             @RequestParam(name = "motivo", required = false) String motivo,
             @RequestParam(name = "dataInicio", required = false) String dataInicio,
             @RequestParam(name = "dataFim", required = false) String dataFim,
+            @RequestParam(name = "vista", required = false) String vista,
             HttpSession httpSession,
             Model model) {
 
@@ -121,6 +122,28 @@ public class PainelWebController {
         List<ResumoMotivoView> topMotivos = repositorioPainel.listarTopMotivosRejeicao(
                 autoridadeEfetiva, dataInicio, dataFim, motivo, 6
         );
+        List<ResumoAutoridadeView> resumoAutoridades = repositorioPainel.listarResumoPorAutoridade(
+                autoridadeEfetiva, dataInicio, dataFim
+        );
+
+        boolean temFiltrosAtivos = (autoridade != null && !autoridade.isBlank())
+                || (motivo != null && !motivo.isBlank())
+                || (dataInicio != null && !dataInicio.isBlank())
+                || (dataFim != null && !dataFim.isBlank())
+                || !"TODOS".equalsIgnoreCase(estado);
+
+        String vistaAtiva;
+        if ("rejeitados".equalsIgnoreCase(vista)) {
+            vistaAtiva = "ACEITES".equalsIgnoreCase(estado) ? "aceites" : "rejeitados";
+        } else if ("aceites".equalsIgnoreCase(vista)) {
+            vistaAtiva = "REJEITADOS".equalsIgnoreCase(estado) ? "rejeitados" : "aceites";
+        } else if ("resumo".equalsIgnoreCase(vista)) {
+            vistaAtiva = "resumo";
+        } else if (temFiltrosAtivos) {
+            vistaAtiva = "ACEITES".equalsIgnoreCase(estado) ? "aceites" : "rejeitados";
+        } else {
+            vistaAtiva = "resumo";
+        }
 
         model.addAttribute("sessao", sessao);
         model.addAttribute("isGlobal", isGlobal);
@@ -128,6 +151,8 @@ public class PainelWebController {
         model.addAttribute("rejeicoes", rejeicoes);
         model.addAttribute("aceites", aceites);
         model.addAttribute("topMotivos", topMotivos);
+        model.addAttribute("resumoAutoridades", resumoAutoridades);
+        model.addAttribute("vistaAtiva", vistaAtiva);
         model.addAttribute("autoridades", isGlobal ? repositorioPainel.listarAutoridadesDisponiveis() : List.of(sessao.autoridadeId()));
         model.addAttribute("codigosRegra", codigosRegra);
         model.addAttribute("rotulosRegras", rotulosRegras);
