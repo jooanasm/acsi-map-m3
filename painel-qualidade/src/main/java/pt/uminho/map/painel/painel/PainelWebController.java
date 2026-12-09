@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import pt.uminho.map.painel.acessos.ControladorAcessos;
 import pt.uminho.map.painel.acessos.SessaoUtilizador;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -20,6 +22,22 @@ import java.util.Optional;
 public class PainelWebController {
 
     private static final String SESSION_TOKEN_KEY = "MAP_AUTH_TOKEN";
+
+    private static final Map<String, String> DESCRICOES_REGRAS = Map.ofEntries(
+            Map.entry("REC-001", "Entidade não registada"),
+            Map.entry("REC-002", "Lote vazio ou ilegível"),
+            Map.entry("NORM-001", "Formato sem conversor configurado"),
+            Map.entry("NORM-002", "Estrutura do registo inválida"),
+            Map.entry("VAL-SIN-001", "Linha ou rota em falta"),
+            Map.entry("VAL-SIN-002", "Viagem ou paragem em falta"),
+            Map.entry("VAL-SIN-003", "Formato de hora inválido"),
+            Map.entry("VAL-SIN-004", "Coordenadas geográficas em falta"),
+            Map.entry("VAL-SIN-005", "Veículo ou velocidade em falta"),
+            Map.entry("VAL-SEM-001", "Hora de chegada inválida"),
+            Map.entry("VAL-SEM-002", "Coordenadas fora do Minho"),
+            Map.entry("VAL-SEM-003", "Velocidade acima do limite"),
+            Map.entry("VAL-SEM-004", "Data/hora do evento incoerente")
+    );
 
     private final ControladorAcessos controladorAcessos;
     private final ControladorPainel controladorPainel;
@@ -95,13 +113,20 @@ public class PainelWebController {
                 ? List.of()
                 : repositorioPainel.listarAceites(autoridadeEfetiva, dataInicio, dataFim, 100);
 
+        List<String> codigosRegra = repositorioPainel.listarCodigosRegraDisponiveis();
+        Map<String, String> rotulosRegras = new LinkedHashMap<>();
+        for (String cod : codigosRegra) {
+            rotulosRegras.put(cod, formatarRotuloRegra(cod));
+        }
+
         model.addAttribute("sessao", sessao);
         model.addAttribute("isGlobal", isGlobal);
         model.addAttribute("resumo", resumo);
         model.addAttribute("rejeicoes", rejeicoes);
         model.addAttribute("aceites", aceites);
         model.addAttribute("autoridades", isGlobal ? repositorioPainel.listarAutoridadesDisponiveis() : List.of(sessao.autoridadeId()));
-        model.addAttribute("codigosRegra", repositorioPainel.listarCodigosRegraDisponiveis());
+        model.addAttribute("codigosRegra", codigosRegra);
+        model.addAttribute("rotulosRegras", rotulosRegras);
 
         model.addAttribute("filtroAutoridade", autoridadeEfetiva != null ? autoridadeEfetiva : "");
         model.addAttribute("filtroEstado", estado);
@@ -132,5 +157,13 @@ public class PainelWebController {
         model.addAttribute("sessao", sessaoOpt.get());
         model.addAttribute("rejeicao", rejOpt.get());
         return "rejeicao-detalhe";
+    }
+
+    static String formatarRotuloRegra(String codigoRegra) {
+        if (codigoRegra == null) {
+            return "";
+        }
+        String descricao = DESCRICOES_REGRAS.get(codigoRegra);
+        return descricao != null ? descricao + " (" + codigoRegra + ")" : codigoRegra;
     }
 }

@@ -184,6 +184,9 @@
             gap: 12px;
             align-items: end;
         }
+        .filters > div {
+            min-width: 0;
+        }
         .filters label {
             display: block;
             font-size: 0.78rem;
@@ -200,6 +203,7 @@
             font-size: 0.88rem;
             color: #0f172a;
             background: #ffffff;
+            text-overflow: ellipsis;
         }
         .filters select:disabled {
             background: #f1f5f9;
@@ -395,10 +399,13 @@
                 </select>
             </div>
             <div>
-                <label for="motivo">Código de regra</label>
+                <label for="motivo">Motivo da rejeição</label>
                 <select id="motivo" name="motivo">
                     <option value="" th:selected="${filtroMotivo == ''}">Todos os motivos</option>
-                    <option th:each="cod : ${codigosRegra}" th:value="${cod}" th:text="${cod}" th:selected="${filtroMotivo == cod}"></option>
+                    <option th:each="cod : ${codigosRegra}"
+                            th:value="${cod}"
+                            th:text="${rotulosRegras != null and rotulosRegras.containsKey(cod) ? rotulosRegras.get(cod) : cod}"
+                            th:selected="${filtroMotivo == cod}"></option>
                 </select>
             </div>
             <div>
