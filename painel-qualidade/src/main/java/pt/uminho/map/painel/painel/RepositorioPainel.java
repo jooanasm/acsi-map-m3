@@ -155,6 +155,52 @@ public class RepositorioPainel {
         );
     }
 
+    public List<ResumoMotivoView> listarTopMotivosRejeicao(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim,
+            String motivo,
+            int limite) {
+
+        int lim = Math.max(1, Math.min(limite, 10));
+        StringBuilder sql = new StringBuilder(
+                """
+                SELECT codigo_regra, COUNT(*) AS total
+                FROM registos_rejeitados
+                WHERE 1=1
+                """
+        );
+        List<Object> params = new ArrayList<>();
+        aplicarFiltrosRejeicao(sql, params, autoridadeFiltro, dataInicio, dataFim, motivo);
+        sql.append(" GROUP BY codigo_regra ORDER BY total DESC, codigo_regra ASC LIMIT ?");
+        params.add(lim);
+
+        List<Object[]> linhas = jdbcTemplate.query(
+                sql.toString(),
+                (rs, rowNum) -> new Object[]{rs.getString("codigo_regra"), rs.getLong("total")},
+                params.toArray()
+        );
+        long soma = 0L;
+        for (Object[] linha : linhas) {
+            soma += (Long) linha[1];
+        }
+        long divisor = soma > 0 ? soma : 1L;
+
+        List<ResumoMotivoView> resultado = new ArrayList<>(linhas.size());
+        for (Object[] linha : linhas) {
+            String codigo = (String) linha[0];
+            long total = (Long) linha[1];
+            double pct = Math.round((total * 1000.0) / divisor) / 10.0;
+            resultado.add(new ResumoMotivoView(
+                    codigo,
+                    PainelWebController.formatarRotuloRegra(codigo),
+                    total,
+                    pct
+            ));
+        }
+        return resultado;
+    }
+
     private long contarAceites(String autoridadeFiltro, String dataInicio, String dataFim) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM registos_validos WHERE estado_validacao = 'VALIDO'");
         List<Object> params = new ArrayList<>();

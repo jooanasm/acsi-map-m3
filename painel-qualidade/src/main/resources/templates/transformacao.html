@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minho Access Point — Transformação &amp; Pipeline</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #F8FAFC;
+            color: #0F172A;
+            margin: 0;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout App Shell */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 240px;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            z-index: 20;
+        }
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 20px 18px;
+            border-bottom: 1px solid #F1F5F9;
+            text-decoration: none;
+            color: inherit;
+        }
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: #0F3D3E;
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+        }
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .brand-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #0F172A;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+        .brand-subtitle {
+            font-size: 0.74rem;
+            color: #64748B;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            overflow-y: auto;
+        }
+        .nav-section-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94A3B8;
+            padding: 4px 10px 8px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: #475569;
+            text-decoration: none;
+            font-size: 0.87rem;
+            font-weight: 500;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .nav-link svg {
+            width: 17px;
+            height: 17px;
+            color: #64748B;
+            flex-shrink: 0;
+            transition: color 0.15s ease;
+        }
+        .nav-link:hover {
+            background: #F8FAFC;
+            color: #0F172A;
+        }
+        .nav-link:hover svg { color: #0F3D3E; }
+        .nav-link.active {
+            background: #F0F7F7;
+            color: #0F3D3E;
+            font-weight: 600;
+        }
+        .nav-link.active svg { color: #0F3D3E; }
+
+        .sidebar-footer {
+            padding: 16px;
+            border-top: 1px solid #E2E8F0;
+            background: #FFFFFF;
+        }
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            background: #E6F2F2;
+            color: #0F3D3E;
+            border: 1px solid #CBE3E3;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            flex-shrink: 0;
+        }
+        .user-meta { min-width: 0; flex: 1; }
+        .user-name {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #0F172A;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+        .scope-badge {
+            display: inline-block;
+            margin-top: 3px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: #475569;
+            font-size: 0.71rem;
+            font-weight: 600;
+        }
+        .logout-form { margin: 0; }
+        .btn-logout {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #64748B;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-logout svg { width: 14px; height: 14px; }
+        .btn-logout:hover {
+            background: #F8FAFC;
+            color: #0F172A;
+            border-color: #CBD5E1;
+        }
+
+        /* Main Area */
+        .main-content {
+            margin-left: 240px;
+            flex: 1;
+            min-width: 0;
+            padding: 32px;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .page-header {
+            margin-bottom: 24px;
+        }
+        .page-header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: #0F172A;
+            line-height: 1.25;
+        }
+        .page-header p {
+            margin: 5px 0 0;
+            font-size: 0.88rem;
+            color: #64748B;
+        }
+
+        /* Pipeline Visual Flow Bar */
+        .pipeline-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px 22px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+            margin-bottom: 22px;
+        }
+        .pipeline-flow {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+            align-items: stretch;
+            gap: 12px;
+        }
+        .stage-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 15px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+        .stage-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .stage-tag {
+            font-size: 0.69rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .tag-p1 { background: #E0F2FE; color: #0369A1; }
+        .tag-p2n { background: #CCFBF1; color: #0F766E; }
+        .tag-p2v { background: #FEF3C7; color: #B45309; }
+        .tag-p3 { background: #DCFCE7; color: #15803D; }
+
+        .stage-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 2px;
+        }
+        .stage-sub {
+            font-size: 0.74rem;
+            color: #64748B;
+            margin-bottom: 10px;
+        }
+        .stage-count {
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            color: #0F172A;
+            line-height: 1.2;
+        }
+        .stage-detail {
+            font-size: 0.74rem;
+            color: #64748B;
+            margin-top: 3px;
+            font-variant-numeric: tabular-nums;
+        }
+        .stage-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94A3B8;
+        }
+        .stage-arrow svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Live Demo Action Bar */
+        .demo-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px 22px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+            margin-bottom: 22px;
+        }
+        .demo-grid {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .demo-info {
+            flex: 1;
+            min-width: 260px;
+        }
+        .demo-info h2 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0F172A;
+        }
+        .demo-info p {
+            margin: 0;
+            font-size: 0.83rem;
+            color: #64748B;
+        }
+        .demo-form {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 240px;
+        }
+        .field-group label {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 5px;
+        }
+        .field-group select {
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: #0F172A;
+            background: #FFFFFF;
+        }
+        .field-group select:focus {
+            outline: none;
+            border-color: #0F3D3E;
+            box-shadow: 0 0 0 3px rgba(15, 61, 62, 0.12);
+        }
+        .btn-primary {
+            height: 38px;
+            padding: 0 18px;
+            border-radius: 8px;
+            border: 1px solid #0F3D3E;
+            background: #0F3D3E;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-primary svg { width: 15px; height: 15px; }
+        .btn-primary:hover {
+            background: #155253;
+            border-color: #155253;
+        }
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .flash-banner {
+            margin-top: 14px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .flash-ok {
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+        }
+        .flash-err {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+
+        /* 3-Column Visual Comparator */
+        .comparator-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+        .comparator-head {
+            padding: 16px 22px;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .comparator-head h2 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0F172A;
+        }
+        .comparator-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            color: #64748B;
+        }
+        .comparator-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            padding: 20px 22px;
+            background: #FAFCFD;
+        }
+        .comp-col {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+        }
+        .comp-col-head {
+            padding: 14px 16px 12px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .comp-col-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .step-label {
+            font-size: 0.69rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #0F3D3E;
+        }
+        .comp-col-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #0F172A;
+            margin: 0;
+        }
+        .comp-col-sub {
+            font-size: 0.76rem;
+            color: #64748B;
+            margin-top: 2px;
+        }
+
+        /* 3-Filters Checklist inside Column 2 */
+        .filters-checklist {
+            padding: 10px 14px;
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .filter-step {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: #334155;
+        }
+        .filter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .fp-ok {
+            background: #DCFCE7;
+            color: #166534;
+        }
+        .fp-fail {
+            background: #FFE4E6;
+            color: #BE123C;
+        }
+        .fp-skip {
+            background: #F1F5F9;
+            color: #64748B;
+        }
+
+        .code-viewer {
+            margin: 0;
+            padding: 14px 16px;
+            background: #0F172A;
+            color: #E2E8F0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.76rem;
+            line-height: 1.55;
+            overflow: auto;
+            flex: 1;
+            min-height: 260px;
+            max-height: 360px;
+            white-space: pre;
+            tab-size: 2;
+        }
+
+        /* Selectable Records Table */
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+            overflow: hidden;
+        }
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 22px;
+            flex-wrap: wrap;
+        }
+        .section-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .section-head h2 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0F172A;
+        }
+        .count-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: #475569;
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+        .table-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tab-chip {
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #475569;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.77rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .tab-chip:hover {
+            border-color: #0F3D3E;
+            color: #0F3D3E;
+        }
+        .tab-chip.active {
+            background: #0F3D3E;
+            border-color: #0F3D3E;
+            color: #FFFFFF;
+        }
+        .filter-inline {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .filter-inline select {
+            height: 30px;
+            padding: 0 9px;
+            border: 1px solid #CBD5E1;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            color: #0F172A;
+            background: #FFFFFF;
+        }
+
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th {
+            text-align: left;
+            padding: 10px 14px;
+            background: #F8FAFC;
+            border-top: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+            color: #64748B;
+            font-size: 0.71rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+        th:first-child, td:first-child { padding-left: 22px; }
+        th:last-child, td:last-child { padding-right: 22px; }
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #F1F5F9;
+            vertical-align: middle;
+            color: #1E293B;
+        }
+        tbody tr.rec-row {
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+        }
+        tbody tr.rec-row:hover { background: #F8FAFC; }
+        tbody tr.rec-row.selected {
+            background: #F0F7F7;
+        }
+        tbody tr.rec-row.selected td:first-child {
+            box-shadow: inset 3px 0 0 #0F3D3E;
+        }
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.79rem;
+            color: #475569;
+            white-space: nowrap;
+        }
+        .authority-cell {
+            font-weight: 600;
+            color: #0F172A;
+            white-space: nowrap;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .b-ok { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
+        .b-err { background: #FFF1F2; border-color: #FECDD3; color: #BE123C; }
+        .b-csv { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; }
+        .b-json { background: #F5F3FF; border-color: #DDD6FE; color: #6D28D9; }
+        .b-sim { background: #ECFEFF; border-color: #A5F3FC; color: #0E7490; }
+        .b-nap { background: #F0FDF4; border-color: #BBF7D0; color: #15803D; }
+        .b-warn { background: #FFFBEB; border-color: #FDE68A; color: #B45309; }
+        .b-neutral { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
+
+        .btn-inspect {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 7px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #334155;
+            font-family: inherit;
+            font-size: 0.77rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        tr.rec-row.selected .btn-inspect {
+            border-color: #0F3D3E;
+            color: #0F3D3E;
+            background: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            padding: 24px 22px;
+            margin: 0;
+            color: #64748B;
+            font-size: 0.87rem;
+            border-top: 1px solid #F1F5F9;
+        }
+
+        /* Responsive */
+        @media (max-width: 1180px) {
+            .pipeline-flow {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .stage-arrow { display: none; }
+            .comparator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 900px) {
+            .app-shell { flex-direction: column; }
+            .sidebar {
+                position: static;
+                width: 100%;
+                border-right: 0;
+                border-bottom: 1px solid #E2E8F0;
+            }
+            .sidebar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 10px 16px;
+                gap: 6px;
+            }
+            .nav-section-label { display: none; }
+            .sidebar-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                flex-wrap: wrap;
+                padding: 12px 16px;
+            }
+            .user-card { margin-bottom: 0; }
+            .btn-logout { width: auto; }
+            .main-content {
+                margin-left: 0;
+                padding: 20px 16px 36px;
+            }
+        }
+        @media (max-width: 600px) {
+            .pipeline-flow { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a th:href="@{/painel}" class="sidebar-brand">
+            <span class="brand-mark">MAP</span>
+            <span class="brand-text">
+                <span class="brand-title">MAP</span>
+                <span class="brand-subtitle">Minho Access Point</span>
+            </span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Navegação principal">
+            <span class="nav-section-label">Monitorização</span>
+            <a th:href="@{/painel#resumo}" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span>Resumo de Qualidade</span>
+            </a>
+            <a th:href="@{/painel/transformacao}" class="nav-link active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8"/>
+                    <line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/>
+                    <line x1="15" y1="15" x2="21" y2="21"/>
+                    <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+                <span>Transformação &amp; Pipeline</span>
+            </a>
+            <a th:href="@{/painel#rejeitados}" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span>Registos Rejeitados</span>
+            </a>
+            <a th:href="@{/painel#aceites}" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <span>Registos Aceites</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer" th:with="nomeLimpo=${sessao.nome != null ? #strings.trim(sessao.nome) : ''}">
+            <div class="user-card">
+                <span class="user-avatar"
+                      th:text="${!#strings.isEmpty(nomeLimpo) ? #strings.toUpperCase(#strings.substring(nomeLimpo, 0, 1)) + (#strings.contains(nomeLimpo, ' ') ? #strings.toUpperCase(#strings.substring(#strings.trim(#strings.substringAfter(nomeLimpo, ' ')), 0, 1)) : '') : 'U'}">U</span>
+                <div class="user-meta">
+                    <span class="user-name" th:text="${sessao.nome}">Utilizador</span>
+                    <span class="scope-badge"
+                          th:text="${sessao.autoridadeId == 'GLOBAL' ? 'Global' : sessao.autoridadeId}">Global</span>
+                </div>
+            </div>
+            <form method="post" th:action="@{/logout}" class="logout-form">
+                <button type="submit" class="btn-logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>Terminar sessão</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h1>Transformação &amp; Pipeline</h1>
+                <p>Visualização ao vivo da uniformização multientidade: Ingestão (P1) → Pipes &amp; Filters (P2) → Exportação NeTEx / SIRI (P3)</p>
+            </header>
+
+            <!-- 1. Fluxo visual do Pipeline com contadores reais -->
+            <section class="pipeline-card" aria-label="Fluxo do pipeline de dados">
+                <div class="pipeline-flow">
+                    <div class="stage-box">
+                        <div class="stage-top">
+                            <span class="stage-tag tag-p1">Etapa 1 · P1</span>
+                        </div>
+                        <div class="stage-title">Ingestão P1</div>
+                        <div class="stage-sub">n1-ingestao · Splitter CSV/JSON</div>
+                        <div>
+                            <div class="stage-count" th:text="${metricas.totalRecebidosP1}">0</div>
+                            <div class="stage-detail" th:text="${metricas.totalLotesP1 + ' lote(s) aceites'}">0 lote(s)</div>
+                        </div>
+                    </div>
+
+                    <div class="stage-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </div>
+
+                    <div class="stage-box">
+                        <div class="stage-top">
+                            <span class="stage-tag tag-p2n">Etapa 2 · P2</span>
+                        </div>
+                        <div class="stage-title">Normalização P2</div>
+                        <div class="stage-sub">n2-validacao · Filtro 1 Canónico</div>
+                        <div>
+                            <div class="stage-count" th:text="${metricas.totalNormalizadosP2}">0</div>
+                            <div class="stage-detail">convertidos para Modelo Canónico</div>
+                        </div>
+                    </div>
+
+                    <div class="stage-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </div>
+
+                    <div class="stage-box">
+                        <div class="stage-top">
+                            <span class="stage-tag tag-p2v">Etapa 3 · P2</span>
+                        </div>
+                        <div class="stage-title">Validação P2</div>
+                        <div class="stage-sub">Filtros 2 e 3 · Sintática e Semântica</div>
+                        <div>
+                            <div class="stage-count" th:text="${metricas.totalValidosP2}">0</div>
+                            <div class="stage-detail" th:text="${metricas.totalValidosP2 + ' válidos · ' + metricas.totalRejeitadosP2 + ' rejeitados'}">0 válidos · 0 rejeitados</div>
+                        </div>
+                    </div>
+
+                    <div class="stage-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </div>
+
+                    <div class="stage-box">
+                        <div class="stage-top">
+                            <span class="stage-tag tag-p3">Etapa 4 · P3</span>
+                        </div>
+                        <div class="stage-title">Exportação NAP P3</div>
+                        <div class="stage-sub">n3-distribuicao · NeTEx / SIRI</div>
+                        <div>
+                            <div class="stage-count" th:text="${metricas.totalExportadosP3}">0</div>
+                            <div class="stage-detail" th:text="${metricas.conjuntosConfirmadosP3 + ' conjunto(s) confirmados'}">0 conjunto(s)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Demonstração ao vivo com dados reais do MAP -->
+            <section class="demo-card" aria-label="Demonstração ao vivo com dados reais do MAP">
+                <div class="demo-grid">
+                    <div class="demo-info">
+                        <h2>Demonstração ao vivo com Dados Reais do MAP</h2>
+                        <p>Submete amostras GTFS reais do Minho (TUB Braga, TUBA Barcelos, Guimabus, MobiAve Famalicão, CIM Ave e CIM Cávado) em formatos heterogéneos (CSV e JSON) diretamente para <code>n1-ingestao</code>.</p>
+                    </div>
+                    <form method="post" th:action="@{/painel/transformacao/ingerir}" class="demo-form" id="formDemoReal">
+                        <div class="field-group">
+                            <label for="autoridadeDemo">Entidade(s) do MAP a ingerir</label>
+                            <select id="autoridadeDemo" name="autoridadeDemo">
+                                <option value="TODAS" th:if="${isGlobal}">Todas as entidades do MAP (6 feeds reais)</option>
+                                <option th:each="a : ${amostras}"
+                                        th:value="${a.autoridadeId}"
+                                        th:text="${a.nomeExibicao}"
+                                        th:selected="${filtroAutoridade == a.autoridadeId}"></option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary" id="btnIngerirDemo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            <span>Ingerir e Transformar Dados Reais do MAP</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div th:if="${demoMensagem != null}"
+                     th:class="${demoSucesso ? 'flash-banner flash-ok' : 'flash-banner flash-err'}"
+                     th:text="${demoMensagem}">Resultado da ingestão</div>
+            </section>
+
+            <!-- 3. Comparador visual "Antes -> Durante -> Depois" (3 colunas lado a lado) -->
+            <section class="comparator-card" aria-label="Comparador visual de transformação">
+                <div class="comparator-head">
+                    <h2>Comparador Visual: Antes → Durante → Depois</h2>
+                    <div class="comparator-meta" th:if="${selecionado != null}">
+                        <span class="badge b-neutral" id="compAutoridade" th:text="${selecionado.autoridadeId}">AT-BRAGA</span>
+                        <span class="badge"
+                              id="compEstado"
+                              th:classappend="${selecionado.estado == 'VALIDO' ? 'b-ok' : 'b-err'}"
+                              th:text="${selecionado.estado == 'VALIDO' ? 'VÁLIDO' : 'REJEITADO'}">VÁLIDO</span>
+                        <span class="mono" id="compLote" th:text="'Lote: ' + ${selecionado.idLote}">Lote</span>
+                    </div>
+                </div>
+
+                <p class="empty-state" th:if="${selecionado == null}">
+                    Ainda não existem registos processados para o âmbito atual. Clique em <strong>Ingerir e Transformar Dados Reais do MAP</strong> acima para demonstrar o pipeline ao vivo.
+                </p>
+
+                <div class="comparator-grid" th:if="${selecionado != null}">
+                    <!-- Coluna 1: Entrada (Dado Bruto) -->
+                    <div class="comp-col">
+                        <div class="comp-col-head">
+                            <div class="comp-col-top">
+                                <span class="step-label">1 · Antes</span>
+                                <span class="badge"
+                                      id="compFormatoEntrada"
+                                      th:classappend="${selecionado.formatoEntrada == 'JSON' ? 'b-json' : (selecionado.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
+                                      th:text="${selecionado.formatoEntrada}">CSV</span>
+                            </div>
+                            <h3 class="comp-col-title">Entrada (Dado Bruto)</h3>
+                            <div class="comp-col-sub">Payload original tal como chegou da fonte</div>
+                        </div>
+                        <pre class="code-viewer" id="codeBruto" th:text="${selecionado.payloadBruto}"></pre>
+                    </div>
+
+                    <!-- Coluna 2: Uniformização (n2-validacao) -->
+                    <div class="comp-col">
+                        <div class="comp-col-head">
+                            <div class="comp-col-top">
+                                <span class="step-label">2 · Durante</span>
+                                <span class="badge b-neutral">Modelo Canónico</span>
+                            </div>
+                            <h3 class="comp-col-title">Uniformização (<code>n2-validacao</code>)</h3>
+                            <div class="comp-col-sub">Arquitetura Pipes &amp; Filters (3 filtros sequenciais)</div>
+                        </div>
+                        <div class="filters-checklist">
+                            <div class="filter-step">
+                                <span>Filtro 1: Normalização</span>
+                                <span id="pillF1"
+                                      class="filter-pill"
+                                      th:classappend="${selecionado.filtro1NormalizacaoOk ? 'fp-ok' : 'fp-fail'}"
+                                      th:text="${selecionado.filtro1NormalizacaoOk ? '✓ Passou' : '✕ Falhou'}">✓ Passou</span>
+                            </div>
+                            <div class="filter-step">
+                                <span>Filtro 2: Validação Sintática</span>
+                                <span id="pillF2"
+                                      class="filter-pill"
+                                      th:classappend="${selecionado.filtro2SintaticaOk ? 'fp-ok' : (selecionado.filtro1NormalizacaoOk ? 'fp-fail' : 'fp-skip')}"
+                                      th:text="${selecionado.filtro2SintaticaOk ? '✓ Passou' : (selecionado.filtro1NormalizacaoOk ? '✕ Falhou' : '— Ignorado')}">✓ Passou</span>
+                            </div>
+                            <div class="filter-step">
+                                <span>Filtro 3: Validação Semântica</span>
+                                <span id="pillF3"
+                                      class="filter-pill"
+                                      th:classappend="${selecionado.filtro3SemanticaOk ? 'fp-ok' : (selecionado.filtro2SintaticaOk ? 'fp-fail' : 'fp-skip')}"
+                                      th:text="${selecionado.filtro3SemanticaOk ? '✓ Passou' : (selecionado.filtro2SintaticaOk ? '✕ Falhou' : '— Ignorado')}">✓ Passou</span>
+                            </div>
+                        </div>
+                        <pre class="code-viewer" id="codeCanonico" th:text="${selecionado.payloadCanonico}"></pre>
+                    </div>
+
+                    <!-- Coluna 3: Saída (Formato NAP) -->
+                    <div class="comp-col">
+                        <div class="comp-col-head">
+                            <div class="comp-col-top">
+                                <span class="step-label">3 · Depois</span>
+                                <span class="badge"
+                                      id="compFormatoNap"
+                                      th:classappend="${selecionado.formatoNap == 'RETIDO' ? 'b-err' : 'b-nap'}"
+                                      th:text="${selecionado.formatoNap == 'NETEX' ? 'NeTEx 1.0-min' : (selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO')}">NeTEx 1.0-min</span>
+                            </div>
+                            <h3 class="comp-col-title">Saída (Formato NAP)</h3>
+                            <div class="comp-col-sub" id="compEstadoNap"
+                                 th:text="${selecionado.estadoExportacaoNap == 'CONFIRMADO' ? 'Entregue e confirmado no NAP (IMT)' : (selecionado.estadoExportacaoNap == 'RETIDO' ? 'Bloqueado pelo Quality Gate (não exportado)' : 'Pronto / em agregação para exportação NAP')}">Pronto a exportar</div>
+                        </div>
+                        <pre class="code-viewer" id="codeNap" th:text="${selecionado.payloadNap}"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Tabela interativa de registos processados -->
+            <section class="card" aria-label="Registos processados no pipeline">
+                <div class="section-head">
+                    <div class="section-title-group">
+                        <h2>Registos Processados Recentemente</h2>
+                        <span class="count-pill"
+                              th:text="${#lists.size(registos) + (#lists.size(registos) == 1 ? ' registo' : ' registos')}">0 registos</span>
+                    </div>
+                    <div class="table-controls">
+                        <button type="button" class="tab-chip active" data-filter="ALL">Todos</button>
+                        <button type="button" class="tab-chip" data-filter="VALIDO">Válidos</button>
+                        <button type="button" class="tab-chip" data-filter="REJEITADO">Rejeitados</button>
+                        <button type="button" class="tab-chip" data-filter="CSV">CSV</button>
+                        <button type="button" class="tab-chip" data-filter="JSON">JSON</button>
+                        <form method="get" th:action="@{/painel/transformacao}" class="filter-inline" th:if="${isGlobal}">
+                            <select name="autoridade" onchange="this.form.submit()" aria-label="Filtrar por autoridade">
+                                <option value="" th:selected="${filtroAutoridade == ''}">Todas as autoridades</option>
+                                <option th:each="aut : ${autoridades}"
+                                        th:value="${aut}"
+                                        th:text="${aut}"
+                                        th:selected="${filtroAutoridade == aut}"></option>
+                            </select>
+                        </form>
+                    </div>
+                </div>
+
+                <p class="empty-state" th:if="${#lists.isEmpty(registos)}">Sem registos processados para apresentar.</p>
+
+                <div class="table-wrap" th:if="${!#lists.isEmpty(registos)}">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Data / Hora (UTC)</th>
+                            <th>Autoridade</th>
+                            <th>Formato Entrada</th>
+                            <th>Linha / Campo</th>
+                            <th>Resultado P2</th>
+                            <th>Saída NAP</th>
+                            <th>Comparar</th>
+                        </tr>
+                        </thead>
+                        <tbody id="tabelaTransformacao">
+                        <tr th:each="r, stat : ${registos}"
+                            class="rec-row"
+                            th:classappend="${selecionado != null and selecionado.idRegisto == r.idRegisto ? 'selected' : ''}"
+                            th:attr="data-estado=${r.estado},
+                                     data-formato=${r.formatoEntrada},
+                                     data-autoridade=${r.autoridadeId},
+                                     data-lote=${r.idLote},
+                                     data-f1=${r.filtro1NormalizacaoOk},
+                                     data-f2=${r.filtro2SintaticaOk},
+                                     data-f3=${r.filtro3SemanticaOk},
+                                     data-formato-nap=${r.formatoNap},
+                                     data-estado-nap=${r.estadoExportacaoNap}">
+                            <td class="mono"
+                                th:text="${#strings.length(r.timestamp) >= 19 ? #strings.replace(#strings.substring(r.timestamp, 0, 19), 'T', ' ') : r.timestamp}">2026-12-09 21:00:00</td>
+                            <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${r.formatoEntrada == 'JSON' ? 'b-json' : (r.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
+                                      th:text="${r.formatoEntrada}">CSV</span>
+                            </td>
+                            <td class="mono" th:text="${r.linhaId != null ? r.linhaId : '—'}">995</td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${r.estado == 'VALIDO' ? 'b-ok' : 'b-err'}"
+                                      th:text="${r.estado == 'VALIDO' ? 'VÁLIDO' : r.codigoRegra}">VÁLIDO</span>
+                            </td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${r.formatoNap == 'RETIDO' ? 'b-neutral' : (r.estadoExportacaoNap == 'CONFIRMADO' ? 'b-nap' : 'b-warn')}"
+                                      th:text="${r.formatoNap == 'RETIDO' ? 'RETIDO' : (r.formatoNap + ' · ' + (r.estadoExportacaoNap == 'CONFIRMADO' ? 'Confirmado' : 'Pronto'))}">NETEX</span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn-inspect">Inspecionar &rsaquo;</button>
+                                <textarea hidden class="js-bruto" th:text="${r.payloadBruto}"></textarea>
+                                <textarea hidden class="js-canonico" th:text="${r.payloadCanonico}"></textarea>
+                                <textarea hidden class="js-nap" th:text="${r.payloadNap}"></textarea>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+    (function () {
+        var formDemo = document.getElementById('formDemoReal');
+        var btnDemo = document.getElementById('btnIngerirDemo');
+        if (formDemo && btnDemo) {
+            formDemo.addEventListener('submit', function () {
+                btnDemo.disabled = true;
+                var span = btnDemo.querySelector('span');
+                if (span) span.textContent = 'A ingerir e transformar no pipeline...';
+            });
+        }
+
+        var rows = Array.prototype.slice.call(document.querySelectorAll('#tabelaTransformacao tr.rec-row'));
+        var compAut = document.getElementById('compAutoridade');
+        var compEstado = document.getElementById('compEstado');
+        var compLote = document.getElementById('compLote');
+        var compFormatoEntrada = document.getElementById('compFormatoEntrada');
+        var compFormatoNap = document.getElementById('compFormatoNap');
+        var compEstadoNap = document.getElementById('compEstadoNap');
+        var pillF1 = document.getElementById('pillF1');
+        var pillF2 = document.getElementById('pillF2');
+        var pillF3 = document.getElementById('pillF3');
+        var codeBruto = document.getElementById('codeBruto');
+        var codeCanonico = document.getElementById('codeCanonico');
+        var codeNap = document.getElementById('codeNap');
+
+        function atualizarFiltroPill(el, ok, anteriorOk) {
+            if (!el) return;
+            el.className = 'filter-pill ' + (ok ? 'fp-ok' : (anteriorOk ? 'fp-fail' : 'fp-skip'));
+            el.textContent = ok ? '✓ Passou' : (anteriorOk ? '✕ Falhou' : '— Ignorado');
+        }
+
+        function selecionarLinha(tr) {
+            rows.forEach(function (r) { r.classList.remove('selected'); });
+            tr.classList.add('selected');
+
+            var estado = tr.getAttribute('data-estado') || '';
+            var formato = tr.getAttribute('data-formato') || 'CSV';
+            var autoridade = tr.getAttribute('data-autoridade') || '';
+            var lote = tr.getAttribute('data-lote') || '';
+            var f1 = tr.getAttribute('data-f1') === 'true';
+            var f2 = tr.getAttribute('data-f2') === 'true';
+            var f3 = tr.getAttribute('data-f3') === 'true';
+            var formatoNap = tr.getAttribute('data-formato-nap') || '';
+            var estadoNap = tr.getAttribute('data-estado-nap') || '';
+
+            if (compAut) compAut.textContent = autoridade;
+            if (compEstado) {
+                compEstado.className = 'badge ' + (estado === 'VALIDO' ? 'b-ok' : 'b-err');
+                compEstado.textContent = estado === 'VALIDO' ? 'VÁLIDO' : 'REJEITADO';
+            }
+            if (compLote) compLote.textContent = 'Lote: ' + lote;
+            if (compFormatoEntrada) {
+                compFormatoEntrada.className = 'badge ' + (formato === 'JSON' ? 'b-json' : (formato === 'SIMULADOR' ? 'b-sim' : 'b-csv'));
+                compFormatoEntrada.textContent = formato;
+            }
+            atualizarFiltroPill(pillF1, f1, true);
+            atualizarFiltroPill(pillF2, f2, f1);
+            atualizarFiltroPill(pillF3, f3, f2);
+
+            if (compFormatoNap) {
+                compFormatoNap.className = 'badge ' + (formatoNap === 'RETIDO' ? 'b-err' : 'b-nap');
+                compFormatoNap.textContent = formatoNap === 'NETEX' ? 'NeTEx 1.0-min' : (formatoNap === 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO');
+            }
+            if (compEstadoNap) {
+                compEstadoNap.textContent = estadoNap === 'CONFIRMADO'
+                    ? 'Entregue e confirmado no NAP (IMT)'
+                    : (estadoNap === 'RETIDO'
+                        ? 'Bloqueado pelo Quality Gate (não exportado)'
+                        : 'Pronto / em agregação para exportação NAP');
+            }
+
+            var tBruto = tr.querySelector('.js-bruto');
+            var tCanon = tr.querySelector('.js-canonico');
+            var tNap = tr.querySelector('.js-nap');
+            if (codeBruto && tBruto) codeBruto.textContent = tBruto.value;
+            if (codeCanonico && tCanon) codeCanonico.textContent = tCanon.value;
+            if (codeNap && tNap) codeNap.textContent = tNap.value;
+        }
+
+        rows.forEach(function (tr) {
+            tr.addEventListener('click', function () {
+                selecionarLinha(tr);
+            });
+        });
+
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.tab-chip'));
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                chips.forEach(function (c) { c.classList.remove('active'); });
+                chip.classList.add('active');
+                var filtro = chip.getAttribute('data-filter');
+                var primeiroVisivel = null;
+                rows.forEach(function (tr) {
+                    var est = tr.getAttribute('data-estado');
+                    var fmt = tr.getAttribute('data-formato');
+                    var visivel = filtro === 'ALL'
+                        || (filtro === 'VALIDO' && est === 'VALIDO')
+                        || (filtro === 'REJEITADO' && est === 'REJEITADO')
+                        || (filtro === 'CSV' && fmt === 'CSV')
+                        || (filtro === 'JSON' && fmt === 'JSON');
+                    tr.style.display = visivel ? '' : 'none';
+                    if (visivel && !primeiroVisivel) primeiroVisivel = tr;
+                });
+                if (primeiroVisivel) {
+                    selecionarLinha(primeiroVisivel);
+                }
+            });
+        });
+    })();
+</script>
+</body>
+</html>

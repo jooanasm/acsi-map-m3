@@ -118,12 +118,16 @@ public class PainelWebController {
         for (String cod : codigosRegra) {
             rotulosRegras.put(cod, formatarRotuloRegra(cod));
         }
+        List<ResumoMotivoView> topMotivos = repositorioPainel.listarTopMotivosRejeicao(
+                autoridadeEfetiva, dataInicio, dataFim, motivo, 6
+        );
 
         model.addAttribute("sessao", sessao);
         model.addAttribute("isGlobal", isGlobal);
         model.addAttribute("resumo", resumo);
         model.addAttribute("rejeicoes", rejeicoes);
         model.addAttribute("aceites", aceites);
+        model.addAttribute("topMotivos", topMotivos);
         model.addAttribute("autoridades", isGlobal ? repositorioPainel.listarAutoridadesDisponiveis() : List.of(sessao.autoridadeId()));
         model.addAttribute("codigosRegra", codigosRegra);
         model.addAttribute("rotulosRegras", rotulosRegras);
@@ -159,7 +163,7 @@ public class PainelWebController {
         return "rejeicao-detalhe";
     }
 
-    static String formatarRotuloRegra(String codigoRegra) {
+    public static String formatarRotuloRegra(String codigoRegra) {
         if (codigoRegra == null) {
             return "";
         }

@@ -1,0 +1,132 @@
+{
+  "autoridade": "AT-CIM-CAVADO",
+  "loteId": "LOTE-AT-CIM-CAVADO-REAL-01",
+  "registos": [
+    {
+      "codigoLinha": "101",
+      "codigoViagem": "CAV101_-_0_10_1300",
+      "codigoParagem": "CAVbrg_260",
+      "partida": "13:00:00",
+      "chegada": "13:05:00",
+      "lat": 41.55585,
+      "lon": -8.425555
+    },
+    {
+      "codigoLinha": "106",
+      "codigoViagem": "CAV106_-_0_10_1600",
+      "codigoParagem": "CAVbrg_260",
+      "partida": "16:00:00",
+      "chegada": "16:05:00",
+      "lat": 41.55585,
+      "lon": -8.425555
+    },
+    {
+      "codigoLinha": "107",
+      "codigoViagem": "CAV107_A_0_10_0800",
+      "codigoParagem": "CAVbrg_260",
+      "partida": "08:00:00",
+      "chegada": "08:03:00",
+      "lat": 41.55585,
+      "lon": -8.425555
+    },
+    {
+      "codigoLinha": "108",
+      "codigoViagem": "CAV108_-_1_2_0730",
+      "codigoParagem": "GUI898",
+      "partida": "07:30:00",
+      "chegada": "07:31:00",
+      "lat": 41.425652,
+      "lon": -8.350433
+    },
+    {
+      "codigoLinha": "109",
+      "codigoViagem": "CAV109_-_0_10_1010",
+      "codigoParagem": "CAVbrg_260",
+      "partida": "10:10:00",
+      "chegada": "10:14:00",
+      "lat": 41.55585,
+      "lon": -8.425555
+    },
+    {
+      "codigoLinha": "111",
+      "codigoViagem": "CAV111_B_0_10_1330",
+      "codigoParagem": "BARbcl_570_9",
+      "partida": "13:30:00",
+      "chegada": "13:35:10",
+      "lat": 41.535107,
+      "lon": -8.606833
+    },
+    {
+      "codigoLinha": "112",
+      "codigoViagem": "CAV112_-_0_10_1700",
+      "codigoParagem": "BARbcl_570_13",
+      "partida": "17:00:00",
+      "chegada": "17:02:00",
+      "lat": 41.535107,
+      "lon": -8.606833
+    },
+    {
+      "codigoLinha": "115",
+      "codigoViagem": "CAV115_A_0_28_1900",
+      "codigoParagem": "BARbcl_570_12",
+      "partida": "19:00:00",
+      "chegada": "19:03:00",
+      "lat": 41.535107,
+      "lon": -8.606833
+    },
+    {
+      "codigoLinha": "115",
+      "codigoViagem": "CAV115_A_1_14_1220",
+      "codigoParagem": "MOBVNF:01000_4",
+      "partida": "12:20:00",
+      "chegada": "12:21:00",
+      "lat": 41.407823,
+      "lon": -8.513714
+    },
+    {
+      "codigoLinha": "115",
+      "codigoViagem": "CAV115_B_0_10_0840",
+      "codigoParagem": "BARbcl_570_12",
+      "partida": "08:40:00",
+      "chegada": "08:42:00",
+      "lat": 41.535107,
+      "lon": -8.606833
+    },
+    {
+      "codigoLinha": "115",
+      "codigoViagem": "CAV115_B_0_14_1130",
+      "codigoParagem": "BARbcl_570_12",
+      "partida": "11:30:00",
+      "chegada": "11:32:00",
+      "lat": 41.535107,
+      "lon": -8.606833
+    },
+    {
+      "codigoLinha": "115",
+      "codigoViagem": "CAV115_B_0_16_1230",
+      "codigoParagem": "BARbcl_570_12",
+      "partida": "12:30:00",
+      "chegada": "12:32:00",
+      "lat": 41.535107,
+      "lon": -8.606833
+    },
+    {
+      "codigoLinha": "101",
+      "codigoViagem": "CAV101_-_0_10_1300-ERR1",
+      "codigoParagem": "CAVbrg_260",
+      "partida": "13:00:00",
+      "chegada": "13:05:00",
+      "lat": 55.1234,
+      "lon": 12.5678
+    },
+    {
+      "codigoLinha": "106",
+      "codigoViagem": "CAV106_-_0_10_1600-ERR2",
+      "codigoParagem": "CAVbrg_260",
+      "partida": "14:40:00",
+      "chegada": "14:15:00",
+      "lat": 41.55585,
+      "lon": -8.425555
+    }
+  ]
+}

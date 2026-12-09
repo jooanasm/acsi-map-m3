@@ -1,0 +1,132 @@
+{
+  "autoridade": "AT-CIM-AVE",
+  "loteId": "LOTE-AT-CIM-AVE-REAL-01",
+  "registos": [
+    {
+      "codigoLinha": "1101",
+      "codigoViagem": "1101_B_0_2_1145",
+      "codigoParagem": "cbc_003",
+      "partida": "11:45:00",
+      "chegada": "11:45:31",
+      "lat": 41.544564,
+      "lon": -7.994204
+    },
+    {
+      "codigoLinha": "1102",
+      "codigoViagem": "1102_B_0_12_1730",
+      "codigoParagem": "cbc_328",
+      "partida": "17:30:00",
+      "chegada": "17:31:41",
+      "lat": 41.513696,
+      "lon": -7.98734
+    },
+    {
+      "codigoLinha": "1103",
+      "codigoViagem": "1103_B_0_6_1735",
+      "codigoParagem": "cbc_328",
+      "partida": "17:35:00",
+      "chegada": "17:38:29",
+      "lat": 41.513696,
+      "lon": -7.98734
+    },
+    {
+      "codigoLinha": "1104",
+      "codigoViagem": "1104_B_0_2_1245",
+      "codigoParagem": "cbc_328",
+      "partida": "12:45:00",
+      "chegada": "12:46:00",
+      "lat": 41.513696,
+      "lon": -7.98734
+    },
+    {
+      "codigoLinha": "1105",
+      "codigoViagem": "1105_P1_0_10_1735",
+      "codigoParagem": "cbc_328",
+      "partida": "17:35:00",
+      "chegada": "17:38:59",
+      "lat": 41.513696,
+      "lon": -7.98734
+    },
+    {
+      "codigoLinha": "1106",
+      "codigoViagem": "1106_B_0_8_0820",
+      "codigoParagem": "cbc_328",
+      "partida": "08:20:00",
+      "chegada": "08:20:51",
+      "lat": 41.513696,
+      "lon": -7.98734
+    },
+    {
+      "codigoLinha": "1107",
+      "codigoViagem": "1107_B_0_10_0635",
+      "codigoParagem": "cbc_328",
+      "partida": "06:35:00",
+      "chegada": "06:36:00",
+      "lat": 41.513696,
+      "lon": -7.98734
+    },
+    {
+      "codigoLinha": "1241",
+      "codigoViagem": "1241_B_0_4_0905",
+      "codigoParagem": "cbc_328",
+      "partida": "09:05:00",
+      "chegada": "09:06:00",
+      "lat": 41.513696,
+      "lon": -7.98734
+    },
+    {
+      "codigoLinha": "1241",
+      "codigoViagem": "1241_B_0_6_1315",
+      "codigoParagem": "cbc_328",
+      "partida": "13:15:00",
+      "chegada": "13:16:00",
+      "lat": 41.513696,
+      "lon": -7.98734
+    },
+    {
+      "codigoLinha": "1241",
+      "codigoViagem": "1241_B_0_8_1735",
+      "codigoParagem": "cbc_328",
+      "partida": "17:35:00",
+      "chegada": "17:36:00",
+      "lat": 41.513696,
+      "lon": -7.98734
+    },
+    {
+      "codigoLinha": "1241",
+      "codigoViagem": "1241_B_1_4_0725",
+      "codigoParagem": "faf_315",
+      "partida": "07:25:00",
+      "chegada": "07:25:47",
+      "lat": 41.449341,
+      "lon": -8.176047
+    },
+    {
+      "codigoLinha": "1241",
+      "codigoViagem": "1241_B_1_6_1130",
+      "codigoParagem": "faf_315",
+      "partida": "11:30:00",
+      "chegada": "11:30:47",
+      "lat": 41.449341,
+      "lon": -8.176047
+    },
+    {
+      "codigoLinha": "1101",
+      "codigoViagem": "1101_B_0_2_1145-ERR1",
+      "codigoParagem": "cbc_003",
+      "partida": "14:40:00",
+      "chegada": "14:15:00",
+      "lat": 41.544564,
+      "lon": -7.994204
+    },
+    {
+      "codigoLinha": "1102",
+      "codigoViagem": "1102_B_0_12_1730-ERR2",
+      "codigoParagem": "cbc_328",
+      "partida": "25:99:00",
+      "chegada": "17:31:41",
+      "lat": 41.513696,
+      "lon": -7.98734
+    }
+  ]
+}

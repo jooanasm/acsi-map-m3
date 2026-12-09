@@ -24,6 +24,9 @@ target/
 .DS_Store
 Thumbs.db
 
+# Pacotes GTFS originais pesados do MAP (manter apenas amostras leves em dados-teste/map_real/)
+dados-teste/gtfs-map/
+
 # JVM crash logs
 hs_err_pid*
 replay_pid*

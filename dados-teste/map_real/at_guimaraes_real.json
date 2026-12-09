@@ -1,0 +1,132 @@
+{
+  "autoridade": "AT-GUIMARAES",
+  "loteId": "LOTE-AT-GUIMARAES-REAL-01",
+  "registos": [
+    {
+      "codigoLinha": "003",
+      "codigoViagem": "GUI1-1",
+      "codigoParagem": "GUI542",
+      "partida": "07:00:00",
+      "chegada": "07:01:00",
+      "lat": 41.441104,
+      "lon": -8.30317
+    },
+    {
+      "codigoLinha": "004",
+      "codigoViagem": "GUI77-2",
+      "codigoParagem": "GUI542",
+      "partida": "07:10:00",
+      "chegada": "07:11:00",
+      "lat": 41.441104,
+      "lon": -8.30317
+    },
+    {
+      "codigoLinha": "011",
+      "codigoViagem": "GUI157-3",
+      "codigoParagem": "GUI468",
+      "partida": "06:35:00",
+      "chegada": "06:37:00",
+      "lat": 41.441914,
+      "lon": -8.290869
+    },
+    {
+      "codigoLinha": "012",
+      "codigoViagem": "GUI348-4",
+      "codigoParagem": "GUI466_6",
+      "partida": "06:30:00",
+      "chegada": "06:31:00",
+      "lat": 41.441332,
+      "lon": -8.302127
+    },
+    {
+      "codigoLinha": "014",
+      "codigoViagem": "GUI396-5",
+      "codigoParagem": "GUI466_6",
+      "partida": "06:00:00",
+      "chegada": "06:01:00",
+      "lat": 41.441332,
+      "lon": -8.302127
+    },
+    {
+      "codigoLinha": "021",
+      "codigoViagem": "GUI441-6",
+      "codigoParagem": "GUI468",
+      "partida": "07:00:00",
+      "chegada": "07:01:00",
+      "lat": 41.441914,
+      "lon": -8.290869
+    },
+    {
+      "codigoLinha": "022",
+      "codigoViagem": "GUI578-7",
+      "codigoParagem": "GUI1352",
+      "partida": "07:05:00",
+      "chegada": "07:06:00",
+      "lat": 41.430135,
+      "lon": -8.265942
+    },
+    {
+      "codigoLinha": "031",
+      "codigoViagem": "GUI613-8",
+      "codigoParagem": "GUI591",
+      "partida": "07:00:00",
+      "chegada": "07:01:00",
+      "lat": 41.441604,
+      "lon": -8.291942
+    },
+    {
+      "codigoLinha": "031",
+      "codigoViagem": "GUI614-8",
+      "codigoParagem": "GUI591",
+      "partida": "07:30:00",
+      "chegada": "07:32:00",
+      "lat": 41.441604,
+      "lon": -8.291942
+    },
+    {
+      "codigoLinha": "031",
+      "codigoViagem": "GUI615-8",
+      "codigoParagem": "GUI591",
+      "partida": "08:00:00",
+      "chegada": "08:02:00",
+      "lat": 41.441604,
+      "lon": -8.291942
+    },
+    {
+      "codigoLinha": "031",
+      "codigoViagem": "GUI616-8",
+      "codigoParagem": "GUI591",
+      "partida": "08:30:00",
+      "chegada": "08:32:00",
+      "lat": 41.441604,
+      "lon": -8.291942
+    },
+    {
+      "codigoLinha": "031",
+      "codigoViagem": "GUI617-8",
+      "codigoParagem": "GUI591",
+      "partida": "09:00:00",
+      "chegada": "09:02:00",
+      "lat": 41.441604,
+      "lon": -8.291942
+    },
+    {
+      "codigoLinha": "003",
+      "codigoViagem": "GUI1-1-ERR1",
+      "codigoParagem": "GUI542",
+      "partida": "25:99:00",
+      "chegada": "07:01:00",
+      "lat": 41.441104,
+      "lon": -8.30317
+    },
+    {
+      "codigoLinha": "004",
+      "codigoViagem": "GUI77-2-ERR2",
+      "codigoParagem": "GUI542",
+      "partida": "07:10:00",
+      "chegada": "07:11:00",
+      "lat": 55.1234,
+      "lon": 12.5678
+    }
+  ]
+}

@@ -199,6 +199,10 @@ services:
       DB_USER: map_user
       DB_PASS: map_password
       SIMULADOR_URL: http://simulador-eventos:8082
+      INGESTAO_URL: http://n1-ingestao:8081
+      MAP_REAL_DIR: /app/dados-teste/map_real
+    volumes:
+      - ./dados-teste/map_real:/app/dados-teste/map_real:ro
     networks:
       - map-net
 

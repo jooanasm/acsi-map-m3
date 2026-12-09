@@ -194,15 +194,25 @@ CREATE TABLE IF NOT EXISTS auditoria_config (
 -- =============================================================================
 
 INSERT INTO autoridades_transporte (autoridade_id, nome, territorio_concessao, ativa) VALUES
-    ('AT-BRAGA',  'Autoridade de Transporte de Braga', 'Municipio de Braga', TRUE),
-    ('AT-B',      'Autoridade de Transporte B',        'CIM Cavado / Ave',   TRUE),
-    ('SIMULADOR', 'Simulador de Mobilidade MAP',       'Pentagono Urbano',   TRUE)
+    ('AT-BRAGA',      'Autoridade de Transporte de Braga (TUB)',       'Municipio de Braga',                  TRUE),
+    ('AT-B',          'Autoridade de Transporte B',                    'CIM Cavado / Ave',                    TRUE),
+    ('AT-BARCELOS',   'Municipio de Barcelos (TUBA)',                  'Municipio de Barcelos',               TRUE),
+    ('AT-GUIMARAES',  'Municipio de Guimaraes (Guimabus)',             'Municipio de Guimaraes',              TRUE),
+    ('AT-FAMALICAO',  'Municipio de Vila Nova de Famalicao (MobiAve)', 'Municipio de Vila Nova de Famalicao', TRUE),
+    ('AT-CIM-AVE',    'CIM do Ave (Ave Mobilidade)',                   'CIM do Ave',                          TRUE),
+    ('AT-CIM-CAVADO', 'CIM do Cavado (Mov Cavado)',                    'CIM do Cavado',                       TRUE),
+    ('SIMULADOR',     'Simulador de Mobilidade MAP',                   'Pentagono Urbano',                    TRUE)
 ON CONFLICT (autoridade_id) DO NOTHING;
 
 INSERT INTO fontes_dados (id_fonte, autoridade_id, nome_fonte, tipo_fluxo, is_sintetica, formato_origem, conversor_codigo, endpoint_origem, ativa) VALUES
-    ('AT-BRAGA',  'AT-BRAGA',  'Feed Estatico CSV - Braga',          'ESTATICO',   FALSE, 'CSV',       'CSV',       'INT-01', TRUE),
-    ('AT-B',      'AT-B',      'Feed Estatico JSON - Autoridade B',  'ESTATICO',   FALSE, 'JSON',      'JSON',      'INT-01', TRUE),
-    ('SIMULADOR', 'SIMULADOR', 'Simulador Sintetico Tempo Real MAP', 'TEMPO_REAL', TRUE,  'SIMULADOR', 'SIMULADOR', 'INT-02', TRUE)
+    ('AT-BRAGA',      'AT-BRAGA',      'Feed Estatico CSV - Braga (TUB)',                 'ESTATICO',   FALSE, 'CSV',       'CSV',       'INT-01', TRUE),
+    ('AT-B',          'AT-B',          'Feed Estatico JSON - Autoridade B',               'ESTATICO',   FALSE, 'JSON',      'JSON',      'INT-01', TRUE),
+    ('AT-BARCELOS',   'AT-BARCELOS',   'Feed Estatico CSV - Barcelos (TUBA)',             'ESTATICO',   FALSE, 'CSV',       'CSV',       'INT-01', TRUE),
+    ('AT-GUIMARAES',  'AT-GUIMARAES',  'Feed Estatico JSON - Guimaraes (Guimabus)',       'ESTATICO',   FALSE, 'JSON',      'JSON',      'INT-01', TRUE),
+    ('AT-FAMALICAO',  'AT-FAMALICAO',  'Feed Estatico CSV - Famalicao (MobiAve)',         'ESTATICO',   FALSE, 'CSV',       'CSV',       'INT-01', TRUE),
+    ('AT-CIM-AVE',    'AT-CIM-AVE',    'Feed Estatico JSON - CIM do Ave (Ave Mobilidade)','ESTATICO',   FALSE, 'JSON',      'JSON',      'INT-01', TRUE),
+    ('AT-CIM-CAVADO', 'AT-CIM-CAVADO', 'Feed Estatico JSON - CIM do Cavado (Mov Cavado)', 'ESTATICO',   FALSE, 'JSON',      'JSON',      'INT-01', TRUE),
+    ('SIMULADOR',     'SIMULADOR',     'Simulador Sintetico Tempo Real MAP',              'TEMPO_REAL', TRUE,  'SIMULADOR', 'SIMULADOR', 'INT-02', TRUE)
 ON CONFLICT (id_fonte) DO NOTHING;
 
 INSERT INTO regras_validacao (codigo_regra, tipo_regra, tipo_fluxo_alvo, campo_alvo, expressao_condicao, parametros_json, mensagem_nao_tecnica, ativa) VALUES
