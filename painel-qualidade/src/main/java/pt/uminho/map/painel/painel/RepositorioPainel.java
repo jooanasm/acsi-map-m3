@@ -35,7 +35,7 @@ public class RepositorioPainel {
 
         long aceites = contarAceites(autoridadeFiltro, dataInicio, dataFim);
         long rejeitados = contarRejeitados(autoridadeFiltro, dataInicio, dataFim, motivo);
-        long exportados = contarExportadosNap(autoridadeFiltro);
+        long exportados = Math.min(contarExportadosNap(autoridadeFiltro), aceites);
         long pendentesRetry = contarConjuntosRetry(autoridadeFiltro);
         double taxa = ResumoQualidade.calcularTaxa(aceites, rejeitados);
 
@@ -270,12 +270,19 @@ public class RepositorioPainel {
     private long contarExportadosNap(String autoridadeFiltro) {
         if (autoridadeFiltro == null || autoridadeFiltro.isBlank()) {
             Long res = jdbcTemplate.queryForObject(
-                    "SELECT COALESCE(SUM(total_registos), 0) FROM conjuntos_exportacao WHERE estado_envio = 'CONFIRMADO'",
+                    """
+                    SELECT COUNT(DISTINCT v.id_registo)
+                    FROM conjuntos_exportacao c
+                    JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
+                    JOIN registos_validos v ON v.id_registo = elem.id_reg
+                    WHERE c.estado_envio = 'CONFIRMADO'
+                      AND v.estado_validacao = 'VALIDO'
+                    """,
                     Long.class
             );
             return res != null ? res : 0L;
         }
-        // Suporta conjuntos individuais e MULTIPLA (ex.: NeTEx que agrega AT-BRAGA + AT-B)
+        // Suporta conjuntos individuais e MULTIPLA (ex.: NeTEx que agrega varias autoridades)
         Long res = jdbcTemplate.queryForObject(
                 """
                 SELECT COUNT(DISTINCT v.id_registo)
@@ -283,6 +290,7 @@ public class RepositorioPainel {
                 JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
                 JOIN registos_validos v ON v.id_registo = elem.id_reg
                 WHERE c.estado_envio = 'CONFIRMADO'
+                  AND v.estado_validacao = 'VALIDO'
                   AND UPPER(v.autoridade_id) = UPPER(?)
                 """,
                 Long.class,

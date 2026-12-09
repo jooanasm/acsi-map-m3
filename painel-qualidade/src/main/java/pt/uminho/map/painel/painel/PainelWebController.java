@@ -39,6 +39,18 @@ public class PainelWebController {
             Map.entry("VAL-SEM-004", "Data/hora do evento incoerente")
     );
 
+    private static final Map<String, String> NOMES_ENTIDADES = Map.ofEntries(
+            Map.entry("AT-BRAGA", "Braga (TUB)"),
+            Map.entry("AT-BARCELOS", "Barcelos (TUBA)"),
+            Map.entry("AT-FAMALICAO", "Famalicão (MobiAve)"),
+            Map.entry("AT-GUIMARAES", "Guimarães (Guimabus)"),
+            Map.entry("AT-CIM-AVE", "CIM Ave"),
+            Map.entry("AT-CIM-CAVADO", "CIM Cávado"),
+            Map.entry("SIMULADOR", "Simulador Tempo Real"),
+            Map.entry("AT-B", "Autoridade B (Teste)"),
+            Map.entry("DESCONHECIDA", "Entidade Não Registada")
+    );
+
     private final ControladorAcessos controladorAcessos;
     private final ControladorPainel controladorPainel;
     private final RepositorioPainel repositorioPainel;
@@ -152,6 +164,7 @@ public class PainelWebController {
         model.addAttribute("aceites", aceites);
         model.addAttribute("topMotivos", topMotivos);
         model.addAttribute("resumoAutoridades", resumoAutoridades);
+        model.addAttribute("nomesEntidades", NOMES_ENTIDADES);
         model.addAttribute("vistaAtiva", vistaAtiva);
         model.addAttribute("autoridades", isGlobal ? repositorioPainel.listarAutoridadesDisponiveis() : List.of(sessao.autoridadeId()));
         model.addAttribute("codigosRegra", codigosRegra);

@@ -258,7 +258,14 @@ public class TransformacaoService {
         long conjuntosConfirmadosP3;
         if (autoridadeFiltro == null) {
             exportadosP3 = queryLong(
-                    "SELECT COALESCE(SUM(total_registos), 0) FROM conjuntos_exportacao WHERE estado_envio = 'CONFIRMADO'",
+                    """
+                    SELECT COUNT(DISTINCT v.id_registo)
+                    FROM conjuntos_exportacao c
+                    JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
+                    JOIN registos_validos v ON v.id_registo = elem.id_reg
+                    WHERE c.estado_envio = 'CONFIRMADO'
+                      AND v.estado_validacao = 'VALIDO'
+                    """,
                     null
             );
             conjuntosConfirmadosP3 = queryLong(
@@ -273,6 +280,7 @@ public class TransformacaoService {
                     JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
                     JOIN registos_validos v ON v.id_registo = elem.id_reg
                     WHERE c.estado_envio = 'CONFIRMADO'
+                      AND v.estado_validacao = 'VALIDO'
                       AND UPPER(v.autoridade_id) = UPPER(?)
                     """,
                     autoridadeFiltro
@@ -284,11 +292,14 @@ public class TransformacaoService {
                     JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
                     JOIN registos_validos v ON v.id_registo = elem.id_reg
                     WHERE c.estado_envio = 'CONFIRMADO'
+                      AND v.estado_validacao = 'VALIDO'
                       AND UPPER(v.autoridade_id) = UPPER(?)
                     """,
                     autoridadeFiltro
             );
         }
+
+        exportadosP3 = Math.min(exportadosP3, validosP2);
 
         // Incluir eventos em tempo real no contador de entrada quando enviados via simulador sem lote estatico
         long entradaTotal = Math.max(recebidosP1, validosP2 + rejeitadosP2);

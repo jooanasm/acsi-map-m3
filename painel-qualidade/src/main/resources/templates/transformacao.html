@@ -453,17 +453,46 @@
             padding: 16px 20px;
             background: #FAFCFD;
         }
+        .comparator-grid-visual {
+            grid-template-columns: 0.88fr auto 1.72fr auto 0.88fr;
+            gap: 10px;
+            align-items: stretch;
+        }
         .comparator-grid.is-hidden {
             display: none;
         }
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #078CA9;
+            padding: 0 2px;
+        }
+        .flow-arrow-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: #E6F8FC;
+            border: 1px solid #A5E8F7;
+            color: #078CA9;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
 
         /* Visual (Human) Mode Cards */
+        .comp-col-visual {
+            height: auto;
+            min-height: 280px;
+        }
         .visual-body {
             padding: 14px 16px;
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
         .kv-list {
             margin: 0;
@@ -475,17 +504,17 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 12px;
-            padding: 8px 0;
+            gap: 10px;
+            padding: 7px 0;
             border-bottom: 1px solid #F1F5F9;
-            font-size: 0.82rem;
+            font-size: 0.81rem;
         }
         .kv-row:first-child { padding-top: 2px; }
         .kv-row:last-child { border-bottom: 0; padding-bottom: 2px; }
         .kv-key {
             color: #64748B;
             font-weight: 600;
-            font-size: 0.77rem;
+            font-size: 0.76rem;
             white-space: nowrap;
         }
         .kv-val {
@@ -496,7 +525,7 @@
         }
         .kv-val.mono-val {
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.79rem;
+            font-size: 0.78rem;
             color: #0B4F5C;
         }
         .kv-val.missing-val {
@@ -504,81 +533,126 @@
             font-style: italic;
         }
 
-        .v-steps {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            flex: 1;
-        }
-        .v-step {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 10px 12px;
-            border-radius: 9px;
+        /* Field-by-field transformation mapping table inside Column 2 */
+        .map-table-wrap {
             border: 1px solid #E2E8F0;
+            border-radius: 9px;
+            overflow-x: auto;
+            background: #FFFFFF;
+        }
+        table.map-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.77rem;
+        }
+        table.map-table th {
+            padding: 7px 10px;
             background: #F8FAFC;
+            border-top: 0;
+            border-bottom: 1px solid #E2E8F0;
+            color: #64748B;
+            font-size: 0.67rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
         }
-        .v-step.step-ok {
-            background: #F4FBFD;
-            border-color: #CCEBF3;
+        table.map-table td {
+            padding: 7px 10px;
+            border-bottom: 1px solid #F1F5F9;
+            color: #1E293B;
+            vertical-align: middle;
         }
-        .v-step.step-fail {
+        table.map-table tr:last-child td { border-bottom: 0; }
+        table.map-table th:first-child, table.map-table td:first-child { padding-left: 11px; }
+        table.map-table th:last-child, table.map-table td:last-child { padding-right: 11px; }
+        table.map-table tr.map-row-err td {
             background: #FEF2F2;
-            border-color: #FECACA;
+            color: #991B1B;
         }
-        .v-step.step-skip {
-            background: #F8FAFC;
-            border-color: #E2E8F0;
-            opacity: 0.75;
-        }
-        .v-step-icon {
-            width: 22px;
-            height: 22px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-            font-weight: 800;
-            flex-shrink: 0;
-            margin-top: 1px;
-        }
-        .step-ok .v-step-icon {
-            background: #078CA9;
-            color: #FFFFFF;
-        }
-        .step-fail .v-step-icon {
-            background: #DC2626;
-            color: #FFFFFF;
-        }
-        .step-skip .v-step-icon {
-            background: #CBD5E1;
-            color: #475569;
-        }
-        .v-step-content {
-            min-width: 0;
-            flex: 1;
-        }
-        .v-step-title {
-            font-size: 0.81rem;
+        .map-field {
             font-weight: 700;
             color: #0B4F5C;
+            white-space: nowrap;
+        }
+        .map-row-err .map-field { color: #DC2626; }
+        .map-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.73rem;
+            color: #334155;
+            word-break: break-word;
+        }
+        .map-code-canon {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.73rem;
+            color: #078CA9;
+            font-weight: 600;
+            word-break: break-word;
+        }
+        .map-code-nap {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.72rem;
+            color: #0B4F5C;
+            word-break: break-word;
+        }
+        .map-row-err .map-code,
+        .map-row-err .map-code-canon,
+        .map-row-err .map-code-nap {
+            color: #DC2626;
+        }
+
+        /* Compact 3-filter chips + rejection callout below mapping table */
+        .val-chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+        }
+        .val-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+        .vc-ok {
+            background: #E6F8FC;
+            border-color: #A5E8F7;
+            color: #0B4F5C;
+        }
+        .vc-fail {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: #DC2626;
+        }
+        .vc-skip {
+            background: #F1F5F9;
+            border-color: #CBD5E1;
+            color: #64748B;
+        }
+
+        .rej-callout {
+            padding: 10px 12px;
+            border-radius: 9px;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-left: 3px solid #DC2626;
+            font-size: 0.78rem;
+            color: #991B1B;
+            line-height: 1.45;
+        }
+        .rej-callout-head {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 6px;
+            gap: 7px;
             flex-wrap: wrap;
+            margin-bottom: 4px;
+            font-weight: 700;
         }
-        .step-fail .v-step-title { color: #991B1B; }
-        .v-step-desc {
-            margin-top: 3px;
-            font-size: 0.77rem;
-            color: #475569;
-            line-height: 1.4;
-        }
-        .step-fail .v-step-desc { color: #991B1B; }
-        .v-step-tech {
+        .rej-callout-tech {
             margin-top: 5px;
             padding: 4px 7px;
             border-radius: 6px;
@@ -932,7 +1006,9 @@
         @media (max-width: 1180px) {
             .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .step-arrow { display: none; }
-            .comparator-grid { grid-template-columns: 1fr; }
+            .comparator-grid,
+            .comparator-grid-visual { grid-template-columns: 1fr; }
+            .flow-arrow { display: none; }
         }
         @media (max-width: 900px) {
             .app-shell { flex-direction: column; }
@@ -1165,9 +1241,9 @@
                 </p>
 
                 <!-- MODO VISUAL (por defeito) -->
-                <div class="comparator-grid" id="modoVisualGrid" th:if="${selecionado != null}">
+                <div class="comparator-grid comparator-grid-visual" id="modoVisualGrid" th:if="${selecionado != null}">
                     <!-- Coluna 1: Entrada (Origem) -->
-                    <div class="comp-col">
+                    <div class="comp-col comp-col-visual">
                         <div class="comp-col-head">
                             <h3 class="comp-col-title">1. Entrada (Origem)</h3>
                             <span class="badge"
@@ -1205,57 +1281,56 @@
                         </div>
                     </div>
 
-                    <!-- Coluna 2: Validação & Uniformização (P2) -->
-                    <div class="comp-col">
+                    <div class="flow-arrow" aria-hidden="true">
+                        <span class="flow-arrow-circle">→</span>
+                    </div>
+
+                    <!-- Coluna 2: Uniformização & Validação (P2) -->
+                    <div class="comp-col comp-col-visual">
                         <div class="comp-col-head">
-                            <h3 class="comp-col-title">2. Validação &amp; Uniformização (P2)</h3>
-                            <span class="badge b-neutral">3 filtros</span>
+                            <h3 class="comp-col-title">2. Uniformização &amp; Validação (P2)</h3>
+                            <span class="badge b-neutral">Mapeamento Campo a Campo</span>
                         </div>
                         <div class="visual-body">
-                            <div class="v-steps">
-                                <div class="v-step step-ok" id="vStep1">
-                                    <span class="v-step-icon" id="vStep1Icon">✓</span>
-                                    <div class="v-step-content">
-                                        <div class="v-step-title">
-                                            <span>Normalização</span>
-                                            <span class="badge b-err" id="vStep1Rule" style="display:none;"></span>
-                                        </div>
-                                        <div class="v-step-desc" id="vStep1Desc">Formato de origem uniformizado para o Modelo Canónico Comum.</div>
-                                        <div class="v-step-tech" id="vStep1Tech" style="display:none;"></div>
-                                    </div>
-                                </div>
+                            <div class="map-table-wrap">
+                                <table class="map-table" aria-label="Transformação campo a campo">
+                                    <thead>
+                                    <tr>
+                                        <th>Campo</th>
+                                        <th id="mapColOrigemHead">Origem (CSV / JSON)</th>
+                                        <th>Modelo Canónico (P2)</th>
+                                        <th id="mapColNapHead">Norma NAP (NeTEx)</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="mapTableBody"></tbody>
+                                </table>
+                            </div>
 
-                                <div class="v-step step-ok" id="vStep2">
-                                    <span class="v-step-icon" id="vStep2Icon">✓</span>
-                                    <div class="v-step-content">
-                                        <div class="v-step-title">
-                                            <span>Validação Sintática</span>
-                                            <span class="badge b-err" id="vStep2Rule" style="display:none;"></span>
-                                        </div>
-                                        <div class="v-step-desc" id="vStep2Desc">Campos obrigatórios e formatos corretos.</div>
-                                        <div class="v-step-tech" id="vStep2Tech" style="display:none;"></div>
-                                    </div>
-                                </div>
+                            <div class="val-chips-row">
+                                <span id="visChipF1" class="val-chip vc-ok">✓ Normalização</span>
+                                <span id="visChipF2" class="val-chip vc-ok">✓ Sintática</span>
+                                <span id="visChipF3" class="val-chip vc-ok">✓ Semântica</span>
+                            </div>
 
-                                <div class="v-step step-ok" id="vStep3">
-                                    <span class="v-step-icon" id="vStep3Icon">✓</span>
-                                    <div class="v-step-content">
-                                        <div class="v-step-title">
-                                            <span>Validação Semântica</span>
-                                            <span class="badge b-err" id="vStep3Rule" style="display:none;"></span>
-                                        </div>
-                                        <div class="v-step-desc" id="vStep3Desc">Horários coerentes e coordenadas dentro do Minho.</div>
-                                        <div class="v-step-tech" id="vStep3Tech" style="display:none;"></div>
-                                    </div>
+                            <div class="rej-callout" id="visRejCallout" style="display:none;">
+                                <div class="rej-callout-head">
+                                    <span class="badge b-err" id="visRejCalloutRegra">VAL-SEM-001</span>
+                                    <span id="visRejCalloutCampo">Campo afetado</span>
                                 </div>
+                                <div id="visRejCalloutMotivo">Explicação da rejeição</div>
+                                <div class="rej-callout-tech" id="visRejCalloutTech" style="display:none;"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Coluna 3: Decisão & Saída (P3 — NAP) -->
-                    <div class="comp-col">
+                    <div class="flow-arrow" aria-hidden="true">
+                        <span class="flow-arrow-circle">→</span>
+                    </div>
+
+                    <!-- Coluna 3: Saída (P3 — NAP) -->
+                    <div class="comp-col comp-col-visual">
                         <div class="comp-col-head">
-                            <h3 class="comp-col-title">3. Decisão &amp; Saída (P3 — NAP)</h3>
+                            <h3 class="comp-col-title">3. Saída (NAP)</h3>
                             <span class="badge"
                                   id="visFormatoNap"
                                   th:classappend="${selecionado.formatoNap == 'RETIDO' ? 'b-err' : 'b-nap'}"
@@ -1274,14 +1349,14 @@
                                     </span>
                                     <div>
                                         <h4 class="outcome-title">Aprovado para o NAP</h4>
-                                        <p class="outcome-text">O registo cumpriu todas as regras de qualidade e foi convertido para a norma europeia de mobilidade.</p>
+                                        <p class="outcome-text">Uniformizado e validado com sucesso para exportação europeia.</p>
                                     </div>
                                 </div>
                                 <div class="outcome-meta">
                                     <div class="outcome-meta-row">
-                                        <span class="outcome-meta-label">Formato europeu</span>
+                                        <span class="outcome-meta-label">Norma europeia</span>
                                         <span class="outcome-meta-val" id="visNapNorma"
-                                              th:text="${selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min (Tempo Real)' : 'NeTEx 1.0-min (Estático)'}">NeTEx 1.0-min</span>
+                                              th:text="${selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'NeTEx 1.0-min'}">NeTEx 1.0-min</span>
                                     </div>
                                     <div class="outcome-meta-row">
                                         <span class="outcome-meta-label">Estado de envio</span>
@@ -1541,6 +1616,17 @@
         var visNapNorma = document.getElementById('visNapNorma');
         var visNapEstado = document.getElementById('visNapEstado');
         var visRejRegra = document.getElementById('visRejRegra');
+        var mapColOrigemHead = document.getElementById('mapColOrigemHead');
+        var mapColNapHead = document.getElementById('mapColNapHead');
+        var mapTableBody = document.getElementById('mapTableBody');
+        var visChipF1 = document.getElementById('visChipF1');
+        var visChipF2 = document.getElementById('visChipF2');
+        var visChipF3 = document.getElementById('visChipF3');
+        var visRejCallout = document.getElementById('visRejCallout');
+        var visRejCalloutRegra = document.getElementById('visRejCalloutRegra');
+        var visRejCalloutCampo = document.getElementById('visRejCalloutCampo');
+        var visRejCalloutMotivo = document.getElementById('visRejCalloutMotivo');
+        var visRejCalloutTech = document.getElementById('visRejCalloutTech');
 
         var badgeTotal = document.getElementById('badgeTotalVisivel');
         var pager = document.getElementById('pagerTransformacao');
@@ -1560,21 +1646,37 @@
             var info = {
                 linha: null,
                 viagem: null,
+                paragem: null,
+                partida: null,
+                chegada: null,
+                velocidade: null,
+                timestampEv: null,
+                lat: null,
+                lon: null,
                 horario: null,
-                coords: null
+                coords: null,
+                isTempoReal: item.tipoFluxo === 'TEMPO_REAL' || item.formatoEntrada === 'SIMULADOR'
             };
 
             if (item.estado === 'VALIDO' && canon) {
                 info.linha = canon.linhaId || item.linhaId;
+                info.paragem = canon.paragemId || null;
+                info.partida = canon.horaPartida || null;
+                info.chegada = canon.horaChegada || null;
+                info.velocidade = canon.velocidadeKmh != null ? canon.velocidadeKmh : null;
+                info.lat = canon.latitude;
+                info.lon = canon.longitude;
                 if (canon.idVeiculo) {
-                    info.viagem = canon.idVeiculo + (canon.velocidadeKmh != null ? (' (' + canon.velocidadeKmh + ' km/h)') : '');
+                    info.viagem = canon.idVeiculo;
+                    info.isTempoReal = true;
                 } else {
                     info.viagem = canon.viagemId || '—';
                 }
                 if (canon.horaPartida || canon.horaChegada) {
                     info.horario = (canon.horaPartida || '—') + ' → ' + (canon.horaChegada || '—');
                 } else if (canon.timestampEvento) {
-                    info.horario = String(canon.timestampEvento).substring(0, 19).replace('T', ' ');
+                    info.timestampEv = String(canon.timestampEvento).substring(0, 19).replace('T', ' ');
+                    info.horario = info.timestampEv;
                 }
                 if (canon.latitude != null && canon.longitude != null) {
                     info.coords = canon.latitude + ', ' + canon.longitude;
@@ -1583,19 +1685,22 @@
             }
 
             if (brutoJson && typeof brutoJson === 'object' && !Array.isArray(brutoJson)) {
-                info.linha = brutoJson.codigoLinha || brutoJson.linhaId || '';
+                info.linha = brutoJson.codigoLinha != null ? brutoJson.codigoLinha : (brutoJson.linhaId || '');
                 info.viagem = brutoJson.codigoViagem || brutoJson.viagemId || brutoJson.idVeiculo || '—';
-                var p = brutoJson.partida || brutoJson.horaPartida;
-                var c = brutoJson.chegada || brutoJson.horaChegada;
-                if (p || c) {
-                    info.horario = (p || '—') + ' → ' + (c || '—');
+                info.paragem = brutoJson.codigoParagem || brutoJson.paragemId || null;
+                info.partida = brutoJson.partida || brutoJson.horaPartida || null;
+                info.chegada = brutoJson.chegada || brutoJson.horaChegada || null;
+                info.velocidade = brutoJson.velocidadeKmh != null ? brutoJson.velocidadeKmh : null;
+                if (info.partida || info.chegada) {
+                    info.horario = (info.partida || '—') + ' → ' + (info.chegada || '—');
                 } else if (brutoJson.timestampEvento) {
-                    info.horario = String(brutoJson.timestampEvento).substring(0, 19).replace('T', ' ');
+                    info.timestampEv = String(brutoJson.timestampEvento).substring(0, 19).replace('T', ' ');
+                    info.horario = info.timestampEv;
                 }
-                var lat = brutoJson.lat != null ? brutoJson.lat : brutoJson.latitude;
-                var lon = brutoJson.lon != null ? brutoJson.lon : brutoJson.longitude;
-                if (lat != null || lon != null) {
-                    info.coords = (lat != null ? lat : '—') + ', ' + (lon != null ? lon : '—');
+                info.lat = brutoJson.lat != null ? brutoJson.lat : brutoJson.latitude;
+                info.lon = brutoJson.lon != null ? brutoJson.lon : brutoJson.longitude;
+                if (info.lat != null || info.lon != null) {
+                    info.coords = (info.lat != null ? info.lat : '—') + ', ' + (info.lon != null ? info.lon : '—');
                 }
                 return info;
             }
@@ -1608,8 +1713,13 @@
                     if (cols.length >= 8) {
                         info.linha = (cols[1] || '').trim();
                         info.viagem = (cols[2] || '').trim() || '—';
-                        info.horario = ((cols[4] || '').trim() || '—') + ' → ' + ((cols[5] || '').trim() || '—');
-                        info.coords = ((cols[6] || '').trim() || '—') + ', ' + ((cols[7] || '').trim() || '—');
+                        info.paragem = (cols[3] || '').trim() || null;
+                        info.partida = (cols[4] || '').trim() || null;
+                        info.chegada = (cols[5] || '').trim() || null;
+                        info.lat = (cols[6] || '').trim() || null;
+                        info.lon = (cols[7] || '').trim() || null;
+                        info.horario = (info.partida || '—') + ' → ' + (info.chegada || '—');
+                        info.coords = (info.lat || '—') + ', ' + (info.lon || '—');
                     }
                 }
             }
@@ -1623,33 +1733,129 @@
             el.textContent = vazio ? (fallbackMissing ? 'Em falta' : '—') : String(valor);
         }
 
-        function atualizarPassoVisual(num, status, desc, regra, detalheTec) {
-            var box = document.getElementById('vStep' + num);
-            var icon = document.getElementById('vStep' + num + 'Icon');
-            var descEl = document.getElementById('vStep' + num + 'Desc');
-            var ruleEl = document.getElementById('vStep' + num + 'Rule');
-            var techEl = document.getElementById('vStep' + num + 'Tech');
-            if (!box) return;
+        function atualizarChipValidacao(el, label, ok, anteriorOk) {
+            if (!el) return;
+            el.className = 'val-chip ' + (ok ? 'vc-ok' : (anteriorOk ? 'vc-fail' : 'vc-skip'));
+            el.textContent = (ok ? '✓ ' : (anteriorOk ? '✕ ' : '— ')) + label;
+        }
 
-            box.className = 'v-step ' + (status === 'ok' ? 'step-ok' : (status === 'fail' ? 'step-fail' : 'step-skip'));
-            if (icon) icon.textContent = status === 'ok' ? '✓' : (status === 'fail' ? '✕' : '—');
-            if (descEl) descEl.textContent = desc;
-            if (ruleEl) {
-                if (status === 'fail' && regra) {
-                    ruleEl.textContent = regra;
-                    ruleEl.style.display = '';
-                } else {
-                    ruleEl.style.display = 'none';
+        function renderTabelaMapeamento(item, origem, campoAfetado) {
+            if (!mapTableBody) return;
+            var formato = item.formatoEntrada || 'CSV';
+            var ehJson = formato === 'JSON';
+            var ehValido = item.estado === 'VALIDO';
+            var isRt = origem.isTempoReal || item.formatoNap === 'SIRI';
+
+            if (mapColOrigemHead) mapColOrigemHead.textContent = 'Origem (' + formato + ')';
+            if (mapColNapHead) {
+                mapColNapHead.textContent = !ehValido
+                    ? 'Norma NAP (Retido)'
+                    : (isRt ? 'Norma NAP (SIRI)' : 'Norma NAP (NeTEx)');
+            }
+
+            var linhasMap = [];
+            var linhaTxt = origem.linha && String(origem.linha).trim() !== '' ? origem.linha : '(vazio)';
+            var viagemTxt = origem.viagem || '—';
+            var coordsTxt = origem.coords || '—';
+
+            if (isRt) {
+                linhasMap.push({
+                    campo: 'Linha',
+                    orig: 'linhaId: ' + linhaTxt,
+                    canon: 'linhaId: "' + linhaTxt + '"',
+                    nap: ehValido ? '<LineRef>' + linhaTxt + '</LineRef>' : 'Bloqueado',
+                    erro: !ehValido && campoAfetado === 'linhaId'
+                });
+                linhasMap.push({
+                    campo: 'Veículo',
+                    orig: 'idVeiculo: ' + viagemTxt,
+                    canon: 'idVeiculo: "' + viagemTxt + '"',
+                    nap: ehValido ? '<VehicleRef>' + viagemTxt + '</VehicleRef>' : 'Bloqueado',
+                    erro: !ehValido && campoAfetado === 'idVeiculo'
+                });
+                var velTxt = origem.velocidade != null ? (origem.velocidade + ' km/h') : '—';
+                linhasMap.push({
+                    campo: 'Velocidade',
+                    orig: 'velocidadeKmh: ' + velTxt,
+                    canon: 'velocidadeKmh: ' + (origem.velocidade != null ? origem.velocidade : 'null'),
+                    nap: ehValido ? '<VelocityKmh>' + (origem.velocidade != null ? origem.velocidade : 0) + '</VelocityKmh>' : 'Bloqueado',
+                    erro: !ehValido && campoAfetado === 'velocidadeKmh'
+                });
+                linhasMap.push({
+                    campo: 'Coordenadas',
+                    orig: coordsTxt,
+                    canon: 'lat/lon: ' + coordsTxt,
+                    nap: ehValido ? '<VehicleLocation>' : 'Bloqueado',
+                    erro: !ehValido && (campoAfetado === 'latitude' || campoAfetado === 'longitude')
+                });
+            } else {
+                linhasMap.push({
+                    campo: 'Linha',
+                    orig: (ehJson ? 'codigoLinha: ' : 'col[1]: ') + linhaTxt,
+                    canon: 'linhaId: "' + linhaTxt + '"',
+                    nap: ehValido ? '<LineRef>' + linhaTxt + '</LineRef>' : 'Bloqueado',
+                    erro: !ehValido && campoAfetado === 'linhaId'
+                });
+                linhasMap.push({
+                    campo: 'Viagem',
+                    orig: (ehJson ? 'codigoViagem: ' : 'col[2]: ') + viagemTxt,
+                    canon: 'viagemId: "' + viagemTxt + '"',
+                    nap: ehValido ? '<ServiceJourneyRef>' + viagemTxt + '</ServiceJourneyRef>' : 'Bloqueado',
+                    erro: !ehValido && (campoAfetado === 'viagemId' || campoAfetado === 'paragemId')
+                });
+                var horTxt = origem.horario || '—';
+                linhasMap.push({
+                    campo: 'Horário',
+                    orig: (ehJson ? 'partida/chegada: ' : 'col[4..5]: ') + horTxt,
+                    canon: 'horaPartida → horaChegada',
+                    nap: ehValido ? '<DepartureTime> / <ArrivalTime>' : 'Bloqueado',
+                    erro: !ehValido && (campoAfetado === 'horaPartida' || campoAfetado === 'horaChegada')
+                });
+                linhasMap.push({
+                    campo: 'Coordenadas',
+                    orig: (ehJson ? 'lat, lon: ' : 'col[6..7]: ') + coordsTxt,
+                    canon: 'latitude, longitude',
+                    nap: ehValido ? '<Location>' + coordsTxt + '</Location>' : 'Bloqueado',
+                    erro: !ehValido && (campoAfetado === 'latitude' || campoAfetado === 'longitude')
+                });
+                if (origem.paragem) {
+                    linhasMap.push({
+                        campo: 'Paragem',
+                        orig: (ehJson ? 'codigoParagem: ' : 'col[3]: ') + origem.paragem,
+                        canon: 'paragemId: "' + origem.paragem + '"',
+                        nap: ehValido ? '<ScheduledStopPoint id="' + origem.paragem + '">' : 'Bloqueado',
+                        erro: !ehValido && campoAfetado === 'paragemId'
+                    });
                 }
             }
-            if (techEl) {
-                if (status === 'fail' && detalheTec) {
-                    techEl.textContent = detalheTec;
-                    techEl.style.display = '';
-                } else {
-                    techEl.style.display = 'none';
-                }
-            }
+
+            mapTableBody.innerHTML = '';
+            linhasMap.forEach(function (row) {
+                var tr = document.createElement('tr');
+                if (row.erro) tr.className = 'map-row-err';
+
+                var tdField = document.createElement('td');
+                tdField.className = 'map-field';
+                tdField.textContent = row.campo;
+
+                var tdOrig = document.createElement('td');
+                tdOrig.className = 'map-code';
+                tdOrig.textContent = row.orig;
+
+                var tdCanon = document.createElement('td');
+                tdCanon.className = 'map-code-canon';
+                tdCanon.textContent = row.canon;
+
+                var tdNap = document.createElement('td');
+                tdNap.className = 'map-code-nap';
+                tdNap.textContent = row.nap;
+
+                tr.appendChild(tdField);
+                tr.appendChild(tdOrig);
+                tr.appendChild(tdCanon);
+                tr.appendChild(tdNap);
+                mapTableBody.appendChild(tr);
+            });
         }
 
         function atualizarFiltroPill(el, label, ok, anteriorOk) {
@@ -1694,40 +1900,41 @@
             var campoAfetado = diag && diag.campoAfetado ? diag.campoAfetado : null;
             var motivoClaro = item.motivoNaoTecnico || (diag && diag.motivoNaoTecnico) || 'Regra de qualidade violada.';
             var motivoTec = diag && diag.motivoTecnico ? diag.motivoTecnico : '';
-            var detalheFalha = (campoAfetado && campoAfetado !== '—' ? ('Campo: ' + campoAfetado + (motivoTec ? ' · ' : '')) : '') + motivoTec;
 
             if (visFormatoBadge) { visFormatoBadge.className = formatoBadgeClass; visFormatoBadge.textContent = formato; }
             if (visFormato) {
-                var fluxoTxt = item.tipoFluxo === 'TEMPO_REAL' ? 'Tempo Real' : 'Estático';
+                var fluxoTxt = origem.isTempoReal ? 'Tempo Real' : 'Estático';
                 visFormato.textContent = formato + ' (' + fluxoTxt + ')';
             }
             if (visAutoridade) visAutoridade.textContent = autoridade;
-            setKv(visLinha, origem.linha, item.estado !== 'VALIDO' && campoAfetado === 'linhaId');
-            setKv(visViagem, origem.viagem, false);
+            setKv(visLinha, origem.linha, estado !== 'VALIDO' && campoAfetado === 'linhaId');
+            setKv(visViagem, origem.viagem + (origem.isTempoReal && origem.velocidade != null ? (' (' + origem.velocidade + ' km/h)') : ''), false);
             setKv(visHorario, origem.horario, false);
             setKv(visCoords, origem.coords, false);
 
-            // Coluna 2: 3 blocos empilhados
-            if (f1) {
-                atualizarPassoVisual(1, 'ok', 'Formato ' + formato + ' uniformizado para o Modelo Canónico Comum.', null, null);
-            } else {
-                atualizarPassoVisual(1, 'fail', motivoClaro, item.codigoRegra, detalheFalha);
-            }
+            // Coluna 2: Tabela campo-a-campo + 3 chips compactos + callout só se rejeitado
+            renderTabelaMapeamento(item, origem, campoAfetado);
+            atualizarChipValidacao(visChipF1, 'Normalização', f1, true);
+            atualizarChipValidacao(visChipF2, 'Sintática', f2, f1);
+            atualizarChipValidacao(visChipF3, 'Semântica', f3, f2);
 
-            if (f2) {
-                atualizarPassoVisual(2, 'ok', 'Campos obrigatórios e formatos (HH:MM:SS, coordenadas) corretos.', null, null);
-            } else if (f1) {
-                atualizarPassoVisual(2, 'fail', motivoClaro, item.codigoRegra, detalheFalha);
-            } else {
-                atualizarPassoVisual(2, 'skip', 'Não executado porque a normalização falhou.', null, null);
-            }
-
-            if (f3) {
-                atualizarPassoVisual(3, 'ok', 'Horários coerentes e coordenadas dentro dos limites do Minho.', null, null);
-            } else if (f2) {
-                atualizarPassoVisual(3, 'fail', motivoClaro, item.codigoRegra, detalheFalha);
-            } else {
-                atualizarPassoVisual(3, 'skip', 'Não executado devido a falha numa etapa anterior.', null, null);
+            if (visRejCallout) {
+                if (estado !== 'VALIDO') {
+                    visRejCallout.style.display = '';
+                    if (visRejCalloutRegra) visRejCalloutRegra.textContent = item.codigoRegra || 'ERRO';
+                    if (visRejCalloutCampo) visRejCalloutCampo.textContent = campoAfetado && campoAfetado !== '—' ? ('Campo: ' + campoAfetado) : 'Rejeição na validação';
+                    if (visRejCalloutMotivo) visRejCalloutMotivo.textContent = motivoClaro;
+                    if (visRejCalloutTech) {
+                        if (motivoTec) {
+                            visRejCalloutTech.textContent = motivoTec;
+                            visRejCalloutTech.style.display = '';
+                        } else {
+                            visRejCalloutTech.style.display = 'none';
+                        }
+                    }
+                } else {
+                    visRejCallout.style.display = 'none';
+                }
             }
 
             // Coluna 3: Decisão & Saída
@@ -1738,7 +1945,7 @@
                 visOutcomeRejected.style.display = ehValido ? 'none' : '';
             }
             if (visNapNorma) {
-                visNapNorma.textContent = formatoNap === 'SIRI' ? 'SIRI 2.0-min (Tempo Real)' : 'NeTEx 1.0-min (Estático)';
+                visNapNorma.textContent = formatoNap === 'SIRI' ? 'SIRI 2.0-min' : 'NeTEx 1.0-min';
             }
             if (visNapEstado) {
                 visNapEstado.textContent = estadoNap === 'CONFIRMADO' ? 'Confirmado no NAP' : 'Pronto / em agregação';
