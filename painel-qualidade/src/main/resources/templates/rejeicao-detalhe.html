@@ -333,6 +333,8 @@
             border-top: 1px solid #F1F5F9;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 12px;
         }
         a.btn-primary {
@@ -352,6 +354,25 @@
         a.btn-primary:hover {
             background: #0B4F5C;
             border-color: #0B4F5C;
+        }
+        a.btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FFFFFF;
+            color: #0B4F5C;
+            border: 1px solid #CBD5E1;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+        a.btn-secondary:hover {
+            border-color: #078CA9;
+            color: #078CA9;
+            background: #F8FAFC;
         }
 
         @media (max-width: 900px) {
@@ -455,12 +476,12 @@
 
     <main class="main-content">
         <div class="container">
-            <a th:href="@{/painel#resumo}" class="back-link">
+            <a th:href="@{/painel#rejeitados}" class="back-link">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="19" y1="12" x2="5" y2="12"/>
                     <polyline points="12 19 5 12 12 5"/>
                 </svg>
-                <span>Voltar ao Resumo</span>
+                <span>Voltar aos Rejeitados</span>
             </a>
 
             <div class="card">
@@ -527,7 +548,8 @@
                 </div>
 
                 <div class="actions">
-                    <a th:href="@{/painel}" class="btn-primary">Voltar ao Painel</a>
+                    <a th:href="@{/painel#rejeitados}" class="btn-secondary">&larr; Voltar aos Rejeitados</a>
+                    <a th:href="@{/painel/transformacao(registoId=${rejeicao.idRejeicao})}" class="btn-primary">Ver processo de validação &rsaquo;</a>
                 </div>
             </div>
         </div>

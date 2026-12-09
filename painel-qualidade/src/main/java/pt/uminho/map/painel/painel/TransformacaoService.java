@@ -29,6 +29,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -346,50 +347,11 @@ public class TransformacaoService {
         sqlValidos.append(" ORDER BY v.timestamp_validacao DESC LIMIT ?");
         paramsVal.add(limPorTipo);
 
-        List<RegistoTransformacaoView> validos = jdbcTemplate.query(sqlValidos.toString(), (rs, rowNum) -> {
-            String idReg = rs.getString("id_registo");
-            String idLote = rs.getString("id_lote");
-            String aut = rs.getString("autoridade_id");
-            String tipoFluxo = rs.getString("tipo_fluxo");
-            String formatoEntrada = rs.getString("formato_entrada");
-            String linhaId = rs.getString("linha_id");
-            String viagemId = rs.getString("viagem_id");
-            String paragemId = rs.getString("paragem_id");
-            String horaPartida = rs.getString("hora_partida");
-            String horaChegada = rs.getString("hora_chegada");
-            String idVeiculo = rs.getString("id_veiculo");
-            Double vel = rs.getObject("velocidade_kmh") != null ? rs.getDouble("velocidade_kmh") : null;
-            Integer atraso = rs.getObject("atraso_segundos") != null ? rs.getInt("atraso_segundos") : null;
-            double lat = rs.getDouble("latitude");
-            double lon = rs.getDouble("longitude");
-            Timestamp tsEv = rs.getTimestamp("timestamp_evento");
-            Timestamp tsVal = rs.getTimestamp("timestamp_validacao");
-            String tsEvStr = tsEv != null ? tsEv.toInstant().toString() : "";
-            String tsValStr = tsVal != null ? tsVal.toInstant().toString() : "";
-
-            String bruto = reconstruirPayloadBruto(
-                    formatoEntrada, tipoFluxo, aut, linhaId, viagemId, paragemId,
-                    horaPartida, horaChegada, idVeiculo, vel, atraso, lat, lon, tsEvStr
-            );
-            String canonicoPretty = formatarJsonBonito(rs.getString("payload_canonico"));
-
-            String[] napInfo = estadoNapPorRegisto.get(idReg);
-            String estadoNap = napInfo != null ? napInfo[0] : "EM_AGREGACAO";
-            String conjuntoId = napInfo != null ? napInfo[1] : ("CONJ-" + aut + "-PREVIEW");
-
-            String formatoNap = "TEMPO_REAL".equalsIgnoreCase(tipoFluxo) ? "SIRI" : "NETEX";
-            String xmlNap = "TEMPO_REAL".equalsIgnoreCase(tipoFluxo)
-                    ? gerarSiriXml(conjuntoId, aut, linhaId, idVeiculo, lat, lon, vel, atraso, tsEvStr)
-                    : gerarNetexXml(conjuntoId, aut, linhaId, viagemId, paragemId, horaPartida, horaChegada, lat, lon);
-
-            return new RegistoTransformacaoView(
-                    idReg, idLote, aut, tipoFluxo, formatoEntrada, "VALIDO",
-                    linhaId, null, null, null, tsValStr,
-                    bruto, canonicoPretty,
-                    true, true, true,
-                    formatoNap, xmlNap, estadoNap
-            );
-        }, paramsVal.toArray());
+        List<RegistoTransformacaoView> validos = jdbcTemplate.query(
+                sqlValidos.toString(),
+                (rs, rowNum) -> mapValidoTransformacao(rs, estadoNapPorRegisto),
+                paramsVal.toArray()
+        );
         combinados.addAll(validos);
 
         // 2. Registos rejeitados recentes
@@ -414,58 +376,180 @@ public class TransformacaoService {
         sqlRej.append(" ORDER BY r.data_hora_rejeicao DESC LIMIT ?");
         paramsRej.add(Math.min(16, limPorTipo));
 
-        List<RegistoTransformacaoView> rejeitados = jdbcTemplate.query(sqlRej.toString(), (rs, rowNum) -> {
-            String idRej = rs.getString("id_rejeicao");
-            String idLote = rs.getString("id_lote");
-            String aut = rs.getString("autoridade_id");
-            String formatoEntrada = rs.getString("formato_entrada");
-            String fase = rs.getString("fase_falha");
-            String codRegra = rs.getString("codigo_regra");
-            String campo = rs.getString("campo_afetado");
-            String motivoTec = rs.getString("motivo_tecnico");
-            String motivoClaro = RepositorioPainel.normalizarMotivoPt(rs.getString("motivo_nao_tecnico"));
-            String payloadOrig = rs.getString("payload_original");
-            Timestamp tsRej = rs.getTimestamp("data_hora_rejeicao");
-            String tsStr = tsRej != null ? tsRej.toInstant().toString() : "";
-
-            boolean f1Ok = !"INGESTAO".equals(fase) && !"NORMALIZACAO".equals(fase);
-            boolean f2Ok = f1Ok && !"VALIDACAO_SINTATICA".equals(fase);
-            boolean f3Ok = false;
-
-            String bruto = (payloadOrig != null && !payloadOrig.isBlank())
-                    ? formatarJsonSePossivel(payloadOrig)
-                    : "// Payload original indisponível (rejeição ao nível do lote)";
-
-            Map<String, Object> diag = new LinkedHashMap<>();
-            diag.put("estadoValidacao", "REJEITADO");
-            diag.put("faseFalha", fase);
-            diag.put("codigoRegra", codRegra);
-            diag.put("campoAfetado", campo != null ? campo : "—");
-            diag.put("motivoNaoTecnico", motivoClaro);
-            diag.put("motivoTecnico", motivoTec);
-            String diagJson = serializarBonito(diag);
-
-            String napRetido = """
-                    <!-- QUALITY GATE (P2 -> P3) -->
-                    <!-- Registo RETIDO em registos_rejeitados: não exportado para o NAP -->
-                    <!-- Regra violada: %s (%s) -->
-                    <!-- Explicação: %s -->""".formatted(codRegra, fase, motivoClaro);
-
-            return new RegistoTransformacaoView(
-                    idRej, idLote, aut, "ESTATICO", formatoEntrada, "REJEITADO",
-                    campo != null ? campo : "—", codRegra, fase, motivoClaro, tsStr,
-                    bruto, diagJson,
-                    f1Ok, f2Ok, f3Ok,
-                    "RETIDO", napRetido, "RETIDO"
-            );
-        }, paramsRej.toArray());
+        List<RegistoTransformacaoView> rejeitados = jdbcTemplate.query(
+                sqlRej.toString(),
+                (rs, rowNum) -> mapRejeitadoTransformacao(rs),
+                paramsRej.toArray()
+        );
         combinados.addAll(rejeitados);
 
         combinados.sort(Comparator.comparing(RegistoTransformacaoView::timestamp).reversed());
         if (combinados.size() > limite) {
-            return combinados.subList(0, limite);
+            return new ArrayList<>(combinados.subList(0, limite));
         }
         return combinados;
+    }
+
+    public Optional<RegistoTransformacaoView> procurarRegistoPorId(String idProcurado, String autoridadeFiltro) {
+        if (idProcurado == null || idProcurado.isBlank()) {
+            return Optional.empty();
+        }
+        String idLimpo = idProcurado.trim();
+        Map<String, String[]> estadoNapPorRegisto = carregarMapaExportacaoNap();
+
+        StringBuilder sqlVal = new StringBuilder(
+                """
+                SELECT v.id_registo, v.id_lote, v.autoridade_id, v.tipo_fluxo,
+                       COALESCE(l.formato_recebido, f.formato_origem,
+                                CASE WHEN v.tipo_fluxo = 'TEMPO_REAL' THEN 'SIMULADOR' ELSE 'CSV' END) AS formato_entrada,
+                       v.linha_id, v.viagem_id, v.paragem_id, v.hora_partida, v.hora_chegada,
+                       v.id_veiculo, v.velocidade_kmh, v.atraso_segundos,
+                       v.latitude, v.longitude, v.timestamp_evento, v.timestamp_validacao,
+                       v.payload_canonico::text AS payload_canonico
+                FROM registos_validos v
+                LEFT JOIN lotes_rececao l ON l.id_lote = v.id_lote
+                LEFT JOIN fontes_dados f ON f.id_fonte = v.id_fonte
+                WHERE v.id_registo = ?
+                """
+        );
+        List<Object> paramsVal = new ArrayList<>();
+        paramsVal.add(idLimpo);
+        if (autoridadeFiltro != null && !autoridadeFiltro.isBlank()) {
+            sqlVal.append(" AND UPPER(v.autoridade_id) = UPPER(?)");
+            paramsVal.add(autoridadeFiltro.trim());
+        }
+        sqlVal.append(" LIMIT 1");
+
+        List<RegistoTransformacaoView> encontradosVal = jdbcTemplate.query(
+                sqlVal.toString(),
+                (rs, rowNum) -> mapValidoTransformacao(rs, estadoNapPorRegisto),
+                paramsVal.toArray()
+        );
+        if (!encontradosVal.isEmpty()) {
+            return Optional.of(encontradosVal.get(0));
+        }
+
+        StringBuilder sqlRej = new StringBuilder(
+                """
+                SELECT r.id_rejeicao, r.id_lote, r.autoridade_id,
+                       COALESCE(l.formato_recebido, f.formato_origem, 'DESCONHECIDO') AS formato_entrada,
+                       r.fase_falha, r.codigo_regra, r.campo_afetado,
+                       r.motivo_tecnico, r.motivo_nao_tecnico,
+                       r.payload_original, r.data_hora_rejeicao
+                FROM registos_rejeitados r
+                LEFT JOIN lotes_rececao l ON l.id_lote = r.id_lote
+                LEFT JOIN fontes_dados f ON f.id_fonte = r.id_fonte
+                WHERE (r.id_rejeicao = ? OR r.id_registo = ?)
+                """
+        );
+        List<Object> paramsRej = new ArrayList<>();
+        paramsRej.add(idLimpo);
+        paramsRej.add(idLimpo);
+        if (autoridadeFiltro != null && !autoridadeFiltro.isBlank()) {
+            sqlRej.append(" AND UPPER(r.autoridade_id) = UPPER(?)");
+            paramsRej.add(autoridadeFiltro.trim());
+        }
+        sqlRej.append(" ORDER BY r.data_hora_rejeicao DESC LIMIT 1");
+
+        List<RegistoTransformacaoView> encontradosRej = jdbcTemplate.query(
+                sqlRej.toString(),
+                (rs, rowNum) -> mapRejeitadoTransformacao(rs),
+                paramsRej.toArray()
+        );
+        return encontradosRej.isEmpty() ? Optional.empty() : Optional.of(encontradosRej.get(0));
+    }
+
+    private RegistoTransformacaoView mapValidoTransformacao(
+            java.sql.ResultSet rs,
+            Map<String, String[]> estadoNapPorRegisto) throws java.sql.SQLException {
+        String idReg = rs.getString("id_registo");
+        String idLote = rs.getString("id_lote");
+        String aut = rs.getString("autoridade_id");
+        String tipoFluxo = rs.getString("tipo_fluxo");
+        String formatoEntrada = rs.getString("formato_entrada");
+        String linhaId = rs.getString("linha_id");
+        String viagemId = rs.getString("viagem_id");
+        String paragemId = rs.getString("paragem_id");
+        String horaPartida = rs.getString("hora_partida");
+        String horaChegada = rs.getString("hora_chegada");
+        String idVeiculo = rs.getString("id_veiculo");
+        Double vel = rs.getObject("velocidade_kmh") != null ? rs.getDouble("velocidade_kmh") : null;
+        Integer atraso = rs.getObject("atraso_segundos") != null ? rs.getInt("atraso_segundos") : null;
+        double lat = rs.getDouble("latitude");
+        double lon = rs.getDouble("longitude");
+        Timestamp tsEv = rs.getTimestamp("timestamp_evento");
+        Timestamp tsVal = rs.getTimestamp("timestamp_validacao");
+        String tsEvStr = tsEv != null ? tsEv.toInstant().toString() : "";
+        String tsValStr = tsVal != null ? tsVal.toInstant().toString() : "";
+
+        String bruto = reconstruirPayloadBruto(
+                formatoEntrada, tipoFluxo, aut, linhaId, viagemId, paragemId,
+                horaPartida, horaChegada, idVeiculo, vel, atraso, lat, lon, tsEvStr
+        );
+        String canonicoPretty = formatarJsonBonito(rs.getString("payload_canonico"));
+
+        String[] napInfo = estadoNapPorRegisto.get(idReg);
+        String estadoNap = napInfo != null ? napInfo[0] : "EM_AGREGACAO";
+        String conjuntoId = napInfo != null ? napInfo[1] : ("CONJ-" + aut + "-PREVIEW");
+
+        String formatoNap = "TEMPO_REAL".equalsIgnoreCase(tipoFluxo) ? "SIRI" : "NETEX";
+        String xmlNap = "TEMPO_REAL".equalsIgnoreCase(tipoFluxo)
+                ? gerarSiriXml(conjuntoId, aut, linhaId, idVeiculo, lat, lon, vel, atraso, tsEvStr)
+                : gerarNetexXml(conjuntoId, aut, linhaId, viagemId, paragemId, horaPartida, horaChegada, lat, lon);
+
+        return new RegistoTransformacaoView(
+                idReg, idLote, aut, tipoFluxo, formatoEntrada, "VALIDO",
+                linhaId, null, null, null, tsValStr,
+                bruto, canonicoPretty,
+                true, true, true,
+                formatoNap, xmlNap, estadoNap
+        );
+    }
+
+    private RegistoTransformacaoView mapRejeitadoTransformacao(java.sql.ResultSet rs) throws java.sql.SQLException {
+        String idRej = rs.getString("id_rejeicao");
+        String idLote = rs.getString("id_lote");
+        String aut = rs.getString("autoridade_id");
+        String formatoEntrada = rs.getString("formato_entrada");
+        String fase = rs.getString("fase_falha");
+        String codRegra = rs.getString("codigo_regra");
+        String campo = rs.getString("campo_afetado");
+        String motivoTec = rs.getString("motivo_tecnico");
+        String motivoClaro = RepositorioPainel.normalizarMotivoPt(rs.getString("motivo_nao_tecnico"));
+        String payloadOrig = rs.getString("payload_original");
+        Timestamp tsRej = rs.getTimestamp("data_hora_rejeicao");
+        String tsStr = tsRej != null ? tsRej.toInstant().toString() : "";
+
+        boolean f1Ok = !"INGESTAO".equals(fase) && !"NORMALIZACAO".equals(fase);
+        boolean f2Ok = f1Ok && !"VALIDACAO_SINTATICA".equals(fase);
+        boolean f3Ok = false;
+
+        String bruto = (payloadOrig != null && !payloadOrig.isBlank())
+                ? formatarJsonSePossivel(payloadOrig)
+                : "// Payload original indisponível (rejeição ao nível do lote)";
+
+        Map<String, Object> diag = new LinkedHashMap<>();
+        diag.put("estadoValidacao", "REJEITADO");
+        diag.put("faseFalha", fase);
+        diag.put("codigoRegra", codRegra);
+        diag.put("campoAfetado", campo != null ? campo : "—");
+        diag.put("motivoNaoTecnico", motivoClaro);
+        diag.put("motivoTecnico", motivoTec);
+        String diagJson = serializarBonito(diag);
+
+        String napRetido = """
+                <!-- QUALITY GATE (P2 -> P3) -->
+                <!-- Registo RETIDO em registos_rejeitados: não exportado para o NAP -->
+                <!-- Regra violada: %s (%s) -->
+                <!-- Explicação: %s -->""".formatted(codRegra, fase, motivoClaro);
+
+        return new RegistoTransformacaoView(
+                idRej, idLote, aut, "ESTATICO", formatoEntrada, "REJEITADO",
+                campo != null ? campo : "—", codRegra, fase, motivoClaro, tsStr,
+                bruto, diagJson,
+                f1Ok, f2Ok, f3Ok,
+                "RETIDO", napRetido, "RETIDO"
+        );
     }
 
     private Map<String, String[]> carregarMapaExportacaoNap() {

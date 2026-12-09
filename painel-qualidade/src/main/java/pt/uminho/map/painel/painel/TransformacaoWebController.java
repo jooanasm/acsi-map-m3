@@ -11,6 +11,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import pt.uminho.map.painel.acessos.ControladorAcessos;
 import pt.uminho.map.painel.acessos.SessaoUtilizador;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -62,19 +63,42 @@ public class TransformacaoWebController {
                 : controladorPainel.resolverAutoridadeEfetiva(sessao, autoridade);
 
         PipelineMetricas metricas = transformacaoService.obterMetricasPipeline(autoridadeFiltro);
-        List<RegistoTransformacaoView> registos = transformacaoService.listarRegistosTransformacao(autoridadeFiltro, 36);
+        List<RegistoTransformacaoView> registos = new ArrayList<>(
+                transformacaoService.listarRegistosTransformacao(autoridadeFiltro, 36)
+        );
         List<TransformacaoService.AmostraRealInfo> amostras = transformacaoService.listarAmostrasDisponiveis(isGlobal, sessao.autoridadeId());
+
+        Integer autoOpenIndex = null;
+        if (registoId != null && !registoId.isBlank()) {
+            String alvo = registoId.trim();
+            for (int i = 0; i < registos.size(); i++) {
+                if (alvo.equals(registos.get(i).idRegisto())) {
+                    autoOpenIndex = i;
+                    break;
+                }
+            }
+            if (autoOpenIndex == null) {
+                Optional<RegistoTransformacaoView> especifico = transformacaoService.procurarRegistoPorId(alvo, autoridadeFiltro);
+                if (especifico.isPresent()) {
+                    // Verificar se o registo retornado ja existia por id_rejeicao (quando procurado por id_registo)
+                    String idEncontrado = especifico.get().idRegisto();
+                    for (int i = 0; i < registos.size(); i++) {
+                        if (idEncontrado.equals(registos.get(i).idRegisto())) {
+                            autoOpenIndex = i;
+                            break;
+                        }
+                    }
+                    if (autoOpenIndex == null) {
+                        registos.add(0, especifico.get());
+                        autoOpenIndex = 0;
+                    }
+                }
+            }
+        }
 
         RegistoTransformacaoView selecionado = null;
         if (!registos.isEmpty()) {
-            if (registoId != null && !registoId.isBlank()) {
-                selecionado = registos.stream()
-                        .filter(r -> registoId.equals(r.idRegisto()))
-                        .findFirst()
-                        .orElse(registos.get(0));
-            } else {
-                selecionado = registos.get(0);
-            }
+            selecionado = autoOpenIndex != null ? registos.get(autoOpenIndex) : registos.get(0);
         }
 
         String registosJson = "[]";
@@ -89,6 +113,7 @@ public class TransformacaoWebController {
         model.addAttribute("registos", registos);
         model.addAttribute("registosJson", registosJson);
         model.addAttribute("selecionado", selecionado);
+        model.addAttribute("autoOpenIndex", autoOpenIndex);
         model.addAttribute("amostras", amostras);
         model.addAttribute("autoridades", isGlobal ? repositorioPainel.listarAutoridadesDisponiveis() : List.of(sessao.autoridadeId()));
         model.addAttribute("filtroAutoridade", autoridadeFiltro != null ? autoridadeFiltro : "");

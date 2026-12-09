@@ -201,6 +201,29 @@ public class PainelWebController {
         return "rejeicao-detalhe";
     }
 
+    @GetMapping("/painel/aceites/{idRegisto}")
+    public String detalheAceiteWeb(
+            @PathVariable String idRegisto,
+            HttpSession httpSession,
+            Model model) {
+
+        String token = (String) httpSession.getAttribute(SESSION_TOKEN_KEY);
+        Optional<SessaoUtilizador> sessaoOpt = controladorAcessos.obterSessao(token);
+        if (sessaoOpt.isEmpty()) {
+            return "redirect:/login";
+        }
+
+        Optional<RegistoAceiteDetalheView> aceiteOpt = repositorioPainel.procurarAceitePorId(idRegisto);
+        if (aceiteOpt.isEmpty() || !controladorAcessos.podeAcederAutoridade(token, aceiteOpt.get().autoridadeId())) {
+            return "redirect:/painel#aceites";
+        }
+
+        model.addAttribute("sessao", sessaoOpt.get());
+        model.addAttribute("aceite", aceiteOpt.get());
+        model.addAttribute("nomesEntidades", NOMES_ENTIDADES);
+        return "aceite-detalhe";
+    }
+
     public static String formatarRotuloRegra(String codigoRegra) {
         if (codigoRegra == null) {
             return "";

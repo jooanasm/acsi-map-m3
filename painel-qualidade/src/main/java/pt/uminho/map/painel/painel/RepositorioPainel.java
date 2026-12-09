@@ -91,6 +91,61 @@ public class RepositorioPainel {
         return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
     }
 
+    public Optional<RegistoAceiteDetalheView> procurarAceitePorId(String idRegisto) {
+        var lista = jdbcTemplate.query(
+                """
+                SELECT v.id_registo, v.id_lote, v.id_fonte, v.autoridade_id, v.tipo_fluxo,
+                       v.linha_id, v.viagem_id, v.paragem_id, v.hora_partida, v.hora_chegada,
+                       v.id_veiculo, v.velocidade_kmh, v.atraso_segundos,
+                       v.latitude, v.longitude, v.timestamp_evento, v.timestamp_validacao,
+                       exp.estado_envio, exp.formato, exp.conjunto_id
+                FROM registos_validos v
+                LEFT JOIN LATERAL (
+                    SELECT c.estado_envio, c.formato, c.conjunto_id
+                    FROM conjuntos_exportacao c
+                    WHERE EXISTS (
+                        SELECT 1 FROM jsonb_array_elements_text(c.ids_registos) AS elem(id_reg)
+                        WHERE elem.id_reg = v.id_registo
+                    )
+                    ORDER BY c.data_hora_criacao DESC
+                    LIMIT 1
+                ) exp ON TRUE
+                WHERE v.id_registo = ?
+                """,
+                (rs, rowNum) -> {
+                    Timestamp tsEv = rs.getTimestamp("timestamp_evento");
+                    Timestamp tsVal = rs.getTimestamp("timestamp_validacao");
+                    String tipoFluxo = rs.getString("tipo_fluxo");
+                    String estadoNap = rs.getString("estado_envio");
+                    String formatoNap = rs.getString("formato");
+                    return new RegistoAceiteDetalheView(
+                            rs.getString("id_registo"),
+                            rs.getString("id_lote"),
+                            rs.getString("id_fonte"),
+                            rs.getString("autoridade_id"),
+                            tipoFluxo,
+                            rs.getString("linha_id"),
+                            rs.getString("viagem_id"),
+                            rs.getString("paragem_id"),
+                            rs.getString("hora_partida"),
+                            rs.getString("hora_chegada"),
+                            rs.getString("id_veiculo"),
+                            rs.getObject("velocidade_kmh") != null ? rs.getDouble("velocidade_kmh") : null,
+                            rs.getObject("atraso_segundos") != null ? rs.getInt("atraso_segundos") : null,
+                            rs.getDouble("latitude"),
+                            rs.getDouble("longitude"),
+                            tsEv != null ? tsEv.toInstant().toString() : "",
+                            tsVal != null ? tsVal.toInstant().toString() : "",
+                            estadoNap != null ? estadoNap : "EM_AGREGACAO",
+                            formatoNap != null ? formatoNap : ("TEMPO_REAL".equalsIgnoreCase(tipoFluxo) ? "SIRI" : "NETEX"),
+                            rs.getString("conjunto_id")
+                    );
+                },
+                idRegisto
+        );
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
+
     public List<RegistoAceiteView> listarAceites(
             String autoridadeFiltro,
             String dataInicio,

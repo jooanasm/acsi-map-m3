@@ -1261,6 +1261,7 @@
                                         <th>Linha</th>
                                         <th>Viagem / Veículo</th>
                                         <th>Coordenadas</th>
+                                        <th>Detalhe</th>
                                     </tr>
                                     </thead>
                                     <tbody id="tbody-aceites">
@@ -1275,6 +1276,9 @@
                                         <td th:text="${a.linhaId}">L01</td>
                                         <td class="mono" th:text="${a.viagemOuVeiculo}">V1001</td>
                                         <td class="mono" th:text="${a.latitude + ', ' + a.longitude}">41.5454, -8.4265</td>
+                                        <td>
+                                            <a th:href="@{/painel/aceites/{id}(id=${a.idRegisto})}" class="btn-outline">Consultar &rsaquo;</a>
+                                        </td>
                                     </tr>
                                     </tbody>
                                 </table>

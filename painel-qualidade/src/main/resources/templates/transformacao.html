@@ -1005,7 +1005,7 @@
         }
     </style>
 </head>
-<body>
+<body th:attr="data-auto-open-index=${autoOpenIndex}">
 <div class="app-shell">
     <aside class="sidebar">
         <a th:href="@{/painel}" class="sidebar-brand">
@@ -1936,6 +1936,14 @@
 
         if (allRows.length > 0) {
             renderPage();
+        }
+
+        var autoOpenRaw = document.body.getAttribute('data-auto-open-index');
+        if (autoOpenRaw !== null && autoOpenRaw !== '') {
+            var autoIdx = parseInt(autoOpenRaw, 10);
+            if (!isNaN(autoIdx) && registosData[autoIdx]) {
+                abrirModal(autoIdx);
+            }
         }
     })();
 </script>
