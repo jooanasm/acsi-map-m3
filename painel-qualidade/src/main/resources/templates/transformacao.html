@@ -9,28 +9,27 @@
         html { scroll-behavior: smooth; }
         body {
             font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: #F8FAFC;
+            background: #F2F2F2;
             color: #0F172A;
             margin: 0;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Layout App Shell */
         .app-shell {
             display: flex;
             min-height: 100vh;
         }
 
-        /* Sidebar */
+        /* Dark Petrol Sidebar (#0B4F5C) */
         .sidebar {
             position: fixed;
             top: 0;
             left: 0;
             bottom: 0;
             width: 240px;
-            background: #FFFFFF;
-            border-right: 1px solid #E2E8F0;
+            background: #0B4F5C;
+            color: #F8FAFC;
             display: flex;
             flex-direction: column;
             z-index: 20;
@@ -40,7 +39,7 @@
             align-items: center;
             gap: 12px;
             padding: 20px 20px 18px;
-            border-bottom: 1px solid #F1F5F9;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             text-decoration: none;
             color: inherit;
         }
@@ -50,29 +49,19 @@
             justify-content: center;
             width: 36px;
             height: 36px;
-            border-radius: 9px;
-            background: #0F3D3E;
-            color: #FFFFFF;
-            font-size: 0.78rem;
-            font-weight: 700;
+            border-radius: 10px;
+            background: #C5DF16;
+            color: #0B4F5C;
+            font-size: 0.8rem;
+            font-weight: 800;
             letter-spacing: 0.04em;
             flex-shrink: 0;
         }
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-        .brand-title {
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #0F172A;
-            line-height: 1.2;
-            letter-spacing: -0.01em;
-        }
+        .brand-text { display: flex; flex-direction: column; min-width: 0; }
+        .brand-title { font-size: 0.98rem; font-weight: 700; color: #FFFFFF; line-height: 1.2; }
         .brand-subtitle {
-            font-size: 0.74rem;
-            color: #64748B;
+            font-size: 0.73rem;
+            color: #CBD5E1;
             line-height: 1.3;
             white-space: nowrap;
             overflow: hidden;
@@ -88,76 +77,67 @@
             overflow-y: auto;
         }
         .nav-section-label {
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #94A3B8;
-            padding: 4px 10px 8px;
+            letter-spacing: 0.07em;
+            color: rgba(203, 213, 225, 0.65);
+            padding: 4px 12px 8px;
         }
         .nav-link {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 9px 12px;
-            border-radius: 8px;
-            color: #475569;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border-left: 3px solid transparent;
+            color: #E2E8F0;
             text-decoration: none;
-            font-size: 0.87rem;
+            font-size: 0.86rem;
             font-weight: 500;
             transition: background-color 0.15s ease, color 0.15s ease;
         }
         .nav-link svg {
             width: 17px;
             height: 17px;
-            color: #64748B;
+            color: #94A3B8;
             flex-shrink: 0;
             transition: color 0.15s ease;
         }
-        .nav-link:hover {
-            background: #F8FAFC;
-            color: #0F172A;
-        }
-        .nav-link:hover svg { color: #0F3D3E; }
+        .nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+        .nav-link:hover svg { color: #53D1EC; }
         .nav-link.active {
-            background: #F0F7F7;
-            color: #0F3D3E;
+            background: rgba(83, 209, 236, 0.14);
+            border-left-color: #C5DF16;
+            color: #FFFFFF;
             font-weight: 600;
         }
-        .nav-link.active svg { color: #0F3D3E; }
+        .nav-link.active svg { color: #C5DF16; }
 
         .sidebar-footer {
             padding: 16px;
-            border-top: 1px solid #E2E8F0;
-            background: #FFFFFF;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .user-card {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
+        .user-card { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
         .user-avatar {
             width: 36px;
             height: 36px;
             border-radius: 999px;
-            background: #E6F2F2;
-            color: #0F3D3E;
-            border: 1px solid #CBE3E3;
+            background: #078CA9;
+            color: #FFFFFF;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 0.78rem;
             font-weight: 700;
-            letter-spacing: 0.02em;
             flex-shrink: 0;
         }
         .user-meta { min-width: 0; flex: 1; }
         .user-name {
             display: block;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 600;
-            color: #0F172A;
+            color: #FFFFFF;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -168,9 +148,9 @@
             margin-top: 3px;
             padding: 1px 8px;
             border-radius: 999px;
-            background: #F1F5F9;
-            color: #475569;
-            font-size: 0.71rem;
+            background: rgba(83, 209, 236, 0.18);
+            color: #53D1EC;
+            font-size: 0.7rem;
             font-weight: 600;
         }
         .logout-form { margin: 0; }
@@ -182,20 +162,20 @@
             gap: 7px;
             padding: 7px 10px;
             border-radius: 8px;
-            border: 1px solid #E2E8F0;
-            background: #FFFFFF;
-            color: #64748B;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: transparent;
+            color: #CBD5E1;
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             font-weight: 500;
             cursor: pointer;
             transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         .btn-logout svg { width: 14px; height: 14px; }
         .btn-logout:hover {
-            background: #F8FAFC;
-            color: #0F172A;
-            border-color: #CBD5E1;
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.32);
         }
 
         /* Main Area */
@@ -203,183 +183,162 @@
             margin-left: 240px;
             flex: 1;
             min-width: 0;
-            padding: 32px;
+            padding: 28px 32px 40px;
         }
         .container {
-            max-width: 1280px;
+            max-width: 1260px;
             margin: 0 auto;
         }
         .page-header {
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
         .page-header h1 {
             margin: 0;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 700;
             letter-spacing: -0.025em;
-            color: #0F172A;
+            color: #0B4F5C;
             line-height: 1.25;
         }
         .page-header p {
-            margin: 5px 0 0;
-            font-size: 0.88rem;
+            margin: 4px 0 0;
+            font-size: 0.85rem;
             color: #64748B;
         }
 
-        /* Pipeline Visual Flow Bar */
-        .pipeline-card {
+        /* Compact 4-Step Horizontal Stepper */
+        .stepper-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 20px 22px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-            margin-bottom: 22px;
+            border-radius: 14px;
+            padding: 14px 20px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            margin-bottom: 16px;
         }
-        .pipeline-flow {
+        .stepper {
             display: grid;
             grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-            align-items: stretch;
+            align-items: center;
             gap: 12px;
         }
-        .stage-box {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 10px;
-            padding: 15px 16px;
+        .step-item {
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
             min-width: 0;
         }
-        .stage-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .stage-tag {
-            font-size: 0.69rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 2px 8px;
+        .step-num {
+            width: 28px;
+            height: 28px;
             border-radius: 999px;
-        }
-        .tag-p1 { background: #E0F2FE; color: #0369A1; }
-        .tag-p2n { background: #CCFBF1; color: #0F766E; }
-        .tag-p2v { background: #FEF3C7; color: #B45309; }
-        .tag-p3 { background: #DCFCE7; color: #15803D; }
-
-        .stage-title {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #0F172A;
-            margin-bottom: 2px;
-        }
-        .stage-sub {
+            background: #E6F8FC;
+            color: #0B4F5C;
             font-size: 0.74rem;
-            color: #64748B;
-            margin-bottom: 10px;
-        }
-        .stage-count {
-            font-size: 1.45rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            font-variant-numeric: tabular-nums;
-            color: #0F172A;
-            line-height: 1.2;
-        }
-        .stage-detail {
-            font-size: 0.74rem;
-            color: #64748B;
-            margin-top: 3px;
-            font-variant-numeric: tabular-nums;
-        }
-        .stage-arrow {
-            display: flex;
+            font-weight: 800;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #94A3B8;
+            flex-shrink: 0;
         }
-        .stage-arrow svg {
-            width: 20px;
-            height: 20px;
+        .step-body { min-width: 0; }
+        .step-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #64748B;
+            line-height: 1.2;
         }
-
-        /* Live Demo Action Bar */
-        .demo-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 20px 22px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-            margin-bottom: 22px;
-        }
-        .demo-grid {
+        .step-metric {
             display: flex;
-            align-items: flex-end;
+            align-items: baseline;
+            gap: 6px;
+            margin-top: 2px;
+            flex-wrap: wrap;
+        }
+        .step-val {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0B4F5C;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+        .step-sub {
+            font-size: 0.72rem;
+            color: #64748B;
+            font-variant-numeric: tabular-nums;
+        }
+        .step-arrow {
+            color: #53D1EC;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .step-arrow svg { width: 18px; height: 18px; }
+
+        /* Standout Live Demo Hero Bar (#0B4F5C + #C5DF16 CTA) */
+        .demo-hero {
+            background: #0B4F5C;
+            color: #FFFFFF;
+            border-radius: 14px;
+            padding: 18px 22px;
+            box-shadow: 0 2px 8px rgba(11, 79, 92, 0.16);
+            margin-bottom: 18px;
+        }
+        .demo-row {
+            display: flex;
+            align-items: center;
             justify-content: space-between;
             gap: 16px;
             flex-wrap: wrap;
         }
-        .demo-info {
-            flex: 1;
-            min-width: 260px;
+        .demo-copy { flex: 1; min-width: 240px; }
+        .demo-copy h2 {
+            margin: 0 0 3px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #FFFFFF;
         }
-        .demo-info h2 {
-            margin: 0 0 4px;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #0F172A;
-        }
-        .demo-info p {
+        .demo-copy p {
             margin: 0;
-            font-size: 0.83rem;
-            color: #64748B;
+            font-size: 0.8rem;
+            color: #CBD5E1;
         }
         .demo-form {
             display: flex;
-            align-items: flex-end;
+            align-items: center;
             gap: 10px;
             flex-wrap: wrap;
         }
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            min-width: 240px;
-        }
-        .field-group label {
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: #475569;
-            margin-bottom: 5px;
-        }
-        .field-group select {
+        .demo-select {
             height: 38px;
+            min-width: 240px;
             padding: 0 12px;
-            border: 1px solid #CBD5E1;
-            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
+            font-weight: 500;
+        }
+        .demo-select option {
             color: #0F172A;
             background: #FFFFFF;
         }
-        .field-group select:focus {
+        .demo-select:focus {
             outline: none;
-            border-color: #0F3D3E;
-            box-shadow: 0 0 0 3px rgba(15, 61, 62, 0.12);
+            border-color: #53D1EC;
+            box-shadow: 0 0 0 3px rgba(83, 209, 236, 0.25);
         }
-        .btn-primary {
+        .btn-lime {
             height: 38px;
             padding: 0 18px;
-            border-radius: 8px;
-            border: 1px solid #0F3D3E;
-            background: #0F3D3E;
-            color: #FFFFFF;
+            border-radius: 9px;
+            border: 1px solid #C5DF16;
+            background: #C5DF16;
+            color: #0B4F5C;
             font-family: inherit;
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 0.84rem;
+            font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -387,73 +346,71 @@
             white-space: nowrap;
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
-        .btn-primary svg { width: 15px; height: 15px; }
-        .btn-primary:hover {
-            background: #155253;
-            border-color: #155253;
+        .btn-lime svg { width: 15px; height: 15px; }
+        .btn-lime:hover {
+            background: #DDF156;
+            border-color: #DDF156;
         }
-        .btn-primary:disabled {
-            opacity: 0.7;
+        .btn-lime:disabled {
+            opacity: 0.75;
             cursor: wait;
         }
 
         .flash-banner {
-            margin-top: 14px;
-            padding: 11px 14px;
+            margin-top: 12px;
+            padding: 9px 13px;
             border-radius: 8px;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-size: 0.82rem;
+            font-weight: 500;
         }
         .flash-ok {
-            background: #ECFDF5;
-            border: 1px solid #A7F3D0;
-            color: #065F46;
+            background: rgba(197, 223, 22, 0.16);
+            border: 1px solid rgba(197, 223, 22, 0.45);
+            color: #F4FAD0;
         }
         .flash-err {
-            background: #FEF2F2;
-            border: 1px solid #FECACA;
-            color: #991B1B;
+            background: rgba(220, 38, 38, 0.2);
+            border: 1px solid rgba(254, 202, 202, 0.45);
+            color: #FEE2E2;
         }
 
-        /* 3-Column Visual Comparator */
+        /* 3-Column Visual Comparator (Zero Horizontal Scroll) */
         .comparator-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-            margin-bottom: 22px;
+            border-radius: 14px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            margin-bottom: 18px;
             overflow: hidden;
         }
         .comparator-head {
-            padding: 16px 22px;
+            padding: 14px 20px;
             border-bottom: 1px solid #E2E8F0;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
         }
         .comparator-head h2 {
             margin: 0;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #0F172A;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #0B4F5C;
         }
         .comparator-meta {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #64748B;
         }
         .comparator-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            padding: 20px 22px;
+            gap: 14px;
+            padding: 16px 20px;
             background: #FAFCFD;
         }
         .comp-col {
@@ -466,97 +423,63 @@
             overflow: hidden;
         }
         .comp-col-head {
-            padding: 14px 16px 12px;
+            padding: 11px 14px;
             border-bottom: 1px solid #F1F5F9;
-        }
-        .comp-col-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 4px;
-        }
-        .step-label {
-            font-size: 0.69rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #0F3D3E;
         }
         .comp-col-title {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #0F172A;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #0B4F5C;
             margin: 0;
         }
-        .comp-col-sub {
-            font-size: 0.76rem;
-            color: #64748B;
-            margin-top: 2px;
-        }
-
-        /* 3-Filters Checklist inside Column 2 */
-        .filters-checklist {
-            padding: 10px 14px;
+        .filters-bar-inline {
+            padding: 8px 12px;
             background: #F8FAFC;
             border-bottom: 1px solid #E2E8F0;
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
             gap: 6px;
-        }
-        .filter-step {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.76rem;
-            font-weight: 500;
-            color: #334155;
         }
         .filter-pill {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 1px 8px;
+            padding: 2px 8px;
             border-radius: 999px;
             font-size: 0.7rem;
             font-weight: 600;
         }
-        .fp-ok {
-            background: #DCFCE7;
-            color: #166534;
-        }
-        .fp-fail {
-            background: #FFE4E6;
-            color: #BE123C;
-        }
-        .fp-skip {
-            background: #F1F5F9;
-            color: #64748B;
-        }
+        .fp-ok { background: #E6F8FC; color: #0B4F5C; }
+        .fp-fail { background: #FEF2F2; color: #DC2626; }
+        .fp-skip { background: #F1F5F9; color: #64748B; }
 
         .code-viewer {
             margin: 0;
-            padding: 14px 16px;
+            padding: 12px 14px;
             background: #0F172A;
             color: #E2E8F0;
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.76rem;
-            line-height: 1.55;
-            overflow: auto;
-            flex: 1;
-            min-height: 260px;
-            max-height: 360px;
-            white-space: pre;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-x: hidden;
+            overflow-y: auto;
+            height: 240px;
+            max-height: 240px;
             tab-size: 2;
         }
 
-        /* Selectable Records Table */
+        /* Selectable Table + 8/page Pagination */
         .card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+            border-radius: 14px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
             overflow: hidden;
         }
         .section-head {
@@ -564,123 +487,100 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 16px 22px;
+            padding: 14px 20px;
             flex-wrap: wrap;
         }
         .section-title-group {
             display: flex;
             align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 8px;
         }
         .section-head h2 {
             margin: 0;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #0F172A;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #0B4F5C;
         }
         .count-pill {
             display: inline-flex;
             align-items: center;
-            padding: 2px 10px;
+            padding: 2px 9px;
             border-radius: 999px;
-            background: #F1F5F9;
-            color: #475569;
-            font-size: 0.76rem;
-            font-weight: 600;
+            background: #E6F8FC;
+            color: #0B4F5C;
+            font-size: 0.74rem;
+            font-weight: 700;
         }
         .table-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
         .tab-chip {
             border: 1px solid #CBD5E1;
             background: #FFFFFF;
             color: #475569;
-            padding: 5px 11px;
+            padding: 4px 11px;
             border-radius: 999px;
             font-family: inherit;
-            font-size: 0.77rem;
-            font-weight: 500;
+            font-size: 0.76rem;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.14s ease;
         }
-        .tab-chip:hover {
-            border-color: #0F3D3E;
-            color: #0F3D3E;
-        }
+        .tab-chip:hover { border-color: #078CA9; color: #078CA9; }
         .tab-chip.active {
-            background: #0F3D3E;
-            border-color: #0F3D3E;
+            background: #078CA9;
+            border-color: #078CA9;
             color: #FFFFFF;
         }
-        .filter-inline {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
         .filter-inline select {
-            height: 30px;
+            height: 29px;
             padding: 0 9px;
             border: 1px solid #CBD5E1;
             border-radius: 7px;
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             color: #0F172A;
             background: #FFFFFF;
         }
 
         .table-wrap { overflow-x: auto; }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
         th {
             text-align: left;
-            padding: 10px 14px;
+            padding: 9px 14px;
             background: #F8FAFC;
             border-top: 1px solid #E2E8F0;
             border-bottom: 1px solid #E2E8F0;
             color: #64748B;
-            font-size: 0.71rem;
+            font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             white-space: nowrap;
         }
-        th:first-child, td:first-child { padding-left: 22px; }
-        th:last-child, td:last-child { padding-right: 22px; }
+        th:first-child, td:first-child { padding-left: 20px; }
+        th:last-child, td:last-child { padding-right: 20px; }
         td {
-            padding: 12px 14px;
+            padding: 11px 14px;
             border-bottom: 1px solid #F1F5F9;
             vertical-align: middle;
             color: #1E293B;
         }
-        tbody tr.rec-row {
-            cursor: pointer;
-            transition: background-color 0.12s ease;
-        }
+        tbody tr.rec-row { cursor: pointer; transition: background-color 0.12s ease; }
         tbody tr.rec-row:hover { background: #F8FAFC; }
-        tbody tr.rec-row.selected {
-            background: #F0F7F7;
-        }
-        tbody tr.rec-row.selected td:first-child {
-            box-shadow: inset 3px 0 0 #0F3D3E;
-        }
+        tbody tr.rec-row.selected { background: #E6F8FC; }
+        tbody tr.rec-row.selected td:first-child { box-shadow: inset 3px 0 0 #078CA9; }
+
         .mono {
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.79rem;
+            font-size: 0.78rem;
             color: #475569;
             white-space: nowrap;
         }
-        .authority-cell {
-            font-weight: 600;
-            color: #0F172A;
-            white-space: nowrap;
-        }
+        .authority-cell { font-weight: 600; color: #0B4F5C; white-space: nowrap; }
 
         /* Badges */
         .badge {
@@ -688,17 +588,17 @@
             align-items: center;
             padding: 2px 9px;
             border-radius: 999px;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 600;
             border: 1px solid transparent;
             white-space: nowrap;
         }
-        .b-ok { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
-        .b-err { background: #FFF1F2; border-color: #FECDD3; color: #BE123C; }
-        .b-csv { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; }
-        .b-json { background: #F5F3FF; border-color: #DDD6FE; color: #6D28D9; }
-        .b-sim { background: #ECFEFF; border-color: #A5F3FC; color: #0E7490; }
-        .b-nap { background: #F0FDF4; border-color: #BBF7D0; color: #15803D; }
+        .b-ok { background: #E6F8FC; border-color: #A5E8F7; color: #0B4F5C; }
+        .b-err { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
+        .b-csv { background: #E6F8FC; border-color: #53D1EC; color: #0B4F5C; }
+        .b-json { background: #F4FAD0; border-color: #DDF156; color: #0B4F5C; }
+        .b-sim { background: #E0F7FA; border-color: #53D1EC; color: #078CA9; }
+        .b-nap { background: #F4FAD0; border-color: #C5DF16; color: #0B4F5C; }
         .b-warn { background: #FFFBEB; border-color: #FDE68A; color: #B45309; }
         .b-neutral { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
 
@@ -710,53 +610,73 @@
             border-radius: 7px;
             border: 1px solid #CBD5E1;
             background: #FFFFFF;
-            color: #334155;
+            color: #0B4F5C;
             font-family: inherit;
-            font-size: 0.77rem;
-            font-weight: 500;
+            font-size: 0.76rem;
+            font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
         }
         tr.rec-row.selected .btn-inspect {
-            border-color: #0F3D3E;
-            color: #0F3D3E;
+            border-color: #078CA9;
+            color: #078CA9;
+        }
+
+        /* Pagination */
+        .pager {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 20px;
+            border-top: 1px solid #E2E8F0;
+            background: #FAFCFD;
+            font-size: 0.79rem;
+            color: #64748B;
+            flex-wrap: wrap;
+        }
+        .pager-controls { display: flex; align-items: center; gap: 8px; }
+        .btn-page {
+            padding: 5px 12px;
+            border-radius: 7px;
+            border: 1px solid #CBD5E1;
             background: #FFFFFF;
+            color: #0B4F5C;
+            font-family: inherit;
+            font-size: 0.78rem;
             font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-page:hover:not(:disabled) { border-color: #078CA9; color: #078CA9; }
+        .btn-page:disabled { opacity: 0.45; cursor: not-allowed; }
+        .page-indicator {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: #334155;
+            min-width: 68px;
+            text-align: center;
         }
 
         .empty-state {
-            padding: 24px 22px;
+            padding: 22px 20px;
             margin: 0;
             color: #64748B;
-            font-size: 0.87rem;
+            font-size: 0.85rem;
             border-top: 1px solid #F1F5F9;
         }
 
-        /* Responsive */
         @media (max-width: 1180px) {
-            .pipeline-flow {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .stage-arrow { display: none; }
-            .comparator-grid {
-                grid-template-columns: 1fr;
-            }
+            .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .step-arrow { display: none; }
+            .comparator-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 900px) {
             .app-shell { flex-direction: column; }
-            .sidebar {
-                position: static;
-                width: 100%;
-                border-right: 0;
-                border-bottom: 1px solid #E2E8F0;
-            }
-            .sidebar-nav {
-                flex-direction: row;
-                flex-wrap: wrap;
-                padding: 10px 16px;
-                gap: 6px;
-            }
+            .sidebar { position: static; width: 100%; }
+            .sidebar-nav { flex-direction: row; flex-wrap: wrap; padding: 10px 16px; gap: 6px; }
             .nav-section-label { display: none; }
+            .nav-link { border-left: 0; border-bottom: 2px solid transparent; }
+            .nav-link.active { border-bottom-color: #C5DF16; }
             .sidebar-footer {
                 display: flex;
                 align-items: center;
@@ -767,13 +687,10 @@
             }
             .user-card { margin-bottom: 0; }
             .btn-logout { width: auto; }
-            .main-content {
-                margin-left: 0;
-                padding: 20px 16px 36px;
-            }
+            .main-content { margin-left: 0; padding: 20px 16px 36px; }
         }
-        @media (max-width: 600px) {
-            .pipeline-flow { grid-template-columns: 1fr; }
+        @media (max-width: 560px) {
+            .stepper { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -853,103 +770,96 @@
         <div class="container">
             <header class="page-header">
                 <h1>Transformação &amp; Pipeline</h1>
-                <p>Visualização ao vivo da uniformização multientidade: Ingestão (P1) → Pipes &amp; Filters (P2) → Exportação NeTEx / SIRI (P3)</p>
+                <p>Uniformização multientidade ao vivo: Ingestão (P1) → Pipes &amp; Filters (P2) → Exportação NAP (P3)</p>
             </header>
 
-            <!-- 1. Fluxo visual do Pipeline com contadores reais -->
-            <section class="pipeline-card" aria-label="Fluxo do pipeline de dados">
-                <div class="pipeline-flow">
-                    <div class="stage-box">
-                        <div class="stage-top">
-                            <span class="stage-tag tag-p1">Etapa 1 · P1</span>
-                        </div>
-                        <div class="stage-title">Ingestão P1</div>
-                        <div class="stage-sub">n1-ingestao · Splitter CSV/JSON</div>
-                        <div>
-                            <div class="stage-count" th:text="${metricas.totalRecebidosP1}">0</div>
-                            <div class="stage-detail" th:text="${metricas.totalLotesP1 + ' lote(s) aceites'}">0 lote(s)</div>
+            <!-- 1. Stepper horizontal compacto de 4 passos -->
+            <section class="stepper-card" aria-label="Etapas do pipeline">
+                <div class="stepper">
+                    <div class="step-item">
+                        <span class="step-num">P1</span>
+                        <div class="step-body">
+                            <div class="step-name">Ingestão</div>
+                            <div class="step-metric">
+                                <span class="step-val" th:text="${metricas.totalRecebidosP1}">0</span>
+                                <span class="step-sub" th:text="${metricas.totalLotesP1 + ' lotes'}">0 lotes</span>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="stage-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <span class="step-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
                         </svg>
+                    </span>
+
+                    <div class="step-item">
+                        <span class="step-num">P2</span>
+                        <div class="step-body">
+                            <div class="step-name">Normalização</div>
+                            <div class="step-metric">
+                                <span class="step-val" th:text="${metricas.totalNormalizadosP2}">0</span>
+                                <span class="step-sub">canónicos</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="stage-box">
-                        <div class="stage-top">
-                            <span class="stage-tag tag-p2n">Etapa 2 · P2</span>
-                        </div>
-                        <div class="stage-title">Normalização P2</div>
-                        <div class="stage-sub">n2-validacao · Filtro 1 Canónico</div>
-                        <div>
-                            <div class="stage-count" th:text="${metricas.totalNormalizadosP2}">0</div>
-                            <div class="stage-detail">convertidos para Modelo Canónico</div>
-                        </div>
-                    </div>
-
-                    <div class="stage-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <span class="step-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
                         </svg>
+                    </span>
+
+                    <div class="step-item">
+                        <span class="step-num">P2</span>
+                        <div class="step-body">
+                            <div class="step-name">Validação</div>
+                            <div class="step-metric">
+                                <span class="step-val" th:text="${metricas.totalValidosP2}">0</span>
+                                <span class="step-sub" th:text="${'· ' + metricas.totalRejeitadosP2 + ' rej.'}">· 0 rej.</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="stage-box">
-                        <div class="stage-top">
-                            <span class="stage-tag tag-p2v">Etapa 3 · P2</span>
-                        </div>
-                        <div class="stage-title">Validação P2</div>
-                        <div class="stage-sub">Filtros 2 e 3 · Sintática e Semântica</div>
-                        <div>
-                            <div class="stage-count" th:text="${metricas.totalValidosP2}">0</div>
-                            <div class="stage-detail" th:text="${metricas.totalValidosP2 + ' válidos · ' + metricas.totalRejeitadosP2 + ' rejeitados'}">0 válidos · 0 rejeitados</div>
-                        </div>
-                    </div>
-
-                    <div class="stage-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <span class="step-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
                         </svg>
-                    </div>
+                    </span>
 
-                    <div class="stage-box">
-                        <div class="stage-top">
-                            <span class="stage-tag tag-p3">Etapa 4 · P3</span>
-                        </div>
-                        <div class="stage-title">Exportação NAP P3</div>
-                        <div class="stage-sub">n3-distribuicao · NeTEx / SIRI</div>
-                        <div>
-                            <div class="stage-count" th:text="${metricas.totalExportadosP3}">0</div>
-                            <div class="stage-detail" th:text="${metricas.conjuntosConfirmadosP3 + ' conjunto(s) confirmados'}">0 conjunto(s)</div>
+                    <div class="step-item">
+                        <span class="step-num">P3</span>
+                        <div class="step-body">
+                            <div class="step-name">Exportação NAP</div>
+                            <div class="step-metric">
+                                <span class="step-val" th:text="${metricas.totalExportadosP3}">0</span>
+                                <span class="step-sub" th:text="${metricas.conjuntosConfirmadosP3 + ' conj.'}">0 conj.</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 2. Demonstração ao vivo com dados reais do MAP -->
-            <section class="demo-card" aria-label="Demonstração ao vivo com dados reais do MAP">
-                <div class="demo-grid">
-                    <div class="demo-info">
-                        <h2>Demonstração ao vivo com Dados Reais do MAP</h2>
-                        <p>Submete amostras GTFS reais do Minho (TUB Braga, TUBA Barcelos, Guimabus, MobiAve Famalicão, CIM Ave e CIM Cávado) em formatos heterogéneos (CSV e JSON) diretamente para <code>n1-ingestao</code>.</p>
+            <!-- 2. Barra de demonstração ao vivo em destaque (#0B4F5C + #C5DF16) -->
+            <section class="demo-hero" aria-label="Demonstração ao vivo">
+                <div class="demo-row">
+                    <div class="demo-copy">
+                        <h2>Demonstração ao vivo — Dados Reais do MAP</h2>
+                        <p>Submete feeds GTFS reais do Minho (CSV e JSON) diretamente para <code>n1-ingestao</code>.</p>
                     </div>
                     <form method="post" th:action="@{/painel/transformacao/ingerir}" class="demo-form" id="formDemoReal">
-                        <div class="field-group">
-                            <label for="autoridadeDemo">Entidade(s) do MAP a ingerir</label>
-                            <select id="autoridadeDemo" name="autoridadeDemo">
-                                <option value="TODAS" th:if="${isGlobal}">Todas as entidades do MAP (6 feeds reais)</option>
-                                <option th:each="a : ${amostras}"
-                                        th:value="${a.autoridadeId}"
-                                        th:text="${a.nomeExibicao}"
-                                        th:selected="${filtroAutoridade == a.autoridadeId}"></option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn-primary" id="btnIngerirDemo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <select id="autoridadeDemo" name="autoridadeDemo" class="demo-select" aria-label="Selecionar entidade do MAP">
+                            <option value="TODAS" th:if="${isGlobal}">Todas as entidades do MAP (6 feeds reais)</option>
+                            <option th:each="a : ${amostras}"
+                                    th:value="${a.autoridadeId}"
+                                    th:text="${a.nomeExibicao}"
+                                    th:selected="${filtroAutoridade == a.autoridadeId}"></option>
+                        </select>
+                        <button type="submit" class="btn-lime" id="btnIngerirDemo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="5 3 19 12 5 21 5 3"/>
                             </svg>
                             <span>Ingerir e Transformar Dados Reais do MAP</span>
@@ -962,103 +872,80 @@
                      th:text="${demoMensagem}">Resultado da ingestão</div>
             </section>
 
-            <!-- 3. Comparador visual "Antes -> Durante -> Depois" (3 colunas lado a lado) -->
+            <!-- 3. Comparador 3 colunas ("Antes -> Durante -> Depois") sem scroll horizontal -->
             <section class="comparator-card" aria-label="Comparador visual de transformação">
                 <div class="comparator-head">
-                    <h2>Comparador Visual: Antes → Durante → Depois</h2>
+                    <h2>Antes → Durante → Depois</h2>
                     <div class="comparator-meta" th:if="${selecionado != null}">
                         <span class="badge b-neutral" id="compAutoridade" th:text="${selecionado.autoridadeId}">AT-BRAGA</span>
                         <span class="badge"
                               id="compEstado"
                               th:classappend="${selecionado.estado == 'VALIDO' ? 'b-ok' : 'b-err'}"
                               th:text="${selecionado.estado == 'VALIDO' ? 'VÁLIDO' : 'REJEITADO'}">VÁLIDO</span>
-                        <span class="mono" id="compLote" th:text="'Lote: ' + ${selecionado.idLote}">Lote</span>
+                        <span class="mono" id="compLote" th:text="${selecionado.idLote}">Lote</span>
                     </div>
                 </div>
 
                 <p class="empty-state" th:if="${selecionado == null}">
-                    Ainda não existem registos processados para o âmbito atual. Clique em <strong>Ingerir e Transformar Dados Reais do MAP</strong> acima para demonstrar o pipeline ao vivo.
+                    Ainda não existem registos processados. Utilize o botão acima para ingerir amostras reais do MAP.
                 </p>
 
                 <div class="comparator-grid" th:if="${selecionado != null}">
-                    <!-- Coluna 1: Entrada (Dado Bruto) -->
+                    <!-- Coluna 1: Entrada -->
                     <div class="comp-col">
                         <div class="comp-col-head">
-                            <div class="comp-col-top">
-                                <span class="step-label">1 · Antes</span>
-                                <span class="badge"
-                                      id="compFormatoEntrada"
-                                      th:classappend="${selecionado.formatoEntrada == 'JSON' ? 'b-json' : (selecionado.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
-                                      th:text="${selecionado.formatoEntrada}">CSV</span>
-                            </div>
-                            <h3 class="comp-col-title">Entrada (Dado Bruto)</h3>
-                            <div class="comp-col-sub">Payload original tal como chegou da fonte</div>
+                            <h3 class="comp-col-title">1. Entrada (Dado Bruto)</h3>
+                            <span class="badge"
+                                  id="compFormatoEntrada"
+                                  th:classappend="${selecionado.formatoEntrada == 'JSON' ? 'b-json' : (selecionado.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
+                                  th:text="${selecionado.formatoEntrada}">CSV</span>
                         </div>
                         <pre class="code-viewer" id="codeBruto" th:text="${selecionado.payloadBruto}"></pre>
                     </div>
 
-                    <!-- Coluna 2: Uniformização (n2-validacao) -->
+                    <!-- Coluna 2: Uniformização -->
                     <div class="comp-col">
                         <div class="comp-col-head">
-                            <div class="comp-col-top">
-                                <span class="step-label">2 · Durante</span>
-                                <span class="badge b-neutral">Modelo Canónico</span>
-                            </div>
-                            <h3 class="comp-col-title">Uniformização (<code>n2-validacao</code>)</h3>
-                            <div class="comp-col-sub">Arquitetura Pipes &amp; Filters (3 filtros sequenciais)</div>
+                            <h3 class="comp-col-title">2. Uniformização (n2-validacao)</h3>
+                            <span class="badge b-neutral">Canónico</span>
                         </div>
-                        <div class="filters-checklist">
-                            <div class="filter-step">
-                                <span>Filtro 1: Normalização</span>
-                                <span id="pillF1"
-                                      class="filter-pill"
-                                      th:classappend="${selecionado.filtro1NormalizacaoOk ? 'fp-ok' : 'fp-fail'}"
-                                      th:text="${selecionado.filtro1NormalizacaoOk ? '✓ Passou' : '✕ Falhou'}">✓ Passou</span>
-                            </div>
-                            <div class="filter-step">
-                                <span>Filtro 2: Validação Sintática</span>
-                                <span id="pillF2"
-                                      class="filter-pill"
-                                      th:classappend="${selecionado.filtro2SintaticaOk ? 'fp-ok' : (selecionado.filtro1NormalizacaoOk ? 'fp-fail' : 'fp-skip')}"
-                                      th:text="${selecionado.filtro2SintaticaOk ? '✓ Passou' : (selecionado.filtro1NormalizacaoOk ? '✕ Falhou' : '— Ignorado')}">✓ Passou</span>
-                            </div>
-                            <div class="filter-step">
-                                <span>Filtro 3: Validação Semântica</span>
-                                <span id="pillF3"
-                                      class="filter-pill"
-                                      th:classappend="${selecionado.filtro3SemanticaOk ? 'fp-ok' : (selecionado.filtro2SintaticaOk ? 'fp-fail' : 'fp-skip')}"
-                                      th:text="${selecionado.filtro3SemanticaOk ? '✓ Passou' : (selecionado.filtro2SintaticaOk ? '✕ Falhou' : '— Ignorado')}">✓ Passou</span>
-                            </div>
+                        <div class="filters-bar-inline">
+                            <span id="pillF1"
+                                  class="filter-pill"
+                                  th:classappend="${selecionado.filtro1NormalizacaoOk ? 'fp-ok' : 'fp-fail'}"
+                                  th:text="${selecionado.filtro1NormalizacaoOk ? '✓ F1 Normalização' : '✕ F1 Normalização'}">✓ F1 Normalização</span>
+                            <span id="pillF2"
+                                  class="filter-pill"
+                                  th:classappend="${selecionado.filtro2SintaticaOk ? 'fp-ok' : (selecionado.filtro1NormalizacaoOk ? 'fp-fail' : 'fp-skip')}"
+                                  th:text="${selecionado.filtro2SintaticaOk ? '✓ F2 Sintática' : (selecionado.filtro1NormalizacaoOk ? '✕ F2 Sintática' : '— F2 Sintática')}">✓ F2 Sintática</span>
+                            <span id="pillF3"
+                                  class="filter-pill"
+                                  th:classappend="${selecionado.filtro3SemanticaOk ? 'fp-ok' : (selecionado.filtro2SintaticaOk ? 'fp-fail' : 'fp-skip')}"
+                                  th:text="${selecionado.filtro3SemanticaOk ? '✓ F3 Semântica' : (selecionado.filtro2SintaticaOk ? '✕ F3 Semântica' : '— F3 Semântica')}">✓ F3 Semântica</span>
                         </div>
                         <pre class="code-viewer" id="codeCanonico" th:text="${selecionado.payloadCanonico}"></pre>
                     </div>
 
-                    <!-- Coluna 3: Saída (Formato NAP) -->
+                    <!-- Coluna 3: Saída NAP -->
                     <div class="comp-col">
                         <div class="comp-col-head">
-                            <div class="comp-col-top">
-                                <span class="step-label">3 · Depois</span>
-                                <span class="badge"
-                                      id="compFormatoNap"
-                                      th:classappend="${selecionado.formatoNap == 'RETIDO' ? 'b-err' : 'b-nap'}"
-                                      th:text="${selecionado.formatoNap == 'NETEX' ? 'NeTEx 1.0-min' : (selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO')}">NeTEx 1.0-min</span>
-                            </div>
-                            <h3 class="comp-col-title">Saída (Formato NAP)</h3>
-                            <div class="comp-col-sub" id="compEstadoNap"
-                                 th:text="${selecionado.estadoExportacaoNap == 'CONFIRMADO' ? 'Entregue e confirmado no NAP (IMT)' : (selecionado.estadoExportacaoNap == 'RETIDO' ? 'Bloqueado pelo Quality Gate (não exportado)' : 'Pronto / em agregação para exportação NAP')}">Pronto a exportar</div>
+                            <h3 class="comp-col-title">3. Saída (Formato NAP)</h3>
+                            <span class="badge"
+                                  id="compFormatoNap"
+                                  th:classappend="${selecionado.formatoNap == 'RETIDO' ? 'b-err' : 'b-nap'}"
+                                  th:text="${selecionado.formatoNap == 'NETEX' ? 'NeTEx 1.0-min' : (selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO')}">NeTEx 1.0-min</span>
                         </div>
                         <pre class="code-viewer" id="codeNap" th:text="${selecionado.payloadNap}"></pre>
                     </div>
                 </div>
             </section>
 
-            <!-- 4. Tabela interativa de registos processados -->
+            <!-- 4. Tabela de registos processados com paginação (8 por página) -->
             <section class="card" aria-label="Registos processados no pipeline">
                 <div class="section-head">
                     <div class="section-title-group">
-                        <h2>Registos Processados Recentemente</h2>
-                        <span class="count-pill"
-                              th:text="${#lists.size(registos) + (#lists.size(registos) == 1 ? ' registo' : ' registos')}">0 registos</span>
+                        <h2>Registos Processados</h2>
+                        <span class="count-pill" id="badgeTotalVisivel" th:text="${#lists.size(registos)}">0</span>
                     </div>
                     <div class="table-controls">
                         <button type="button" class="tab-chip active" data-filter="ALL">Todos</button>
@@ -1080,60 +967,70 @@
 
                 <p class="empty-state" th:if="${#lists.isEmpty(registos)}">Sem registos processados para apresentar.</p>
 
-                <div class="table-wrap" th:if="${!#lists.isEmpty(registos)}">
-                    <table>
-                        <thead>
-                        <tr>
-                            <th>Data / Hora (UTC)</th>
-                            <th>Autoridade</th>
-                            <th>Formato Entrada</th>
-                            <th>Linha / Campo</th>
-                            <th>Resultado P2</th>
-                            <th>Saída NAP</th>
-                            <th>Comparar</th>
-                        </tr>
-                        </thead>
-                        <tbody id="tabelaTransformacao">
-                        <tr th:each="r, stat : ${registos}"
-                            class="rec-row"
-                            th:classappend="${selecionado != null and selecionado.idRegisto == r.idRegisto ? 'selected' : ''}"
-                            th:attr="data-estado=${r.estado},
-                                     data-formato=${r.formatoEntrada},
-                                     data-autoridade=${r.autoridadeId},
-                                     data-lote=${r.idLote},
-                                     data-f1=${r.filtro1NormalizacaoOk},
-                                     data-f2=${r.filtro2SintaticaOk},
-                                     data-f3=${r.filtro3SemanticaOk},
-                                     data-formato-nap=${r.formatoNap},
-                                     data-estado-nap=${r.estadoExportacaoNap}">
-                            <td class="mono"
-                                th:text="${#strings.length(r.timestamp) >= 19 ? #strings.replace(#strings.substring(r.timestamp, 0, 19), 'T', ' ') : r.timestamp}">2026-12-09 21:00:00</td>
-                            <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
-                            <td>
-                                <span class="badge"
-                                      th:classappend="${r.formatoEntrada == 'JSON' ? 'b-json' : (r.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
-                                      th:text="${r.formatoEntrada}">CSV</span>
-                            </td>
-                            <td class="mono" th:text="${r.linhaId != null ? r.linhaId : '—'}">995</td>
-                            <td>
-                                <span class="badge"
-                                      th:classappend="${r.estado == 'VALIDO' ? 'b-ok' : 'b-err'}"
-                                      th:text="${r.estado == 'VALIDO' ? 'VÁLIDO' : r.codigoRegra}">VÁLIDO</span>
-                            </td>
-                            <td>
-                                <span class="badge"
-                                      th:classappend="${r.formatoNap == 'RETIDO' ? 'b-neutral' : (r.estadoExportacaoNap == 'CONFIRMADO' ? 'b-nap' : 'b-warn')}"
-                                      th:text="${r.formatoNap == 'RETIDO' ? 'RETIDO' : (r.formatoNap + ' · ' + (r.estadoExportacaoNap == 'CONFIRMADO' ? 'Confirmado' : 'Pronto'))}">NETEX</span>
-                            </td>
-                            <td>
-                                <button type="button" class="btn-inspect">Inspecionar &rsaquo;</button>
-                                <textarea hidden class="js-bruto" th:text="${r.payloadBruto}"></textarea>
-                                <textarea hidden class="js-canonico" th:text="${r.payloadCanonico}"></textarea>
-                                <textarea hidden class="js-nap" th:text="${r.payloadNap}"></textarea>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
+                <div th:if="${!#lists.isEmpty(registos)}">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Data / Hora (UTC)</th>
+                                <th>Autoridade</th>
+                                <th>Entrada</th>
+                                <th>Linha / Campo</th>
+                                <th>Resultado P2</th>
+                                <th>Saída NAP</th>
+                                <th>Ação</th>
+                            </tr>
+                            </thead>
+                            <tbody id="tabelaTransformacao">
+                            <tr th:each="r : ${registos}"
+                                class="rec-row"
+                                th:classappend="${selecionado != null and selecionado.idRegisto == r.idRegisto ? 'selected' : ''}"
+                                th:attr="data-estado=${r.estado},
+                                         data-formato=${r.formatoEntrada},
+                                         data-autoridade=${r.autoridadeId},
+                                         data-lote=${r.idLote},
+                                         data-f1=${r.filtro1NormalizacaoOk},
+                                         data-f2=${r.filtro2SintaticaOk},
+                                         data-f3=${r.filtro3SemanticaOk},
+                                         data-formato-nap=${r.formatoNap},
+                                         data-estado-nap=${r.estadoExportacaoNap}">
+                                <td class="mono"
+                                    th:text="${#strings.length(r.timestamp) >= 19 ? #strings.replace(#strings.substring(r.timestamp, 0, 19), 'T', ' ') : r.timestamp}">2026-12-09 21:00:00</td>
+                                <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${r.formatoEntrada == 'JSON' ? 'b-json' : (r.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
+                                          th:text="${r.formatoEntrada}">CSV</span>
+                                </td>
+                                <td class="mono" th:text="${r.linhaId != null ? r.linhaId : '—'}">995</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${r.estado == 'VALIDO' ? 'b-ok' : 'b-err'}"
+                                          th:text="${r.estado == 'VALIDO' ? 'VÁLIDO' : r.codigoRegra}">VÁLIDO</span>
+                                </td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${r.formatoNap == 'RETIDO' ? 'b-neutral' : (r.estadoExportacaoNap == 'CONFIRMADO' ? 'b-nap' : 'b-warn')}"
+                                          th:text="${r.formatoNap == 'RETIDO' ? 'RETIDO' : (r.formatoNap + ' · ' + (r.estadoExportacaoNap == 'CONFIRMADO' ? 'Confirmado' : 'Pronto'))}">NETEX</span>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn-inspect">Inspecionar &rsaquo;</button>
+                                    <textarea hidden class="js-bruto" th:text="${r.payloadBruto}"></textarea>
+                                    <textarea hidden class="js-canonico" th:text="${r.payloadCanonico}"></textarea>
+                                    <textarea hidden class="js-nap" th:text="${r.payloadNap}"></textarea>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pager" id="pagerTransformacao">
+                        <span class="pager-info"></span>
+                        <div class="pager-controls">
+                            <button type="button" class="btn-page pager-prev">&lsaquo; Anterior</button>
+                            <span class="page-indicator pager-num">1 / 1</span>
+                            <button type="button" class="btn-page pager-next">Próxima &rsaquo;</button>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -1142,23 +1039,26 @@
 
 <script>
     (function () {
+        var PAGE_SIZE = 8;
+        var currentFilter = 'ALL';
+        var currentPage = 1;
+
         var formDemo = document.getElementById('formDemoReal');
         var btnDemo = document.getElementById('btnIngerirDemo');
         if (formDemo && btnDemo) {
             formDemo.addEventListener('submit', function () {
                 btnDemo.disabled = true;
                 var span = btnDemo.querySelector('span');
-                if (span) span.textContent = 'A ingerir e transformar no pipeline...';
+                if (span) span.textContent = 'A ingerir e transformar...';
             });
         }
 
-        var rows = Array.prototype.slice.call(document.querySelectorAll('#tabelaTransformacao tr.rec-row'));
+        var allRows = Array.prototype.slice.call(document.querySelectorAll('#tabelaTransformacao tr.rec-row'));
         var compAut = document.getElementById('compAutoridade');
         var compEstado = document.getElementById('compEstado');
         var compLote = document.getElementById('compLote');
         var compFormatoEntrada = document.getElementById('compFormatoEntrada');
         var compFormatoNap = document.getElementById('compFormatoNap');
-        var compEstadoNap = document.getElementById('compEstadoNap');
         var pillF1 = document.getElementById('pillF1');
         var pillF2 = document.getElementById('pillF2');
         var pillF3 = document.getElementById('pillF3');
@@ -1166,14 +1066,21 @@
         var codeCanonico = document.getElementById('codeCanonico');
         var codeNap = document.getElementById('codeNap');
 
-        function atualizarFiltroPill(el, ok, anteriorOk) {
+        var badgeTotal = document.getElementById('badgeTotalVisivel');
+        var pager = document.getElementById('pagerTransformacao');
+        var infoEl = pager ? pager.querySelector('.pager-info') : null;
+        var numEl = pager ? pager.querySelector('.pager-num') : null;
+        var prevBtn = pager ? pager.querySelector('.pager-prev') : null;
+        var nextBtn = pager ? pager.querySelector('.pager-next') : null;
+
+        function atualizarFiltroPill(el, label, ok, anteriorOk) {
             if (!el) return;
             el.className = 'filter-pill ' + (ok ? 'fp-ok' : (anteriorOk ? 'fp-fail' : 'fp-skip'));
-            el.textContent = ok ? '✓ Passou' : (anteriorOk ? '✕ Falhou' : '— Ignorado');
+            el.textContent = (ok ? '✓ ' : (anteriorOk ? '✕ ' : '— ')) + label;
         }
 
         function selecionarLinha(tr) {
-            rows.forEach(function (r) { r.classList.remove('selected'); });
+            allRows.forEach(function (r) { r.classList.remove('selected'); });
             tr.classList.add('selected');
 
             var estado = tr.getAttribute('data-estado') || '';
@@ -1184,32 +1091,24 @@
             var f2 = tr.getAttribute('data-f2') === 'true';
             var f3 = tr.getAttribute('data-f3') === 'true';
             var formatoNap = tr.getAttribute('data-formato-nap') || '';
-            var estadoNap = tr.getAttribute('data-estado-nap') || '';
 
             if (compAut) compAut.textContent = autoridade;
             if (compEstado) {
                 compEstado.className = 'badge ' + (estado === 'VALIDO' ? 'b-ok' : 'b-err');
                 compEstado.textContent = estado === 'VALIDO' ? 'VÁLIDO' : 'REJEITADO';
             }
-            if (compLote) compLote.textContent = 'Lote: ' + lote;
+            if (compLote) compLote.textContent = lote;
             if (compFormatoEntrada) {
                 compFormatoEntrada.className = 'badge ' + (formato === 'JSON' ? 'b-json' : (formato === 'SIMULADOR' ? 'b-sim' : 'b-csv'));
                 compFormatoEntrada.textContent = formato;
             }
-            atualizarFiltroPill(pillF1, f1, true);
-            atualizarFiltroPill(pillF2, f2, f1);
-            atualizarFiltroPill(pillF3, f3, f2);
+            atualizarFiltroPill(pillF1, 'F1 Normalização', f1, true);
+            atualizarFiltroPill(pillF2, 'F2 Sintática', f2, f1);
+            atualizarFiltroPill(pillF3, 'F3 Semântica', f3, f2);
 
             if (compFormatoNap) {
                 compFormatoNap.className = 'badge ' + (formatoNap === 'RETIDO' ? 'b-err' : 'b-nap');
                 compFormatoNap.textContent = formatoNap === 'NETEX' ? 'NeTEx 1.0-min' : (formatoNap === 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO');
-            }
-            if (compEstadoNap) {
-                compEstadoNap.textContent = estadoNap === 'CONFIRMADO'
-                    ? 'Entregue e confirmado no NAP (IMT)'
-                    : (estadoNap === 'RETIDO'
-                        ? 'Bloqueado pelo Quality Gate (não exportado)'
-                        : 'Pronto / em agregação para exportação NAP');
             }
 
             var tBruto = tr.querySelector('.js-bruto');
@@ -1220,10 +1119,49 @@
             if (codeNap && tNap) codeNap.textContent = tNap.value;
         }
 
-        rows.forEach(function (tr) {
-            tr.addEventListener('click', function () {
-                selecionarLinha(tr);
+        function obterFiltradas() {
+            return allRows.filter(function (tr) {
+                var est = tr.getAttribute('data-estado');
+                var fmt = tr.getAttribute('data-formato');
+                return currentFilter === 'ALL'
+                    || (currentFilter === 'VALIDO' && est === 'VALIDO')
+                    || (currentFilter === 'REJEITADO' && est === 'REJEITADO')
+                    || (currentFilter === 'CSV' && fmt === 'CSV')
+                    || (currentFilter === 'JSON' && fmt === 'JSON');
             });
+        }
+
+        function renderPage(selectFirst) {
+            var filtered = obterFiltradas();
+            var total = filtered.length;
+            var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            var start = (currentPage - 1) * PAGE_SIZE;
+            var end = Math.min(start + PAGE_SIZE, total);
+
+            allRows.forEach(function (tr) { tr.style.display = 'none'; });
+            for (var i = start; i < end; i++) {
+                filtered[i].style.display = '';
+            }
+
+            if (badgeTotal) badgeTotal.textContent = String(total);
+            if (infoEl) {
+                infoEl.textContent = total === 0
+                    ? '0 registos'
+                    : ('A mostrar ' + (start + 1) + '–' + end + ' de ' + total + ' registo(s)');
+            }
+            if (numEl) numEl.textContent = currentPage + ' / ' + totalPages;
+            if (prevBtn) prevBtn.disabled = currentPage <= 1;
+            if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+
+            if (selectFirst && filtered.length > start) {
+                selecionarLinha(filtered[start]);
+            }
+        }
+
+        allRows.forEach(function (tr) {
+            tr.addEventListener('click', function () { selecionarLinha(tr); });
         });
 
         var chips = Array.prototype.slice.call(document.querySelectorAll('.tab-chip'));
@@ -1231,24 +1169,23 @@
             chip.addEventListener('click', function () {
                 chips.forEach(function (c) { c.classList.remove('active'); });
                 chip.classList.add('active');
-                var filtro = chip.getAttribute('data-filter');
-                var primeiroVisivel = null;
-                rows.forEach(function (tr) {
-                    var est = tr.getAttribute('data-estado');
-                    var fmt = tr.getAttribute('data-formato');
-                    var visivel = filtro === 'ALL'
-                        || (filtro === 'VALIDO' && est === 'VALIDO')
-                        || (filtro === 'REJEITADO' && est === 'REJEITADO')
-                        || (filtro === 'CSV' && fmt === 'CSV')
-                        || (filtro === 'JSON' && fmt === 'JSON');
-                    tr.style.display = visivel ? '' : 'none';
-                    if (visivel && !primeiroVisivel) primeiroVisivel = tr;
-                });
-                if (primeiroVisivel) {
-                    selecionarLinha(primeiroVisivel);
-                }
+                currentFilter = chip.getAttribute('data-filter');
+                currentPage = 1;
+                renderPage(true);
             });
         });
+
+        if (prevBtn) prevBtn.addEventListener('click', function () {
+            if (currentPage > 1) { currentPage--; renderPage(false); }
+        });
+        if (nextBtn) nextBtn.addEventListener('click', function () {
+            currentPage++;
+            renderPage(false);
+        });
+
+        if (allRows.length > 0) {
+            renderPage(false);
+        }
     })();
 </script>
 </body>

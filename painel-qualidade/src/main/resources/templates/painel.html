@@ -9,28 +9,27 @@
         html { scroll-behavior: smooth; }
         body {
             font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: #F8FAFC;
+            background: #F2F2F2;
             color: #0F172A;
             margin: 0;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Layout App Shell */
         .app-shell {
             display: flex;
             min-height: 100vh;
         }
 
-        /* Sidebar */
+        /* Dark Petrol Sidebar (#0B4F5C) */
         .sidebar {
             position: fixed;
             top: 0;
             left: 0;
             bottom: 0;
             width: 240px;
-            background: #FFFFFF;
-            border-right: 1px solid #E2E8F0;
+            background: #0B4F5C;
+            color: #F8FAFC;
             display: flex;
             flex-direction: column;
             z-index: 20;
@@ -40,7 +39,7 @@
             align-items: center;
             gap: 12px;
             padding: 20px 20px 18px;
-            border-bottom: 1px solid #F1F5F9;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             text-decoration: none;
             color: inherit;
         }
@@ -50,11 +49,11 @@
             justify-content: center;
             width: 36px;
             height: 36px;
-            border-radius: 9px;
-            background: #0F3D3E;
-            color: #FFFFFF;
-            font-size: 0.78rem;
-            font-weight: 700;
+            border-radius: 10px;
+            background: #C5DF16;
+            color: #0B4F5C;
+            font-size: 0.8rem;
+            font-weight: 800;
             letter-spacing: 0.04em;
             flex-shrink: 0;
         }
@@ -64,15 +63,14 @@
             min-width: 0;
         }
         .brand-title {
-            font-size: 0.96rem;
+            font-size: 0.98rem;
             font-weight: 700;
-            color: #0F172A;
+            color: #FFFFFF;
             line-height: 1.2;
-            letter-spacing: -0.01em;
         }
         .brand-subtitle {
-            font-size: 0.74rem;
-            color: #64748B;
+            font-size: 0.73rem;
+            color: #CBD5E1;
             line-height: 1.3;
             white-space: nowrap;
             overflow: hidden;
@@ -88,52 +86,49 @@
             overflow-y: auto;
         }
         .nav-section-label {
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #94A3B8;
-            padding: 4px 10px 8px;
+            letter-spacing: 0.07em;
+            color: rgba(203, 213, 225, 0.65);
+            padding: 4px 12px 8px;
         }
         .nav-link {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 9px 12px;
-            border-radius: 8px;
-            color: #475569;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border-left: 3px solid transparent;
+            color: #E2E8F0;
             text-decoration: none;
-            font-size: 0.87rem;
+            font-size: 0.86rem;
             font-weight: 500;
             transition: background-color 0.15s ease, color 0.15s ease;
         }
         .nav-link svg {
             width: 17px;
             height: 17px;
-            color: #64748B;
+            color: #94A3B8;
             flex-shrink: 0;
             transition: color 0.15s ease;
         }
         .nav-link:hover {
-            background: #F8FAFC;
-            color: #0F172A;
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
         }
-        .nav-link:hover svg {
-            color: #0F3D3E;
-        }
+        .nav-link:hover svg { color: #53D1EC; }
         .nav-link.active {
-            background: #F0F7F7;
-            color: #0F3D3E;
+            background: rgba(83, 209, 236, 0.14);
+            border-left-color: #C5DF16;
+            color: #FFFFFF;
             font-weight: 600;
         }
-        .nav-link.active svg {
-            color: #0F3D3E;
-        }
+        .nav-link.active svg { color: #C5DF16; }
 
         .sidebar-footer {
             padding: 16px;
-            border-top: 1px solid #E2E8F0;
-            background: #FFFFFF;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
         .user-card {
             display: flex;
@@ -145,26 +140,21 @@
             width: 36px;
             height: 36px;
             border-radius: 999px;
-            background: #E6F2F2;
-            color: #0F3D3E;
-            border: 1px solid #CBE3E3;
+            background: #078CA9;
+            color: #FFFFFF;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 0.78rem;
             font-weight: 700;
-            letter-spacing: 0.02em;
             flex-shrink: 0;
         }
-        .user-meta {
-            min-width: 0;
-            flex: 1;
-        }
+        .user-meta { min-width: 0; flex: 1; }
         .user-name {
             display: block;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 600;
-            color: #0F172A;
+            color: #FFFFFF;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -175,15 +165,12 @@
             margin-top: 3px;
             padding: 1px 8px;
             border-radius: 999px;
-            background: #F1F5F9;
-            color: #475569;
-            font-size: 0.71rem;
+            background: rgba(83, 209, 236, 0.18);
+            color: #53D1EC;
+            font-size: 0.7rem;
             font-weight: 600;
-            letter-spacing: 0.01em;
         }
-        .logout-form {
-            margin: 0;
-        }
+        .logout-form { margin: 0; }
         .btn-logout {
             width: 100%;
             display: inline-flex;
@@ -192,23 +179,20 @@
             gap: 7px;
             padding: 7px 10px;
             border-radius: 8px;
-            border: 1px solid #E2E8F0;
-            background: #FFFFFF;
-            color: #64748B;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: transparent;
+            color: #CBD5E1;
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             font-weight: 500;
             cursor: pointer;
             transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
-        .btn-logout svg {
-            width: 14px;
-            height: 14px;
-        }
+        .btn-logout svg { width: 14px; height: 14px; }
         .btn-logout:hover {
-            background: #F8FAFC;
-            color: #0F172A;
-            border-color: #CBD5E1;
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.32);
         }
 
         /* Main Area */
@@ -216,92 +200,85 @@
             margin-left: 240px;
             flex: 1;
             min-width: 0;
-            padding: 32px;
+            padding: 28px 32px 40px;
         }
         .container {
             max-width: 1240px;
             margin: 0 auto;
         }
         .page-header {
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
         .page-header h1 {
             margin: 0;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 700;
             letter-spacing: -0.025em;
-            color: #0F172A;
+            color: #0B4F5C;
             line-height: 1.25;
         }
         .page-header p {
-            margin: 5px 0 0;
-            font-size: 0.88rem;
+            margin: 4px 0 0;
+            font-size: 0.85rem;
             color: #64748B;
         }
 
-        /* KPI Grid */
+        /* Compact KPI Cards */
         .kpis {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
+            gap: 14px;
+            margin-bottom: 18px;
         }
         .kpi-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 10px;
         }
         .kpi-top {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 10px;
         }
         .kpi-label {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             color: #64748B;
-            line-height: 1.3;
         }
         .kpi-icon {
-            width: 36px;
-            height: 36px;
+            width: 32px;
+            height: 32px;
             border-radius: 999px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
-        .kpi-icon svg {
-            width: 18px;
-            height: 18px;
-        }
-        .kpi-icon-ok { background: #DCFCE7; color: #15803D; }
-        .kpi-icon-err { background: #FFE4E6; color: #BE123C; }
-        .kpi-icon-rate { background: #CCFBF1; color: #0F766E; }
-        .kpi-icon-nap { background: #DBEAFE; color: #1D4ED8; }
+        .kpi-icon svg { width: 16px; height: 16px; }
+        .kpi-icon-ok { background: #E0F7FA; color: #078CA9; }
+        .kpi-icon-err { background: #FEF2F2; color: #DC2626; }
+        .kpi-icon-rate { background: #F4FAD0; color: #0B4F5C; }
+        .kpi-icon-nap { background: #E6F8FC; color: #0B4F5C; }
 
         .kpi-value {
-            font-size: 1.85rem;
+            font-size: 1.7rem;
             font-weight: 700;
             letter-spacing: -0.03em;
             font-variant-numeric: tabular-nums;
-            color: #0F172A;
-            line-height: 1.15;
+            color: #0B4F5C;
+            line-height: 1.1;
         }
-        .kpi-hint {
-            margin-top: 6px;
-            font-size: 0.77rem;
-            color: #94A3B8;
-        }
+        .kpi-value-err { color: #DC2626; }
+
         .progress-track {
-            margin-top: 10px;
+            margin-top: 8px;
             width: 100%;
             height: 6px;
             background: #E2E8F0;
@@ -310,56 +287,74 @@
         }
         .progress-fill {
             height: 100%;
-            background: #10B981;
+            background: linear-gradient(90deg, #078CA9, #C5DF16);
             border-radius: 999px;
-            transition: width 0.25s ease;
         }
 
-        /* Compact SVG Bar Chart Card */
-        .chart-card {
+        /* Collapsible Compact Motivos Bar Chart */
+        details.chart-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 18px 22px 20px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-            margin-bottom: 24px;
+            border-radius: 14px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            margin-bottom: 18px;
+            overflow: hidden;
         }
-        .chart-head {
+        details.chart-card summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 13px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 14px;
+            user-select: none;
+        }
+        details.chart-card summary::-webkit-details-marker { display: none; }
+        .chart-summary-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             flex-wrap: wrap;
         }
-        .chart-head h2 {
-            margin: 0;
-            font-size: 0.96rem;
+        .chart-title {
+            font-size: 0.88rem;
             font-weight: 600;
-            color: #0F172A;
-            letter-spacing: -0.01em;
+            color: #0B4F5C;
         }
-        .chart-sub {
-            font-size: 0.78rem;
+        .chart-hint {
+            font-size: 0.76rem;
             color: #64748B;
         }
-        .bar-list {
+        .chart-toggle {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #078CA9;
+            white-space: nowrap;
+        }
+        details.chart-card[open] .chart-toggle-open { display: none; }
+        details.chart-card:not([open]) .chart-toggle-close { display: none; }
+
+        .bar-grid {
+            padding: 0 20px 16px;
+            border-top: 1px solid #F1F5F9;
+            padding-top: 14px;
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px 24px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px 20px;
         }
         .bar-item {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
             min-width: 0;
         }
         .bar-meta {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 10px;
-            font-size: 0.81rem;
+            gap: 8px;
+            font-size: 0.78rem;
         }
         .bar-label {
             color: #334155;
@@ -369,55 +364,47 @@
             text-overflow: ellipsis;
         }
         .bar-stats {
-            color: #64748B;
+            color: #0B4F5C;
             font-variant-numeric: tabular-nums;
             font-weight: 600;
-            font-size: 0.77rem;
+            font-size: 0.75rem;
             white-space: nowrap;
         }
         .bar-svg {
             width: 100%;
-            height: 8px;
+            height: 6px;
             display: block;
             border-radius: 999px;
             overflow: hidden;
         }
-        @media (max-width: 780px) {
-            .bar-list {
-                grid-template-columns: 1fr;
-            }
-        }
 
-        /* Surface Cards */
+        /* Main Unified Surface Card (Filters + Tabbed Table) */
         .card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-            margin-bottom: 24px;
+            border-radius: 14px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
             overflow: hidden;
         }
 
         /* Compact Horizontal Filter Bar */
         .filters-bar {
-            padding: 18px 22px;
-            background: #FFFFFF;
+            padding: 16px 20px;
+            border-bottom: 1px solid #E2E8F0;
         }
         .filters-form {
             display: grid;
-            grid-template-columns: minmax(125px, 1fr) minmax(140px, 1fr) minmax(205px, 1.55fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) auto;
-            gap: 12px;
+            grid-template-columns: minmax(120px, 1fr) minmax(135px, 1fr) minmax(200px, 1.55fr) minmax(125px, 0.9fr) minmax(125px, 0.9fr) auto;
+            gap: 10px;
             align-items: end;
         }
-        .filter-field {
-            min-width: 0;
-        }
+        .filter-field { min-width: 0; }
         .filter-field label {
             display: block;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 600;
             color: #475569;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -430,7 +417,7 @@
             border: 1px solid #CBD5E1;
             border-radius: 8px;
             font-family: inherit;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             color: #0F172A;
             background: #FFFFFF;
             text-overflow: ellipsis;
@@ -444,24 +431,24 @@
         .filter-field input:focus,
         .filter-field select:focus {
             outline: none;
-            border-color: #0F3D3E;
-            box-shadow: 0 0 0 3px rgba(15, 61, 62, 0.12);
+            border-color: #078CA9;
+            box-shadow: 0 0 0 3px rgba(7, 140, 169, 0.14);
         }
         .filter-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             height: 36px;
         }
         .btn-primary {
             height: 36px;
             padding: 0 16px;
             border-radius: 8px;
-            border: 1px solid #0F3D3E;
-            background: #0F3D3E;
+            border: 1px solid #078CA9;
+            background: #078CA9;
             color: #FFFFFF;
             font-family: inherit;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
@@ -471,109 +458,123 @@
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
         .btn-primary:hover {
-            background: #155253;
-            border-color: #155253;
+            background: #0B4F5C;
+            border-color: #0B4F5C;
         }
         .link-clear {
             color: #64748B;
             text-decoration: none;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             font-weight: 500;
             padding: 4px 6px;
             border-radius: 6px;
             white-space: nowrap;
-            transition: color 0.15s ease, background-color 0.15s ease;
         }
         .link-clear:hover {
-            color: #0F172A;
+            color: #0B4F5C;
             background: #F1F5F9;
         }
 
-        /* Section Divider + Header inside Cards */
-        .card-divider {
-            border-top: 1px solid #E2E8F0;
-        }
-        .section-head {
+        /* Tabs Bar */
+        .tabs-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 18px 22px 14px;
-        }
-        .section-title-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            padding: 0 20px;
+            border-bottom: 1px solid #E2E8F0;
+            background: #FAFCFD;
             flex-wrap: wrap;
         }
-        .section-head h2 {
-            margin: 0;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #0F172A;
-            letter-spacing: -0.01em;
+        .tabs-list {
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
-        .count-pill {
+        .tab-btn {
+            position: relative;
+            border: 0;
+            background: transparent;
+            padding: 13px 14px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #64748B;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
-            padding: 2px 10px;
+            gap: 8px;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .tab-btn:hover { color: #0B4F5C; }
+        .tab-btn.active {
+            color: #0B4F5C;
+            border-bottom-color: #078CA9;
+        }
+        .tab-count {
+            display: inline-flex;
+            align-items: center;
+            padding: 1px 8px;
             border-radius: 999px;
-            background: #F1F5F9;
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: #E2E8F0;
             color: #475569;
-            font-size: 0.76rem;
-            font-weight: 600;
             font-variant-numeric: tabular-nums;
         }
-
-        /* Spacious Tables */
-        .table-wrap {
-            overflow-x: auto;
+        .tab-btn.active .tab-count-err {
+            background: #FEF2F2;
+            color: #DC2626;
         }
+        .tab-btn.active .tab-count-ok {
+            background: #E0F7FA;
+            color: #0B4F5C;
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* Tables */
+        .table-wrap { overflow-x: auto; }
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
         }
         th {
             text-align: left;
-            padding: 11px 16px;
+            padding: 10px 14px;
             background: #F8FAFC;
-            border-top: 1px solid #E2E8F0;
             border-bottom: 1px solid #E2E8F0;
             color: #64748B;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             white-space: nowrap;
         }
-        th:first-child, td:first-child { padding-left: 22px; }
-        th:last-child, td:last-child { padding-right: 22px; }
+        th:first-child, td:first-child { padding-left: 20px; }
+        th:last-child, td:last-child { padding-right: 20px; }
         td {
-            padding: 14px 16px;
+            padding: 12px 14px;
             border-bottom: 1px solid #F1F5F9;
             vertical-align: middle;
             color: #1E293B;
         }
-        tbody tr {
-            transition: background-color 0.12s ease;
-        }
-        tbody tr:hover {
-            background: #F8FAFC;
-        }
-        tbody tr:last-child td {
-            border-bottom: 0;
-        }
+        tbody tr:hover { background: #F8FAFC; }
+        tbody tr:last-child td { border-bottom: 0; }
         .mono {
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             font-variant-numeric: tabular-nums;
             color: #475569;
             white-space: nowrap;
         }
         .authority-cell {
-            font-weight: 500;
-            color: #0F172A;
+            font-weight: 600;
+            color: #0B4F5C;
             white-space: nowrap;
         }
         .reason-cell {
@@ -582,55 +583,30 @@
         }
         .sub-meta {
             display: block;
-            margin-top: 4px;
-            font-size: 0.75rem;
+            margin-top: 3px;
+            font-size: 0.73rem;
             color: #64748B;
         }
 
-        /* Pastel Rule & Status Pills */
+        /* Badges */
         .badge {
             display: inline-flex;
             align-items: center;
             padding: 2px 9px;
             border-radius: 999px;
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             font-weight: 600;
             border: 1px solid transparent;
             white-space: nowrap;
             line-height: 1.45;
         }
-        .badge-sem {
-            background: #FFF1F2;
-            border-color: #FECDD3;
-            color: #BE123C;
-        }
-        .badge-sin {
-            background: #FFFBEB;
-            border-color: #FDE68A;
-            color: #B45309;
-        }
-        .badge-rec {
-            background: #FEF2F2;
-            border-color: #FECACA;
-            color: #B91C1C;
-        }
-        .badge-other {
-            background: #F1F5F9;
-            border-color: #CBD5E1;
-            color: #334155;
-        }
-        .badge-static {
-            background: #ECFDF5;
-            border-color: #A7F3D0;
-            color: #047857;
-        }
-        .badge-rt {
-            background: #EFF6FF;
-            border-color: #BFDBFE;
-            color: #1D4ED8;
-        }
+        .badge-sem { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
+        .badge-sin { background: #FFFBEB; border-color: #FDE68A; color: #B45309; }
+        .badge-rec { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
+        .badge-other { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
+        .badge-static { background: #E6F8FC; border-color: #A5E8F7; color: #0B4F5C; }
+        .badge-rt { background: #F4FAD0; border-color: #DDF156; color: #0B4F5C; }
 
-        /* Thin Outline Action Button */
         .btn-outline {
             display: inline-flex;
             align-items: center;
@@ -639,45 +615,82 @@
             border-radius: 7px;
             border: 1px solid #CBD5E1;
             background: #FFFFFF;
-            color: #334155;
+            color: #0B4F5C;
             text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 500;
+            font-size: 0.79rem;
+            font-weight: 600;
             white-space: nowrap;
             transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
         }
         .btn-outline:hover {
-            border-color: #0F3D3E;
-            color: #0F3D3E;
+            border-color: #078CA9;
+            color: #078CA9;
             background: #F8FAFC;
         }
 
-        .empty-state {
-            padding: 20px 22px 24px;
-            margin: 0;
+        /* Pagination Footer */
+        .pager {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 20px;
+            border-top: 1px solid #E2E8F0;
+            background: #FAFCFD;
+            font-size: 0.8rem;
             color: #64748B;
-            font-size: 0.87rem;
-            border-top: 1px solid #F1F5F9;
+            flex-wrap: wrap;
+        }
+        .pager-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-page {
+            padding: 5px 12px;
+            border-radius: 7px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0B4F5C;
+            font-family: inherit;
+            font-size: 0.79rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .btn-page:hover:not(:disabled) {
+            border-color: #078CA9;
+            color: #078CA9;
+        }
+        .btn-page:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .page-indicator {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: #334155;
+            min-width: 72px;
+            text-align: center;
         }
 
-        /* Responsive */
+        .empty-state {
+            padding: 24px 20px;
+            margin: 0;
+            color: #64748B;
+            font-size: 0.86rem;
+        }
+
         @media (max-width: 1180px) {
-            .kpis {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .filters-form {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
+            .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .filters-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .bar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 900px) {
-            .app-shell {
-                flex-direction: column;
-            }
+            .app-shell { flex-direction: column; }
             .sidebar {
                 position: static;
                 width: 100%;
-                border-right: 0;
-                border-bottom: 1px solid #E2E8F0;
             }
             .sidebar-nav {
                 flex-direction: row;
@@ -685,9 +698,9 @@
                 padding: 10px 16px;
                 gap: 6px;
             }
-            .nav-section-label {
-                display: none;
-            }
+            .nav-section-label { display: none; }
+            .nav-link { border-left: 0; border-bottom: 2px solid transparent; }
+            .nav-link.active { border-bottom-color: #C5DF16; }
             .sidebar-footer {
                 display: flex;
                 align-items: center;
@@ -696,27 +709,18 @@
                 flex-wrap: wrap;
                 padding: 12px 16px;
             }
-            .user-card {
-                margin-bottom: 0;
-            }
-            .btn-logout {
-                width: auto;
-            }
+            .user-card { margin-bottom: 0; }
+            .btn-logout { width: auto; }
             .main-content {
                 margin-left: 0;
                 padding: 20px 16px 36px;
             }
-            .filters-form {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+            .filters-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bar-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 560px) {
-            .kpis {
-                grid-template-columns: 1fr;
-            }
-            .filters-form {
-                grid-template-columns: 1fr;
-            }
+            .kpis { grid-template-columns: 1fr; }
+            .filters-form { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -733,7 +737,7 @@
 
         <nav class="sidebar-nav" aria-label="Navegação principal">
             <span class="nav-section-label">Monitorização</span>
-            <a href="#resumo" class="nav-link active">
+            <a href="#resumo" class="nav-link active" data-side-nav="resumo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="3" width="7" height="7" rx="1.5"/>
                     <rect x="14" y="3" width="7" height="7" rx="1.5"/>
@@ -752,7 +756,7 @@
                 </svg>
                 <span>Transformação &amp; Pipeline</span>
             </a>
-            <a th:href="${filtroEstado == 'ACEITES' ? '/painel#rejeitados' : '#rejeitados'}" class="nav-link">
+            <a href="#rejeitados" class="nav-link" data-side-tab="rejeitados">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="9"/>
                     <line x1="12" y1="8" x2="12" y2="12"/>
@@ -760,7 +764,7 @@
                 </svg>
                 <span>Registos Rejeitados</span>
             </a>
-            <a th:href="${filtroEstado == 'REJEITADOS' ? '/painel#aceites' : '#aceites'}" class="nav-link">
+            <a href="#aceites" class="nav-link" data-side-tab="aceites">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
                     <polyline points="22 4 12 14.01 9 11.01"/>
@@ -799,44 +803,39 @@
                 <p>Indicadores consolidados dos registos submetidos e exportados</p>
             </header>
 
+            <!-- 4 KPI Cards limpos -->
             <section class="kpis" aria-label="Indicadores de qualidade">
                 <div class="kpi-card">
                     <div class="kpi-top">
                         <span class="kpi-label">Registos Aceites</span>
                         <span class="kpi-icon kpi-icon-ok" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
                         </span>
                     </div>
-                    <div>
-                        <div class="kpi-value" th:text="${resumo.totalAceites}">0</div>
-                        <div class="kpi-hint">Validados sem inconsistências</div>
-                    </div>
+                    <div class="kpi-value" th:text="${resumo.totalAceites}">0</div>
                 </div>
 
                 <div class="kpi-card">
                     <div class="kpi-top">
                         <span class="kpi-label">Registos Rejeitados</span>
                         <span class="kpi-icon kpi-icon-err" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="9"/>
                                 <line x1="15" y1="9" x2="9" y2="15"/>
                                 <line x1="9" y1="9" x2="15" y2="15"/>
                             </svg>
                         </span>
                     </div>
-                    <div>
-                        <div class="kpi-value" th:text="${resumo.totalRejeitados}">0</div>
-                        <div class="kpi-hint">Retidos para correção na origem</div>
-                    </div>
+                    <div class="kpi-value kpi-value-err" th:text="${resumo.totalRejeitados}">0</div>
                 </div>
 
                 <div class="kpi-card">
                     <div class="kpi-top">
                         <span class="kpi-label">Taxa de Validade</span>
                         <span class="kpi-icon kpi-icon-rate" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                                 <polyline points="9 12 11 14 15 10"/>
                             </svg>
@@ -849,7 +848,6 @@
                             <div class="progress-fill"
                                  th:style="${'width: ' + (resumo.taxaValidade > 100 ? 100 : (resumo.taxaValidade < 0 ? 0 : resumo.taxaValidade)) + '%'}"></div>
                         </div>
-                        <div class="kpi-hint">Proporção de registos conformes</div>
                     </div>
                 </div>
 
@@ -857,44 +855,50 @@
                     <div class="kpi-top">
                         <span class="kpi-label">Exportados para o NAP</span>
                         <span class="kpi-icon kpi-icon-nap" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                 <polyline points="17 8 12 3 7 8"/>
                                 <line x1="12" y1="3" x2="12" y2="15"/>
                             </svg>
                         </span>
                     </div>
-                    <div>
-                        <div class="kpi-value" th:text="${resumo.totalExportadosNAP}">0</div>
-                        <div class="kpi-hint">Entregas confirmadas pelo destino</div>
-                    </div>
+                    <div class="kpi-value" th:text="${resumo.totalExportadosNAP}">0</div>
                 </div>
             </section>
 
-            <!-- Gráfico SVG leve: Principais Motivos de Rejeição -->
-            <section class="chart-card" th:if="${topMotivos != null and !#lists.isEmpty(topMotivos)}" aria-label="Distribuição de motivos de rejeição">
-                <div class="chart-head">
-                    <h2>Principais Motivos de Rejeição</h2>
-                    <span class="chart-sub">Distribuição proporcional pelas regras violadas</span>
-                </div>
-                <div class="bar-list">
+            <!-- Gráfico SVG compacto e colapsável -->
+            <details class="chart-card" th:if="${topMotivos != null and !#lists.isEmpty(topMotivos)}">
+                <summary>
+                    <div class="chart-summary-left">
+                        <span class="chart-title">Principais Motivos de Rejeição</span>
+                        <span class="chart-hint" th:text="${#lists.size(topMotivos) + ' regra(s) detetada(s)'}">0 regras</span>
+                    </div>
+                    <span class="chart-toggle">
+                        <span class="chart-toggle-open">Ver distribuição ▾</span>
+                        <span class="chart-toggle-close">Ocultar ▴</span>
+                    </span>
+                </summary>
+                <div class="bar-grid">
                     <div class="bar-item" th:each="m : ${topMotivos}">
                         <div class="bar-meta">
                             <span class="bar-label" th:text="${m.rotulo}" th:title="${m.rotulo}">Motivo</span>
                             <span class="bar-stats" th:text="${m.total + ' (' + m.percentagem + '%)'}">0 (0%)</span>
                         </div>
-                        <svg class="bar-svg" viewBox="0 0 100 8" preserveAspectRatio="none" role="img"
+                        <svg class="bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" role="img"
                              th:attr="aria-label=${m.rotulo + ': ' + m.percentagem + '%'}">
-                            <rect x="0" y="0" width="100" height="8" rx="4" fill="#F1F5F9"/>
-                            <rect x="0" y="0" height="8" rx="4"
-                                  th:attr="width=${m.percentagem < 2 ? 2 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#E11D48' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#D97706' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'REC-') ? '#DC2626' : '#475569'))}"/>
+                            <rect x="0" y="0" width="100" height="6" rx="3" fill="#E2E8F0"/>
+                            <rect x="0" y="0" height="6" rx="3"
+                                  th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#DC2626' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#078CA9' : '#53D1EC')}"/>
                         </svg>
                     </div>
                 </div>
-            </section>
+            </details>
 
-            <!-- Bloco unificado: Filtros + Registos Rejeitados -->
-            <section class="card" id="rejeitados">
+            <!-- Bloco único: Filtros + Tabela com 2 separadores (Rejeitados | Aceites) + Paginação 10/página -->
+            <section class="card" id="tabela-registos">
+                <span id="rejeitados" style="position:relative;top:-16px;"></span>
+                <span id="aceites" style="position:relative;top:-16px;"></span>
+
                 <div class="filters-bar">
                     <form method="get" th:action="@{/painel}" class="filters-form">
                         <div class="filter-field">
@@ -937,101 +941,236 @@
                     </form>
                 </div>
 
-                <div class="card-divider" th:if="${filtroEstado != 'ACEITES'}">
-                    <div class="section-head">
-                        <div class="section-title-group">
-                            <h2>Registos Rejeitados</h2>
-                            <span class="count-pill"
-                                  th:text="${#lists.size(rejeicoes) + (#lists.size(rejeicoes) == 1 ? ' registo' : ' registos')}">0 registos</span>
+                <!-- Separadores limpos -->
+                <div class="tabs-bar" role="tablist" aria-label="Listagens de registos">
+                    <div class="tabs-list">
+                        <button type="button"
+                                role="tab"
+                                class="tab-btn"
+                                id="tab-btn-rejeitados"
+                                data-tab="rejeitados"
+                                th:if="${filtroEstado != 'ACEITES'}"
+                                th:classappend="${filtroEstado != 'ACEITES' ? 'active' : ''}">
+                            <span>Registos Rejeitados</span>
+                            <span class="tab-count tab-count-err" th:text="${#lists.size(rejeicoes)}">0</span>
+                        </button>
+                        <button type="button"
+                                role="tab"
+                                class="tab-btn"
+                                id="tab-btn-aceites"
+                                data-tab="aceites"
+                                th:if="${filtroEstado != 'REJEITADOS'}"
+                                th:classappend="${filtroEstado == 'ACEITES' ? 'active' : ''}">
+                            <span>Registos Aceites</span>
+                            <span class="tab-count tab-count-ok" th:text="${#lists.size(aceites)}">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Painel 1: Registos Rejeitados -->
+                <div class="tab-panel"
+                     id="panel-rejeitados"
+                     th:if="${filtroEstado != 'ACEITES'}"
+                     th:classappend="${filtroEstado != 'ACEITES' ? 'active' : ''}">
+                    <p class="empty-state" th:if="${#lists.isEmpty(rejeicoes)}">Não existem rejeições para os filtros selecionados.</p>
+                    <div th:if="${!#lists.isEmpty(rejeicoes)}">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                <tr>
+                                    <th>Data / Hora (UTC)</th>
+                                    <th>Autoridade</th>
+                                    <th>Regra / Fase</th>
+                                    <th>Campo</th>
+                                    <th>Motivo</th>
+                                    <th>Detalhe</th>
+                                </tr>
+                                </thead>
+                                <tbody id="tbody-rejeitados">
+                                <tr th:each="r : ${rejeicoes}">
+                                    <td class="mono"
+                                        th:text="${#strings.length(r.dataHoraRejeicao) >= 19 ? #strings.replace(#strings.substring(r.dataHoraRejeicao, 0, 19), 'T', ' ') : r.dataHoraRejeicao}">2026-12-07 15:00:00</td>
+                                    <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
+                                    <td>
+                                        <span class="badge"
+                                              th:classappend="${r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'VAL-SEM-') ? 'badge-sem' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'VAL-SIN-') ? 'badge-sin' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'REC-') ? 'badge-rec' : 'badge-other'))}"
+                                              th:text="${r.codigoRegra}">VAL-SEM-001</span>
+                                        <span class="sub-meta" th:switch="${r.faseFalha}">
+                                            <span th:case="'INGESTAO'">Ingestão</span>
+                                            <span th:case="'NORMALIZACAO'">Normalização</span>
+                                            <span th:case="'VALIDACAO_SINTATICA'">Validação sintática</span>
+                                            <span th:case="'VALIDACAO_SEMANTICA'">Validação semântica</span>
+                                            <span th:case="*" th:text="${r.faseFalha}">Fase</span>
+                                        </span>
+                                    </td>
+                                    <td class="mono" th:text="${r.campoAfetado != null ? r.campoAfetado : '—'}">horaChegada</td>
+                                    <td class="reason-cell" th:text="${r.motivoNaoTecnico}">Explicação do erro</td>
+                                    <td>
+                                        <a th:href="@{/painel/rejeicoes/{id}(id=${r.idRejeicao})}" class="btn-outline">Consultar &rsaquo;</a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pager" id="pager-rejeitados">
+                            <span class="pager-info"></span>
+                            <div class="pager-controls">
+                                <button type="button" class="btn-page pager-prev">&lsaquo; Anterior</button>
+                                <span class="page-indicator pager-num">1 / 1</span>
+                                <button type="button" class="btn-page pager-next">Próxima &rsaquo;</button>
+                            </div>
                         </div>
                     </div>
-
-                    <p class="empty-state" th:if="${#lists.isEmpty(rejeicoes)}">Não existem rejeições para os filtros selecionados.</p>
-
-                    <div class="table-wrap" th:if="${!#lists.isEmpty(rejeicoes)}">
-                        <table>
-                            <thead>
-                            <tr>
-                                <th>Data / Hora (UTC)</th>
-                                <th>Autoridade</th>
-                                <th>Regra / Fase</th>
-                                <th>Campo</th>
-                                <th>Motivo</th>
-                                <th>Detalhe</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr th:each="r : ${rejeicoes}">
-                                <td class="mono"
-                                    th:text="${#strings.length(r.dataHoraRejeicao) >= 19 ? #strings.replace(#strings.substring(r.dataHoraRejeicao, 0, 19), 'T', ' ') : r.dataHoraRejeicao}">2026-12-07 15:00:00</td>
-                                <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
-                                <td>
-                                    <span class="badge"
-                                          th:classappend="${r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'VAL-SEM-') ? 'badge-sem' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'VAL-SIN-') ? 'badge-sin' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'REC-') ? 'badge-rec' : 'badge-other'))}"
-                                          th:text="${r.codigoRegra}">VAL-SEM-001</span>
-                                    <span class="sub-meta" th:switch="${r.faseFalha}">
-                                        <span th:case="'INGESTAO'">Ingestão</span>
-                                        <span th:case="'NORMALIZACAO'">Normalização</span>
-                                        <span th:case="'VALIDACAO_SINTATICA'">Validação sintática</span>
-                                        <span th:case="'VALIDACAO_SEMANTICA'">Validação semântica</span>
-                                        <span th:case="*" th:text="${r.faseFalha}">Fase</span>
-                                    </span>
-                                </td>
-                                <td class="mono" th:text="${r.campoAfetado != null ? r.campoAfetado : '—'}">horaChegada</td>
-                                <td class="reason-cell" th:text="${r.motivoNaoTecnico}">Explicação do erro</td>
-                                <td>
-                                    <a th:href="@{/painel/rejeicoes/{id}(id=${r.idRejeicao})}" class="btn-outline">Consultar &rsaquo;</a>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Segundo cartão: Registos Aceites Recentes -->
-            <section class="card" id="aceites" th:if="${filtroEstado != 'REJEITADOS'}">
-                <div class="section-head">
-                    <div class="section-title-group">
-                        <h2>Registos Aceites Recentes</h2>
-                        <span class="count-pill"
-                              th:text="${#lists.size(aceites) + (#lists.size(aceites) == 1 ? ' registo' : ' registos')}">0 registos</span>
-                    </div>
                 </div>
 
-                <p class="empty-state" th:if="${#lists.isEmpty(aceites)}">Não existem registos aceites para os filtros selecionados.</p>
-
-                <div class="table-wrap" th:if="${!#lists.isEmpty(aceites)}">
-                    <table>
-                        <thead>
-                        <tr>
-                            <th>Validado em (UTC)</th>
-                            <th>Autoridade</th>
-                            <th>Tipo de fluxo</th>
-                            <th>Linha</th>
-                            <th>Viagem / Veículo</th>
-                            <th>Coordenadas</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="a : ${aceites}">
-                            <td class="mono"
-                                th:text="${#strings.length(a.timestampValidacao) >= 19 ? #strings.replace(#strings.substring(a.timestampValidacao, 0, 19), 'T', ' ') : a.timestampValidacao}">2026-12-07 15:00:00</td>
-                            <td class="authority-cell" th:text="${a.autoridadeId}">AT-BRAGA</td>
-                            <td>
-                                <span th:class="${a.tipoFluxo == 'TEMPO_REAL' ? 'badge badge-rt' : 'badge badge-static'}"
-                                      th:text="${a.tipoFluxo == 'TEMPO_REAL' ? 'Tempo real' : 'Estático'}">Estático</span>
-                            </td>
-                            <td th:text="${a.linhaId}">L01</td>
-                            <td class="mono" th:text="${a.viagemOuVeiculo}">V1001</td>
-                            <td class="mono" th:text="${a.latitude + ', ' + a.longitude}">41.5454, -8.4265</td>
-                        </tr>
-                        </tbody>
-                    </table>
+                <!-- Painel 2: Registos Aceites -->
+                <div class="tab-panel"
+                     id="panel-aceites"
+                     th:if="${filtroEstado != 'REJEITADOS'}"
+                     th:classappend="${filtroEstado == 'ACEITES' ? 'active' : ''}">
+                    <p class="empty-state" th:if="${#lists.isEmpty(aceites)}">Não existem registos aceites para os filtros selecionados.</p>
+                    <div th:if="${!#lists.isEmpty(aceites)}">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                <tr>
+                                    <th>Validado em (UTC)</th>
+                                    <th>Autoridade</th>
+                                    <th>Tipo de fluxo</th>
+                                    <th>Linha</th>
+                                    <th>Viagem / Veículo</th>
+                                    <th>Coordenadas</th>
+                                </tr>
+                                </thead>
+                                <tbody id="tbody-aceites">
+                                <tr th:each="a : ${aceites}">
+                                    <td class="mono"
+                                        th:text="${#strings.length(a.timestampValidacao) >= 19 ? #strings.replace(#strings.substring(a.timestampValidacao, 0, 19), 'T', ' ') : a.timestampValidacao}">2026-12-07 15:00:00</td>
+                                    <td class="authority-cell" th:text="${a.autoridadeId}">AT-BRAGA</td>
+                                    <td>
+                                        <span th:class="${a.tipoFluxo == 'TEMPO_REAL' ? 'badge badge-rt' : 'badge badge-static'}"
+                                              th:text="${a.tipoFluxo == 'TEMPO_REAL' ? 'Tempo real' : 'Estático'}">Estático</span>
+                                    </td>
+                                    <td th:text="${a.linhaId}">L01</td>
+                                    <td class="mono" th:text="${a.viagemOuVeiculo}">V1001</td>
+                                    <td class="mono" th:text="${a.latitude + ', ' + a.longitude}">41.5454, -8.4265</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pager" id="pager-aceites">
+                            <span class="pager-info"></span>
+                            <div class="pager-controls">
+                                <button type="button" class="btn-page pager-prev">&lsaquo; Anterior</button>
+                                <span class="page-indicator pager-num">1 / 1</span>
+                                <button type="button" class="btn-page pager-next">Próxima &rsaquo;</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
     </main>
 </div>
+
+<script>
+    (function () {
+        var PAGE_SIZE = 10;
+
+        function initPager(tbodyId, pagerId) {
+            var tbody = document.getElementById(tbodyId);
+            var pager = document.getElementById(pagerId);
+            if (!tbody || !pager) return;
+            var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+            var total = rows.length;
+            var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+            var page = 1;
+
+            var infoEl = pager.querySelector('.pager-info');
+            var numEl = pager.querySelector('.pager-num');
+            var prevBtn = pager.querySelector('.pager-prev');
+            var nextBtn = pager.querySelector('.pager-next');
+
+            function render() {
+                var start = (page - 1) * PAGE_SIZE;
+                var end = Math.min(start + PAGE_SIZE, total);
+                rows.forEach(function (tr, idx) {
+                    tr.style.display = (idx >= start && idx < end) ? '' : 'none';
+                });
+                if (infoEl) infoEl.textContent = 'A mostrar ' + (start + 1) + '–' + end + ' de ' + total + ' registo(s)';
+                if (numEl) numEl.textContent = page + ' / ' + totalPages;
+                if (prevBtn) prevBtn.disabled = page <= 1;
+                if (nextBtn) nextBtn.disabled = page >= totalPages;
+            }
+
+            if (prevBtn) prevBtn.addEventListener('click', function () {
+                if (page > 1) { page--; render(); }
+            });
+            if (nextBtn) nextBtn.addEventListener('click', function () {
+                if (page < totalPages) { page++; render(); }
+            });
+
+            render();
+        }
+
+        initPager('tbody-rejeitados', 'pager-rejeitados');
+        initPager('tbody-aceites', 'pager-aceites');
+
+        var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+        var sideLinks = Array.prototype.slice.call(document.querySelectorAll('.sidebar-nav .nav-link'));
+
+        function ativarSeparador(nome, scrollToTable) {
+            var btn = document.getElementById('tab-btn-' + nome);
+            var panel = document.getElementById('panel-' + nome);
+            if (!btn || !panel) return false;
+
+            tabBtns.forEach(function (b) { b.classList.remove('active'); });
+            document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+            btn.classList.add('active');
+            panel.classList.add('active');
+
+            sideLinks.forEach(function (a) { a.classList.remove('active'); });
+            var activeSide = document.querySelector('.sidebar-nav .nav-link[data-side-tab="' + nome + '"]');
+            if (activeSide) activeSide.classList.add('active');
+
+            if (scrollToTable) {
+                var card = document.getElementById('tabela-registos');
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return true;
+        }
+
+        tabBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                ativarSeparador(btn.getAttribute('data-tab'), false);
+            });
+        });
+
+        document.querySelectorAll('.sidebar-nav .nav-link[data-side-tab]').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                var tab = link.getAttribute('data-side-tab');
+                if (ativarSeparador(tab, true)) {
+                    e.preventDefault();
+                } else {
+                    window.location.href = '/painel#' + tab;
+                }
+            });
+        });
+
+        var resumoLink = document.querySelector('.sidebar-nav .nav-link[data-side-nav="resumo"]');
+        if (resumoLink) {
+            resumoLink.addEventListener('click', function () {
+                sideLinks.forEach(function (a) { a.classList.remove('active'); });
+                resumoLink.classList.add('active');
+            });
+        }
+
+        if (window.location.hash === '#aceites') {
+            ativarSeparador('aceites', true);
+        } else if (window.location.hash === '#rejeitados') {
+            ativarSeparador('rejeitados', true);
+        }
+    })();
+</script>
 </body>
 </html>
