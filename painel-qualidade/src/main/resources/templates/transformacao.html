@@ -15,11 +15,9 @@
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
+        body.modal-open { overflow: hidden; }
 
-        .app-shell {
-            display: flex;
-            min-height: 100vh;
-        }
+        .app-shell { display: flex; min-height: 100vh; }
 
         /* Dark Petrol Sidebar (#0B4F5C) */
         .sidebar {
@@ -184,16 +182,12 @@
             min-width: 0;
             padding: 28px 32px 40px;
         }
-        .container {
-            max-width: 1260px;
-            margin: 0 auto;
-        }
-        .page-header {
-            margin-bottom: 18px;
-        }
+        .container { max-width: 1240px; margin: 0 auto; }
+
+        .page-header { margin-bottom: 18px; }
         .page-header h1 {
             margin: 0;
-            font-size: 1.45rem;
+            font-size: 1.48rem;
             font-weight: 700;
             letter-spacing: -0.025em;
             color: #0B4F5C;
@@ -205,12 +199,12 @@
             color: #64748B;
         }
 
-        /* Compact 4-Step Horizontal Stepper */
+        /* 1. Compact 4-Step Horizontal Stepper */
         .stepper-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
             border-radius: 14px;
-            padding: 14px 20px;
+            padding: 15px 22px;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
             margin-bottom: 16px;
         }
@@ -220,15 +214,10 @@
             align-items: center;
             gap: 12px;
         }
-        .step-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
+        .step-item { display: flex; align-items: center; gap: 12px; min-width: 0; }
         .step-num {
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: 999px;
             background: #E6F8FC;
             color: #0B4F5C;
@@ -240,40 +229,20 @@
             flex-shrink: 0;
         }
         .step-body { min-width: 0; }
-        .step-name {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #64748B;
-            line-height: 1.2;
-        }
-        .step-metric {
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
-            margin-top: 2px;
-            flex-wrap: wrap;
-        }
+        .step-name { font-size: 0.76rem; font-weight: 600; color: #64748B; line-height: 1.2; }
+        .step-metric { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
         .step-val {
-            font-size: 1.25rem;
+            font-size: 1.28rem;
             font-weight: 700;
             color: #0B4F5C;
             font-variant-numeric: tabular-nums;
             line-height: 1.1;
         }
-        .step-sub {
-            font-size: 0.72rem;
-            color: #64748B;
-            font-variant-numeric: tabular-nums;
-        }
-        .step-arrow {
-            color: #53D1EC;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
+        .step-sub { font-size: 0.73rem; color: #64748B; font-variant-numeric: tabular-nums; }
+        .step-arrow { color: #53D1EC; display: inline-flex; align-items: center; justify-content: center; }
         .step-arrow svg { width: 18px; height: 18px; }
 
-        /* Standout Live Demo Hero Bar (#0B4F5C + #C5DF16 CTA) */
+        /* 2. Dark Petrol Live Demo Bar */
         .demo-hero {
             background: #0B4F5C;
             color: #FFFFFF;
@@ -290,26 +259,12 @@
             flex-wrap: wrap;
         }
         .demo-copy { flex: 1; min-width: 240px; }
-        .demo-copy h2 {
-            margin: 0 0 3px;
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: #FFFFFF;
-        }
-        .demo-copy p {
-            margin: 0;
-            font-size: 0.8rem;
-            color: #CBD5E1;
-        }
-        .demo-form {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .demo-copy h2 { margin: 0 0 3px; font-size: 0.98rem; font-weight: 700; color: #FFFFFF; }
+        .demo-copy p { margin: 0; font-size: 0.8rem; color: #CBD5E1; }
+        .demo-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .demo-select {
             height: 38px;
-            min-width: 240px;
+            min-width: 245px;
             padding: 0 12px;
             border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 9px;
@@ -319,10 +274,7 @@
             font-size: 0.84rem;
             font-weight: 500;
         }
-        .demo-select option {
-            color: #0F172A;
-            background: #FFFFFF;
-        }
+        .demo-select option { color: #0F172A; background: #FFFFFF; }
         .demo-select:focus {
             outline: none;
             border-color: #53D1EC;
@@ -346,15 +298,8 @@
             transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
         .btn-demo svg { width: 15px; height: 15px; }
-        .btn-demo:hover {
-            background: #53D1EC;
-            border-color: #53D1EC;
-            color: #0B4F5C;
-        }
-        .btn-demo:disabled {
-            opacity: 0.75;
-            cursor: wait;
-        }
+        .btn-demo:hover { background: #53D1EC; border-color: #53D1EC; color: #0B4F5C; }
+        .btn-demo:disabled { opacity: 0.75; cursor: wait; }
 
         .flash-banner {
             margin-top: 12px;
@@ -374,342 +319,7 @@
             color: #FEE2E2;
         }
 
-        /* 3-Column Visual Comparator (Zero Horizontal Scroll) */
-        .comparator-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 14px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-            margin-bottom: 18px;
-            overflow: hidden;
-        }
-        .comparator-head {
-            padding: 14px 20px;
-            border-bottom: 1px solid #E2E8F0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .comparator-head-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .comparator-head h2 {
-            margin: 0;
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #0B4F5C;
-        }
-        .comparator-meta {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            font-size: 0.78rem;
-            color: #64748B;
-        }
-        .btn-code-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 32px;
-            padding: 0 12px;
-            border-radius: 8px;
-            border: 1px solid #CBD5E1;
-            background: #FFFFFF;
-            color: #0B4F5C;
-            font-family: inherit;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.15s ease;
-        }
-        .btn-code-toggle:hover {
-            border-color: #078CA9;
-            color: #078CA9;
-            background: #F8FAFC;
-        }
-        .btn-code-toggle.active {
-            background: #0B4F5C;
-            border-color: #0B4F5C;
-            color: #FFFFFF;
-        }
-        .btn-code-toggle .code-glyph {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.76rem;
-            font-weight: 700;
-            opacity: 0.9;
-        }
-
-        .comparator-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            padding: 16px 20px;
-            background: #FAFCFD;
-        }
-        .comparator-grid.is-hidden,
-        .visual-panel.is-hidden {
-            display: none;
-        }
-
-        /* Full-width Clean Visual Mode */
-        .visual-panel {
-            background: #FFFFFF;
-        }
-        .status-strip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-            padding: 14px 20px;
-            background: #FAFCFD;
-            border-bottom: 1px solid #E2E8F0;
-        }
-        .val-chips-row {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .chip-arrow {
-            color: #53D1EC;
-            font-weight: 800;
-            font-size: 0.9rem;
-            user-select: none;
-        }
-        .val-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 0.77rem;
-            font-weight: 700;
-            border: 1px solid transparent;
-            white-space: nowrap;
-        }
-        .vc-ok {
-            background: #E6F8FC;
-            border-color: #A5E8F7;
-            color: #0B4F5C;
-        }
-        .vc-fail {
-            background: #FEF2F2;
-            border-color: #FECACA;
-            color: #DC2626;
-        }
-        .vc-skip {
-            background: #F1F5F9;
-            border-color: #CBD5E1;
-            color: #64748B;
-        }
-        .decision-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.79rem;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-        .decision-ok {
-            background: #078CA9;
-            color: #FFFFFF;
-        }
-        .decision-err {
-            background: #FEF2F2;
-            border: 1px solid #FECACA;
-            color: #DC2626;
-        }
-
-        .rej-bar {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 11px 20px;
-            background: #FEF2F2;
-            border-bottom: 1px solid #FECACA;
-            border-left: 4px solid #DC2626;
-            font-size: 0.82rem;
-            color: #991B1B;
-            line-height: 1.4;
-        }
-        .rej-bar-field {
-            font-weight: 700;
-            color: #DC2626;
-            white-space: nowrap;
-        }
-        .rej-bar-tech {
-            margin-left: auto;
-            padding: 2px 8px;
-            border-radius: 6px;
-            background: rgba(220, 38, 38, 0.08);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.74rem;
-            color: #B91C1C;
-        }
-
-        /* Full-width Spacious Transformation Table */
-        table.map-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.84rem;
-        }
-        table.map-table th {
-            padding: 11px 16px;
-            background: #F8FAFC;
-            border-top: 0;
-            border-bottom: 1px solid #E2E8F0;
-            color: #64748B;
-            font-size: 0.71rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            white-space: nowrap;
-        }
-        table.map-table td {
-            padding: 12px 16px;
-            border-bottom: 1px solid #F1F5F9;
-            color: #1E293B;
-            vertical-align: middle;
-        }
-        table.map-table tbody tr:last-child td { border-bottom: 0; }
-        table.map-table th:first-child, table.map-table td:first-child { padding-left: 20px; width: 14%; }
-        table.map-table th:nth-child(2), table.map-table td:nth-child(2) { width: 27%; }
-        table.map-table th:nth-child(3), table.map-table td:nth-child(3) { width: 28%; }
-        table.map-table th:last-child, table.map-table td:last-child { padding-right: 20px; width: 31%; }
-        table.map-table tr.map-row-err td {
-            background: #FEF2F2;
-            color: #991B1B;
-        }
-        .map-field {
-            font-weight: 700;
-            color: #0B4F5C;
-            white-space: nowrap;
-        }
-        .map-row-err .map-field { color: #DC2626; }
-        .map-code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.8rem;
-            color: #334155;
-        }
-        .map-code-canon {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.8rem;
-            color: #078CA9;
-            font-weight: 600;
-        }
-        .map-code-nap {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.79rem;
-            color: #0B4F5C;
-            white-space: normal;
-        }
-        .map-row-err .map-code,
-        .map-row-err .map-code-canon {
-            color: #DC2626;
-        }
-        .pill-retido {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px 9px;
-            border-radius: 999px;
-            background: #F1F5F9;
-            border: 1px solid #CBD5E1;
-            color: #64748B;
-            font-family: inherit;
-            font-size: 0.72rem;
-            font-weight: 600;
-        }
-        .map-row-err .pill-retido {
-            background: #FEE2E2;
-            border-color: #FECACA;
-            color: #DC2626;
-        }
-        .comp-col {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            overflow: hidden;
-        }
-        .comp-col-head {
-            padding: 11px 14px;
-            border-bottom: 1px solid #F1F5F9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .comp-col-title {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: #0B4F5C;
-            margin: 0;
-        }
-        .comp-col-strip {
-            min-height: 38px;
-            padding: 7px 12px;
-            background: #F8FAFC;
-            border-bottom: 1px solid #E2E8F0;
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-            font-size: 0.73rem;
-            color: #64748B;
-        }
-        .filter-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 0.69rem;
-            font-weight: 600;
-        }
-        .fp-ok { background: #E6F8FC; color: #0B4F5C; }
-        .fp-fail { background: #FEF2F2; color: #DC2626; }
-        .fp-skip { background: #F1F5F9; color: #64748B; }
-
-        .code-viewer {
-            margin: 0;
-            padding: 12px 14px;
-            background: #0F172A;
-            color: #E2E8F0;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.75rem;
-            line-height: 1.5;
-            flex: 1;
-            height: 240px;
-            min-height: 240px;
-            max-height: 240px;
-            overflow-y: auto;
-            tab-size: 2;
-        }
-        .code-viewer-raw {
-            white-space: pre;
-            overflow-x: auto;
-            word-break: normal;
-        }
-        .code-viewer-wrap {
-            white-space: pre-wrap;
-            word-break: break-word;
-            overflow-x: hidden;
-        }
-
-        /* Selectable Table + 8/page Pagination */
+        /* 3. Processed Records Table Card */
         .card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
@@ -722,20 +332,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 14px 20px;
+            padding: 15px 22px;
             flex-wrap: wrap;
         }
-        .section-title-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .section-head h2 {
-            margin: 0;
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #0B4F5C;
-        }
+        .section-title-group { display: flex; align-items: center; gap: 9px; }
+        .section-head h2 { margin: 0; font-size: 0.98rem; font-weight: 700; color: #0B4F5C; }
         .count-pill {
             display: inline-flex;
             align-items: center;
@@ -746,60 +347,51 @@
             font-size: 0.74rem;
             font-weight: 700;
         }
-        .table-controls {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
+        .table-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .tab-chip {
             border: 1px solid #CBD5E1;
             background: #FFFFFF;
             color: #475569;
-            padding: 4px 11px;
+            padding: 5px 12px;
             border-radius: 999px;
             font-family: inherit;
-            font-size: 0.76rem;
+            font-size: 0.77rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.14s ease;
         }
         .tab-chip:hover { border-color: #078CA9; color: #078CA9; }
-        .tab-chip.active {
-            background: #078CA9;
-            border-color: #078CA9;
-            color: #FFFFFF;
-        }
+        .tab-chip.active { background: #078CA9; border-color: #078CA9; color: #FFFFFF; }
         .filter-inline select {
-            height: 29px;
+            height: 30px;
             padding: 0 9px;
             border: 1px solid #CBD5E1;
             border-radius: 7px;
             font-family: inherit;
-            font-size: 0.77rem;
+            font-size: 0.78rem;
             color: #0F172A;
             background: #FFFFFF;
         }
 
         .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
         th {
             text-align: left;
-            padding: 9px 14px;
+            padding: 10px 14px;
             background: #F8FAFC;
             border-top: 1px solid #E2E8F0;
             border-bottom: 1px solid #E2E8F0;
             color: #64748B;
-            font-size: 0.7rem;
+            font-size: 0.71rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             white-space: nowrap;
         }
-        th:first-child, td:first-child { padding-left: 20px; }
-        th:last-child, td:last-child { padding-right: 20px; }
+        th:first-child, td:first-child { padding-left: 22px; }
+        th:last-child, td:last-child { padding-right: 22px; }
         td {
-            padding: 11px 14px;
+            padding: 12px 14px;
             border-bottom: 1px solid #F1F5F9;
             vertical-align: middle;
             color: #1E293B;
@@ -811,7 +403,7 @@
 
         .mono {
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.78rem;
+            font-size: 0.79rem;
             color: #475569;
             white-space: nowrap;
         }
@@ -823,7 +415,7 @@
             align-items: center;
             padding: 2px 9px;
             border-radius: 999px;
-            font-size: 0.71rem;
+            font-size: 0.72rem;
             font-weight: 600;
             border: 1px solid transparent;
             white-space: nowrap;
@@ -841,20 +433,22 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 7px;
             border: 1px solid #CBD5E1;
             background: #FFFFFF;
             color: #0B4F5C;
             font-family: inherit;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
+            transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
         }
-        tr.rec-row.selected .btn-inspect {
+        .btn-inspect:hover {
             border-color: #078CA9;
             color: #078CA9;
+            background: #F8FAFC;
         }
 
         /* Pagination */
@@ -863,10 +457,10 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 11px 20px;
+            padding: 12px 22px;
             border-top: 1px solid #E2E8F0;
             background: #FAFCFD;
-            font-size: 0.79rem;
+            font-size: 0.8rem;
             color: #64748B;
             flex-wrap: wrap;
         }
@@ -878,7 +472,7 @@
             background: #FFFFFF;
             color: #0B4F5C;
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.79rem;
             font-weight: 600;
             cursor: pointer;
         }
@@ -888,22 +482,500 @@
             font-variant-numeric: tabular-nums;
             font-weight: 600;
             color: #334155;
-            min-width: 68px;
+            min-width: 70px;
             text-align: center;
         }
 
         .empty-state {
-            padding: 22px 20px;
+            padding: 26px 22px;
             margin: 0;
             color: #64748B;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             border-top: 1px solid #F1F5F9;
         }
+
+        /* ============================================================== */
+        /* MODAL DE INSPEÇÃO COM 4 ABAS POR FASE                          */
+        /* ============================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 79, 92, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+        .modal-dialog {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 760px;
+            max-height: 90vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(11, 79, 92, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: modalIn 0.16s ease-out;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            padding: 18px 24px 16px;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .modal-title-block { min-width: 0; }
+        .modal-title-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+        .modal-title {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #0B4F5C;
+            letter-spacing: -0.01em;
+        }
+        .modal-sub {
+            margin-top: 4px;
+            font-size: 0.79rem;
+            color: #64748B;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-close-modal {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #64748B;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.14s ease;
+        }
+        .btn-close-modal:hover {
+            background: #F8FAFC;
+            color: #0B4F5C;
+            border-color: #CBD5E1;
+        }
+
+        /* 4 Horizontal Phase Tabs */
+        .modal-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            background: #FAFCFD;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0 16px;
+            gap: 4px;
+        }
+        .modal-tab-btn {
+            border: 0;
+            background: transparent;
+            padding: 12px 8px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #64748B;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: color 0.14s ease, border-color 0.14s ease;
+        }
+        .modal-tab-btn:hover { color: #0B4F5C; }
+        .modal-tab-btn.active {
+            color: #0B4F5C;
+            border-bottom-color: #078CA9;
+        }
+        .tab-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .td-ok { background: #078CA9; }
+        .td-err { background: #DC2626; }
+        .td-skip { background: #CBD5E1; }
+
+        .modal-body {
+            padding: 22px 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .modal-pane { display: none; }
+        .modal-pane.active { display: block; }
+
+        .pane-intro {
+            margin: 0 0 16px;
+            font-size: 0.84rem;
+            color: #64748B;
+        }
+
+        /* Tab 1: Spacious Key-Value Grid */
+        .kv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 18px;
+            margin: 0 0 18px;
+        }
+        .kv-box {
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+        }
+        .kv-box.kv-box-err {
+            background: #FEF2F2;
+            border-color: #FECACA;
+        }
+        .kv-label {
+            display: block;
+            font-size: 0.71rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748B;
+            margin-bottom: 3px;
+        }
+        .kv-value {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #0F172A;
+            word-break: break-word;
+        }
+        .kv-value.mono-val {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.83rem;
+            color: #0B4F5C;
+        }
+        .kv-box-err .kv-value { color: #DC2626; font-style: italic; }
+
+        /* Tab 2: Normalization Field List */
+        .norm-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+        .norm-ok { background: #F0FAFC; border: 1px solid #A5E8F7; color: #0B4F5C; }
+        .norm-err { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+
+        .norm-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .norm-row {
+            display: grid;
+            grid-template-columns: 110px 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            font-size: 0.82rem;
+        }
+        .norm-row.norm-row-err {
+            background: #FEF2F2;
+            border-color: #FECACA;
+        }
+        .norm-field-name { font-weight: 700; color: #0B4F5C; }
+        .norm-row-err .norm-field-name { color: #DC2626; }
+        .norm-orig {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            color: #475569;
+            word-break: break-word;
+        }
+        .norm-arrow { color: #078CA9; font-weight: 800; }
+        .norm-canon {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            color: #078CA9;
+            font-weight: 600;
+            word-break: break-word;
+        }
+        .norm-row-err .norm-canon, .norm-row-err .norm-orig { color: #DC2626; }
+
+        /* Tab 3: 2 Large Clear Validation Cards */
+        .val-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        .val-card {
+            border-radius: 12px;
+            padding: 16px 18px;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+        }
+        .val-card.vc-pass {
+            background: #F0FAFC;
+            border-color: #A5E8F7;
+            border-left: 4px solid #078CA9;
+        }
+        .val-card.vc-fail {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            border-left: 4px solid #DC2626;
+        }
+        .val-card.vc-skip {
+            background: #F8FAFC;
+            border-color: #E2E8F0;
+            opacity: 0.8;
+        }
+        .val-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .val-card-title {
+            margin: 0;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #0B4F5C;
+        }
+        .vc-fail .val-card-title { color: #991B1B; }
+        .val-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .vc-pass .val-status-pill { background: #078CA9; color: #FFFFFF; }
+        .vc-fail .val-status-pill { background: #DC2626; color: #FFFFFF; }
+        .vc-skip .val-status-pill { background: #CBD5E1; color: #475569; }
+        .val-card-desc {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #334155;
+            line-height: 1.5;
+        }
+        .vc-fail .val-card-desc { color: #7F1D1D; font-weight: 500; }
+        .val-err-meta {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(220, 38, 38, 0.18);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.8rem;
+        }
+        .val-err-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            color: #991B1B;
+        }
+        .val-err-tech {
+            padding: 6px 10px;
+            border-radius: 7px;
+            background: rgba(220, 38, 38, 0.08);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.76rem;
+            color: #B91C1C;
+            word-break: break-word;
+        }
+
+        /* Tab 4: NAP Outcome Card */
+        .nap-outcome {
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin-bottom: 18px;
+        }
+        .nap-ok {
+            background: #F0FAFC;
+            border: 1px solid #A5E8F7;
+            border-left: 5px solid #078CA9;
+        }
+        .nap-blocked {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-left: 5px solid #DC2626;
+        }
+        .nap-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .nap-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .nap-ok .nap-icon { background: #078CA9; color: #FFFFFF; }
+        .nap-blocked .nap-icon { background: #DC2626; color: #FFFFFF; }
+        .nap-icon svg { width: 20px; height: 20px; }
+        .nap-title {
+            margin: 0 0 4px;
+            font-size: 1.04rem;
+            font-weight: 700;
+        }
+        .nap-ok .nap-title { color: #0B4F5C; }
+        .nap-blocked .nap-title { color: #991B1B; }
+        .nap-desc {
+            margin: 0;
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+        .nap-ok .nap-desc { color: #334155; }
+        .nap-blocked .nap-desc { color: #7F1D1D; }
+        .nap-specs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        .nap-spec-item {
+            background: rgba(255, 255, 255, 0.72);
+            border-radius: 8px;
+            padding: 9px 12px;
+        }
+        .nap-spec-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748B;
+        }
+        .nap-spec-val {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #0B4F5C;
+        }
+        .nap-blocked .nap-spec-val { color: #991B1B; }
+
+        /* Discrete <details> Code Drawer inside Modal Tabs */
+        details.code-drawer {
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            background: #F8FAFC;
+            overflow: hidden;
+        }
+        details.code-drawer summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #078CA9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+        details.code-drawer summary::-webkit-details-marker { display: none; }
+        details.code-drawer summary:hover { color: #0B4F5C; }
+        details.code-drawer summary::after { content: "▾"; font-size: 0.85rem; }
+        details.code-drawer[open] summary::after { content: "▴"; }
+        .drawer-pre {
+            margin: 0;
+            padding: 14px 16px;
+            background: #0F172A;
+            color: #E2E8F0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.76rem;
+            line-height: 1.55;
+            max-height: 220px;
+            overflow: auto;
+            white-space: pre;
+        }
+        .drawer-pre-wrap {
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-x: hidden;
+        }
+
+        /* Modal Footer */
+        .modal-footer {
+            padding: 14px 24px;
+            border-top: 1px solid #E2E8F0;
+            background: #FAFCFD;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .modal-step-indicator {
+            font-size: 0.79rem;
+            font-weight: 600;
+            color: #64748B;
+            font-variant-numeric: tabular-nums;
+        }
+        .btn-modal-nav {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .btn-modal-prev {
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0B4F5C;
+        }
+        .btn-modal-prev:hover:not(:disabled) { border-color: #078CA9; color: #078CA9; }
+        .btn-modal-next {
+            border: 1px solid #078CA9;
+            background: #078CA9;
+            color: #FFFFFF;
+        }
+        .btn-modal-next:hover:not(:disabled) { background: #0B4F5C; border-color: #0B4F5C; }
+        .btn-modal-nav:disabled { opacity: 0.42; cursor: not-allowed; }
 
         @media (max-width: 1180px) {
             .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .step-arrow { display: none; }
-            .comparator-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 900px) {
             .app-shell { flex-direction: column; }
@@ -924,8 +996,12 @@
             .btn-logout { width: auto; }
             .main-content { margin-left: 0; padding: 20px 16px 36px; }
         }
-        @media (max-width: 560px) {
+        @media (max-width: 640px) {
             .stepper { grid-template-columns: 1fr; }
+            .modal-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .kv-grid, .nap-specs { grid-template-columns: 1fr; }
+            .norm-row { grid-template-columns: 1fr; gap: 4px; }
+            .norm-arrow { display: none; }
         }
     </style>
 </head>
@@ -1005,10 +1081,10 @@
         <div class="container">
             <header class="page-header">
                 <h1>Transformação &amp; Pipeline</h1>
-                <p>Uniformização multientidade ao vivo: Ingestão (P1) → Pipes &amp; Filters (P2) → Exportação NAP (P3)</p>
+                <p>Uniformização multientidade ao vivo — clique em qualquer registo para inspecionar as 4 fases do pipeline</p>
             </header>
 
-            <!-- 1. Stepper horizontal compacto de 4 passos -->
+            <!-- 1. Stepper horizontal compacto -->
             <section class="stepper-card" aria-label="Etapas do pipeline">
                 <div class="stepper">
                     <div class="step-item">
@@ -1078,7 +1154,7 @@
                 </div>
             </section>
 
-            <!-- 2. Barra de demonstração ao vivo em destaque (#0B4F5C + #C5DF16) -->
+            <!-- 2. Barra escura de demonstração ao vivo -->
             <section class="demo-hero" aria-label="Demonstração ao vivo">
                 <div class="demo-row">
                     <div class="demo-copy">
@@ -1107,132 +1183,7 @@
                      th:text="${demoMensagem}">Resultado da ingestão</div>
             </section>
 
-            <!-- 3. Comparador 3 colunas ("Antes -> Durante -> Depois"): Modo Visual por defeito + Toggle Código Técnico -->
-            <section class="comparator-card" id="comparador-section" aria-label="Comparador visual de transformação">
-                <div class="comparator-head">
-                    <div class="comparator-head-left">
-                        <h2>Antes → Durante → Depois</h2>
-                        <div class="comparator-meta" th:if="${selecionado != null}">
-                            <span class="badge b-neutral" id="compAutoridade" th:text="${selecionado.autoridadeId}">AT-BRAGA</span>
-                            <span class="badge"
-                                  id="compEstado"
-                                  th:classappend="${selecionado.estado == 'VALIDO' ? 'b-ok' : 'b-err'}"
-                                  th:text="${selecionado.estado == 'VALIDO' ? 'VÁLIDO' : 'REJEITADO'}">VÁLIDO</span>
-                            <span class="mono" id="compLote" th:text="${selecionado.idLote}">Lote</span>
-                        </div>
-                    </div>
-                    <button type="button"
-                            class="btn-code-toggle"
-                            id="btnToggleCodigo"
-                            aria-pressed="false"
-                            th:if="${selecionado != null}">
-                        <span class="code-glyph">&lt;/&gt;</span>
-                        <span id="labelToggleCodigo">Ver código técnico</span>
-                    </button>
-                </div>
-
-                <p class="empty-state" th:if="${selecionado == null}">
-                    Ainda não existem registos processados. Utilize o botão acima para ingerir amostras reais do MAP.
-                </p>
-
-                <!-- MODO VISUAL (por defeito): Layout limpo a 100% da largura -->
-                <div class="visual-panel" id="modoVisualGrid" th:if="${selecionado != null}">
-                    <!-- Faixa 1: Estado da Validação & Decisão -->
-                    <div class="status-strip">
-                        <div class="val-chips-row">
-                            <span id="visChipF1" class="val-chip vc-ok">✓ Normalização</span>
-                            <span class="chip-arrow" aria-hidden="true">→</span>
-                            <span id="visChipF2" class="val-chip vc-ok">✓ Sintática</span>
-                            <span class="chip-arrow" aria-hidden="true">→</span>
-                            <span id="visChipF3" class="val-chip vc-ok">✓ Semântica</span>
-                        </div>
-                        <span id="visDecisionPill"
-                              class="decision-pill"
-                              th:classappend="${selecionado.estado == 'VALIDO' ? 'decision-ok' : 'decision-err'}"
-                              th:text="${selecionado.estado == 'VALIDO' ? ('✓ Aprovado para o NAP · ' + (selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'NeTEx 1.0-min')) : '✕ Bloqueado pelo Quality Gate (0 fugas)'}">✓ Aprovado para o NAP</span>
-                    </div>
-
-                    <!-- Barra de alerta (apenas quando REJEITADO) -->
-                    <div class="rej-bar" id="visRejCallout"
-                         th:style="${selecionado.estado == 'VALIDO' ? 'display:none;' : ''}">
-                        <span class="badge b-err" id="visRejCalloutRegra" th:text="${selecionado.codigoRegra != null ? selecionado.codigoRegra : 'ERRO'}">VAL-SEM-001</span>
-                        <span class="rej-bar-field" id="visRejCalloutCampo">Campo afetado</span>
-                        <span id="visRejCalloutMotivo" th:text="${selecionado.motivoNaoTecnico}">Explicação da rejeição</span>
-                        <span class="rej-bar-tech" id="visRejCalloutTech" style="display:none;"></span>
-                    </div>
-
-                    <!-- Faixa 2: Tabela Única de Transformação (100% da largura) -->
-                    <div class="table-wrap">
-                        <table class="map-table" aria-label="Transformação campo a campo">
-                            <thead>
-                            <tr>
-                                <th>Campo</th>
-                                <th id="mapColOrigemHead">1. Entrada (Origem)</th>
-                                <th>2. Modelo Canónico (P2)</th>
-                                <th id="mapColNapHead">3. Saída NAP</th>
-                            </tr>
-                            </thead>
-                            <tbody id="mapTableBody"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- MODO CÓDIGO TÉCNICO (oculto por defeito) -->
-                <div class="comparator-grid is-hidden" id="modoCodigoGrid" th:if="${selecionado != null}">
-                    <!-- Coluna 1: Entrada -->
-                    <div class="comp-col">
-                        <div class="comp-col-head">
-                            <h3 class="comp-col-title">1. Entrada (Dado Bruto)</h3>
-                            <span class="badge"
-                                  id="compFormatoEntrada"
-                                  th:classappend="${selecionado.formatoEntrada == 'JSON' ? 'b-json' : (selecionado.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
-                                  th:text="${selecionado.formatoEntrada}">CSV</span>
-                        </div>
-                        <div class="comp-col-strip" id="compStripEntrada"
-                             th:text="${'Origem: ' + selecionado.autoridadeId + ' · Payload original recebido em P1'}">Origem</div>
-                        <pre class="code-viewer code-viewer-raw" id="codeBruto" th:text="${selecionado.payloadBruto}"></pre>
-                    </div>
-
-                    <!-- Coluna 2: Uniformização -->
-                    <div class="comp-col">
-                        <div class="comp-col-head">
-                            <h3 class="comp-col-title">2. Uniformização (n2-validacao)</h3>
-                            <span class="badge b-neutral">Canónico</span>
-                        </div>
-                        <div class="comp-col-strip">
-                            <span id="pillF1"
-                                  class="filter-pill"
-                                  th:classappend="${selecionado.filtro1NormalizacaoOk ? 'fp-ok' : 'fp-fail'}"
-                                  th:text="${selecionado.filtro1NormalizacaoOk ? '✓ F1 Normalização' : '✕ F1 Normalização'}">✓ F1 Normalização</span>
-                            <span id="pillF2"
-                                  class="filter-pill"
-                                  th:classappend="${selecionado.filtro2SintaticaOk ? 'fp-ok' : (selecionado.filtro1NormalizacaoOk ? 'fp-fail' : 'fp-skip')}"
-                                  th:text="${selecionado.filtro2SintaticaOk ? '✓ F2 Sintática' : (selecionado.filtro1NormalizacaoOk ? '✕ F2 Sintática' : '— F2 Sintática')}">✓ F2 Sintática</span>
-                            <span id="pillF3"
-                                  class="filter-pill"
-                                  th:classappend="${selecionado.filtro3SemanticaOk ? 'fp-ok' : (selecionado.filtro2SintaticaOk ? 'fp-fail' : 'fp-skip')}"
-                                  th:text="${selecionado.filtro3SemanticaOk ? '✓ F3 Semântica' : (selecionado.filtro2SintaticaOk ? '✕ F3 Semântica' : '— F3 Semântica')}">✓ F3 Semântica</span>
-                        </div>
-                        <pre class="code-viewer code-viewer-wrap" id="codeCanonico" th:text="${selecionado.payloadCanonico}"></pre>
-                    </div>
-
-                    <!-- Coluna 3: Saída NAP -->
-                    <div class="comp-col">
-                        <div class="comp-col-head">
-                            <h3 class="comp-col-title">3. Saída (Formato NAP)</h3>
-                            <span class="badge"
-                                  id="compFormatoNap"
-                                  th:classappend="${selecionado.formatoNap == 'RETIDO' ? 'b-err' : 'b-nap'}"
-                                  th:text="${selecionado.formatoNap == 'NETEX' ? 'NeTEx 1.0-min' : (selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO')}">NeTEx 1.0-min</span>
-                        </div>
-                        <div class="comp-col-strip" id="compStripSaida"
-                             th:text="${selecionado.estadoExportacaoNap == 'CONFIRMADO' ? 'Destino: NAP (IMT) · Entrega confirmada' : (selecionado.estadoExportacaoNap == 'RETIDO' ? 'Quality Gate: bloqueado antes do NAP' : 'Destino: NAP (IMT) · Pronto para exportação')}">Destino</div>
-                        <pre class="code-viewer code-viewer-wrap" id="codeNap" th:text="${selecionado.payloadNap}"></pre>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. Tabela de registos processados com paginação (8 por página) -->
+            <!-- 3. Tabela Registos Processados -->
             <section class="card" aria-label="Registos processados no pipeline">
                 <div class="section-head">
                     <div class="section-title-group">
@@ -1257,7 +1208,9 @@
                     </div>
                 </div>
 
-                <p class="empty-state" th:if="${#lists.isEmpty(registos)}">Sem registos processados para apresentar.</p>
+                <p class="empty-state" th:if="${#lists.isEmpty(registos)}">
+                    Ainda não existem registos processados. Utilize o botão acima para ingerir amostras reais do MAP.
+                </p>
 
                 <div th:if="${!#lists.isEmpty(registos)}">
                     <div class="table-wrap">
@@ -1270,13 +1223,12 @@
                                 <th>Linha / Campo</th>
                                 <th>Resultado P2</th>
                                 <th>Saída NAP</th>
-                                <th>Ação</th>
+                                <th>Inspeção</th>
                             </tr>
                             </thead>
                             <tbody id="tabelaTransformacao">
                             <tr th:each="r, stat : ${registos}"
                                 class="rec-row"
-                                th:classappend="${selecionado != null and selecionado.idRegisto == r.idRegisto ? 'selected' : ''}"
                                 th:attr="data-index=${stat.index},data-estado=${r.estado},data-formato=${r.formatoEntrada}">
                                 <td class="mono"
                                     th:text="${#strings.length(r.timestamp) >= 19 ? #strings.replace(#strings.substring(r.timestamp, 0, 19), 'T', ' ') : r.timestamp}">2026-12-09 21:00:00</td>
@@ -1318,12 +1270,186 @@
     </main>
 </div>
 
+<!-- MODAL DE INSPEÇÃO POR FASE -->
+<div class="modal-backdrop" id="modalInspecao" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <div class="modal-title-block">
+                <div class="modal-title-row">
+                    <h2 class="modal-title" id="modalTitulo">Braga (TUB)</h2>
+                    <span class="badge b-ok" id="modalEstadoBadge">VÁLIDO</span>
+                    <span class="badge b-csv" id="modalFormatoBadge">CSV</span>
+                </div>
+                <div class="modal-sub">
+                    <span class="mono" id="modalTimestamp">—</span>
+                    <span>·</span>
+                    <span class="mono" id="modalLote">—</span>
+                </div>
+            </div>
+            <button type="button" class="btn-close-modal" id="btnFecharModal" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal-tabs" role="tablist" aria-label="Fases do pipeline">
+            <button type="button" class="modal-tab-btn active" role="tab" data-phase="0">
+                <span class="tab-dot td-ok" id="tabDot0"></span>
+                <span>1. Entrada (P1)</span>
+            </button>
+            <button type="button" class="modal-tab-btn" role="tab" data-phase="1">
+                <span class="tab-dot td-ok" id="tabDot1"></span>
+                <span>2. Normalização (P2)</span>
+            </button>
+            <button type="button" class="modal-tab-btn" role="tab" data-phase="2">
+                <span class="tab-dot td-ok" id="tabDot2"></span>
+                <span>3. Validação (P2)</span>
+            </button>
+            <button type="button" class="modal-tab-btn" role="tab" data-phase="3">
+                <span class="tab-dot td-ok" id="tabDot3"></span>
+                <span>4. Saída NAP (P3)</span>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <!-- ABA 1: ENTRADA (P1) -->
+            <div class="modal-pane active" data-pane="0">
+                <p class="pane-intro">Dados originais recebidos pela interface de ingestão <strong>n1-ingestao</strong> antes de qualquer transformação.</p>
+                <div class="kv-grid" id="modalKvGrid"></div>
+                <details class="code-drawer">
+                    <summary>Ver payload bruto original</summary>
+                    <pre class="drawer-pre" id="modalCodeBruto"></pre>
+                </details>
+            </div>
+
+            <!-- ABA 2: NORMALIZAÇÃO (P2) -->
+            <div class="modal-pane" data-pane="1">
+                <p class="pane-intro">Conversão dos campos heterogéneos da entidade de origem para o <strong>Modelo Canónico Comum</strong> do MAP (Filtro 1).</p>
+                <div class="norm-banner norm-ok" id="modalNormBanner"></div>
+                <div class="norm-list" id="modalNormList"></div>
+                <details class="code-drawer">
+                    <summary>Ver JSON Canónico</summary>
+                    <pre class="drawer-pre drawer-pre-wrap" id="modalCodeCanonico"></pre>
+                </details>
+            </div>
+
+            <!-- ABA 3: VALIDAÇÃO (P2) -->
+            <div class="modal-pane" data-pane="2">
+                <p class="pane-intro">Verificação automática de qualidade em dois níveis (Filtros 2 e 3) para impedir dados incorretos no NAP.</p>
+                <div class="val-cards">
+                    <div class="val-card vc-pass" id="modalCardSintatica">
+                        <div class="val-card-head">
+                            <h3 class="val-card-title">Validação Sintática (Filtro 2)</h3>
+                            <span class="val-status-pill" id="modalPillSintatica">✓ Passou</span>
+                        </div>
+                        <p class="val-card-desc" id="modalDescSintatica"></p>
+                        <div class="val-err-meta" id="modalErrSintatica" style="display:none;"></div>
+                    </div>
+
+                    <div class="val-card vc-pass" id="modalCardSemantica">
+                        <div class="val-card-head">
+                            <h3 class="val-card-title">Validação Semântica (Filtro 3)</h3>
+                            <span class="val-status-pill" id="modalPillSemantica">✓ Passou</span>
+                        </div>
+                        <p class="val-card-desc" id="modalDescSemantica"></p>
+                        <div class="val-err-meta" id="modalErrSemantica" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 4: SAÍDA NAP (P3) -->
+            <div class="modal-pane" data-pane="3">
+                <p class="pane-intro">Decisão final do <strong>Quality Gate</strong> e conversão para a norma europeia exigida pelo Ponto de Acesso Nacional (IMT).</p>
+
+                <div class="nap-outcome nap-ok" id="modalNapOk">
+                    <div class="nap-head">
+                        <span class="nap-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <polyline points="9 12 11 14 15 10"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="nap-title">Aprovado para exportação europeia</h3>
+                            <p class="nap-desc">O registo cumpriu todas as regras sintáticas e semânticas e foi traduzido por <strong>n3-distribuicao</strong> para a norma europeia de mobilidade.</p>
+                        </div>
+                    </div>
+                    <div class="nap-specs">
+                        <div class="nap-spec-item">
+                            <span class="nap-spec-label">Norma Europeia</span>
+                            <span class="nap-spec-val" id="modalNapNorma">NeTEx 1.0-min</span>
+                        </div>
+                        <div class="nap-spec-item">
+                            <span class="nap-spec-label">Estado de Envio</span>
+                            <span class="nap-spec-val" id="modalNapEstado">Confirmado no NAP</span>
+                        </div>
+                        <div class="nap-spec-item">
+                            <span class="nap-spec-label">Destino</span>
+                            <span class="nap-spec-val">NAP / IMT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nap-outcome nap-blocked" id="modalNapBlocked" style="display:none;">
+                    <div class="nap-head">
+                        <span class="nap-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"/>
+                                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="nap-title">Bloqueado pelo Quality Gate (Zero Fugas)</h3>
+                            <p class="nap-desc">Este registo não saiu para o NAP e ficou retido no Painel de Qualidade para correção na entidade de origem.</p>
+                        </div>
+                    </div>
+                    <div class="nap-specs">
+                        <div class="nap-spec-item">
+                            <span class="nap-spec-label">Regra Violada</span>
+                            <span class="nap-spec-val" id="modalNapRegra">—</span>
+                        </div>
+                        <div class="nap-spec-item">
+                            <span class="nap-spec-label">Exportação NAP</span>
+                            <span class="nap-spec-val">Bloqueada (0 fugas)</span>
+                        </div>
+                        <div class="nap-spec-item">
+                            <span class="nap-spec-label">Ação</span>
+                            <span class="nap-spec-val">Retido para correção</span>
+                        </div>
+                    </div>
+                </div>
+
+                <details class="code-drawer" id="modalNapCodeDrawer">
+                    <summary id="modalNapCodeSummary">Ver XML NeTEx / SIRI</summary>
+                    <pre class="drawer-pre drawer-pre-wrap" id="modalCodeNap"></pre>
+                </details>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn-modal-nav btn-modal-prev" id="btnFaseAnterior">← Fase anterior</button>
+            <span class="modal-step-indicator" id="modalStepLabel">Fase 1 de 4</span>
+            <button type="button" class="btn-modal-nav btn-modal-next" id="btnProximaFase">Próxima fase →</button>
+        </div>
+    </div>
+</div>
+
 <script id="registos-data" type="application/json" th:utext="${registosJson}">[]</script>
 <script>
     (function () {
         var PAGE_SIZE = 8;
         var currentFilter = 'ALL';
         var currentPage = 1;
+        var currentPhase = 0;
+
+        var NOMES_ENTIDADES = {
+            'AT-BRAGA': 'Braga (TUB)',
+            'AT-BARCELOS': 'Barcelos (TUBA)',
+            'AT-FAMALICAO': 'Famalicão (MobiAve)',
+            'AT-GUIMARAES': 'Guimarães (Guimabus)',
+            'AT-CIM-AVE': 'CIM Ave',
+            'AT-CIM-CAVADO': 'CIM Cávado',
+            'SIMULADOR': 'Simulador Tempo Real',
+            'AT-B': 'Autoridade B (Teste)',
+            'DESCONHECIDA': 'Entidade Não Registada'
+        };
 
         var registosData = [];
         try {
@@ -1335,6 +1461,7 @@
             registosData = [];
         }
 
+        // Live demo loading state
         var formDemo = document.getElementById('formDemoReal');
         var btnDemo = document.getElementById('btnIngerirDemo');
         if (formDemo && btnDemo) {
@@ -1345,54 +1472,7 @@
             });
         }
 
-        var comparadorEl = document.getElementById('comparador-section');
-        var btnToggleCodigo = document.getElementById('btnToggleCodigo');
-        var labelToggleCodigo = document.getElementById('labelToggleCodigo');
-        var modoVisualGrid = document.getElementById('modoVisualGrid');
-        var modoCodigoGrid = document.getElementById('modoCodigoGrid');
-
-        if (btnToggleCodigo && modoVisualGrid && modoCodigoGrid) {
-            btnToggleCodigo.addEventListener('click', function () {
-                var mostrarCodigo = modoCodigoGrid.classList.contains('is-hidden');
-                modoCodigoGrid.classList.toggle('is-hidden', !mostrarCodigo);
-                modoVisualGrid.classList.toggle('is-hidden', mostrarCodigo);
-                btnToggleCodigo.classList.toggle('active', mostrarCodigo);
-                btnToggleCodigo.setAttribute('aria-pressed', mostrarCodigo ? 'true' : 'false');
-                if (labelToggleCodigo) {
-                    labelToggleCodigo.textContent = mostrarCodigo ? 'Ver vista visual' : 'Ver código técnico';
-                }
-            });
-        }
-
         var allRows = Array.prototype.slice.call(document.querySelectorAll('#tabelaTransformacao tr.rec-row'));
-        var compAut = document.getElementById('compAutoridade');
-        var compEstado = document.getElementById('compEstado');
-        var compLote = document.getElementById('compLote');
-        var compFormatoEntrada = document.getElementById('compFormatoEntrada');
-        var compStripEntrada = document.getElementById('compStripEntrada');
-        var compFormatoNap = document.getElementById('compFormatoNap');
-        var compStripSaida = document.getElementById('compStripSaida');
-        var pillF1 = document.getElementById('pillF1');
-        var pillF2 = document.getElementById('pillF2');
-        var pillF3 = document.getElementById('pillF3');
-        var codeBruto = document.getElementById('codeBruto');
-        var codeCanonico = document.getElementById('codeCanonico');
-        var codeNap = document.getElementById('codeNap');
-
-        // Visual Mode Elements
-        var visDecisionPill = document.getElementById('visDecisionPill');
-        var mapColOrigemHead = document.getElementById('mapColOrigemHead');
-        var mapColNapHead = document.getElementById('mapColNapHead');
-        var mapTableBody = document.getElementById('mapTableBody');
-        var visChipF1 = document.getElementById('visChipF1');
-        var visChipF2 = document.getElementById('visChipF2');
-        var visChipF3 = document.getElementById('visChipF3');
-        var visRejCallout = document.getElementById('visRejCallout');
-        var visRejCalloutRegra = document.getElementById('visRejCalloutRegra');
-        var visRejCalloutCampo = document.getElementById('visRejCalloutCampo');
-        var visRejCalloutMotivo = document.getElementById('visRejCalloutMotivo');
-        var visRejCalloutTech = document.getElementById('visRejCalloutTech');
-
         var badgeTotal = document.getElementById('badgeTotalVisivel');
         var pager = document.getElementById('pagerTransformacao');
         var infoEl = pager ? pager.querySelector('.pager-info') : null;
@@ -1400,9 +1480,28 @@
         var prevBtn = pager ? pager.querySelector('.pager-prev') : null;
         var nextBtn = pager ? pager.querySelector('.pager-next') : null;
 
+        // Modal refs
+        var modal = document.getElementById('modalInspecao');
+        var btnFechar = document.getElementById('btnFecharModal');
+        var modalTitulo = document.getElementById('modalTitulo');
+        var modalEstadoBadge = document.getElementById('modalEstadoBadge');
+        var modalFormatoBadge = document.getElementById('modalFormatoBadge');
+        var modalTimestamp = document.getElementById('modalTimestamp');
+        var modalLote = document.getElementById('modalLote');
+        var modalTabBtns = Array.prototype.slice.call(document.querySelectorAll('.modal-tab-btn'));
+        var modalPanes = Array.prototype.slice.call(document.querySelectorAll('.modal-pane'));
+        var btnFaseAnt = document.getElementById('btnFaseAnterior');
+        var btnFaseProx = document.getElementById('btnProximaFase');
+        var modalStepLabel = document.getElementById('modalStepLabel');
+
         function safeJsonParse(str) {
             if (!str) return null;
             try { return JSON.parse(str); } catch (e) { return null; }
+        }
+
+        function formatTs(ts) {
+            if (!ts) return '—';
+            return ts.length >= 19 ? ts.substring(0, 19).replace('T', ' ') + ' UTC' : ts;
         }
 
         function extrairCamposOrigem(item) {
@@ -1415,7 +1514,6 @@
                 partida: null,
                 chegada: null,
                 velocidade: null,
-                timestampEv: null,
                 lat: null,
                 lon: null,
                 horario: null,
@@ -1440,8 +1538,7 @@
                 if (canon.horaPartida || canon.horaChegada) {
                     info.horario = (canon.horaPartida || '—') + ' → ' + (canon.horaChegada || '—');
                 } else if (canon.timestampEvento) {
-                    info.timestampEv = String(canon.timestampEvento).substring(0, 19).replace('T', ' ');
-                    info.horario = info.timestampEv;
+                    info.horario = String(canon.timestampEvento).substring(0, 19).replace('T', ' ');
                 }
                 if (canon.latitude != null && canon.longitude != null) {
                     info.coords = canon.latitude + ', ' + canon.longitude;
@@ -1459,8 +1556,7 @@
                 if (info.partida || info.chegada) {
                     info.horario = (info.partida || '—') + ' → ' + (info.chegada || '—');
                 } else if (brutoJson.timestampEvento) {
-                    info.timestampEv = String(brutoJson.timestampEvento).substring(0, 19).replace('T', ' ');
-                    info.horario = info.timestampEv;
+                    info.horario = String(brutoJson.timestampEvento).substring(0, 19).replace('T', ' ');
                 }
                 info.lat = brutoJson.lat != null ? brutoJson.lat : brutoJson.latitude;
                 info.lon = brutoJson.lon != null ? brutoJson.lon : brutoJson.longitude;
@@ -1491,247 +1587,282 @@
             return info;
         }
 
-        function setKv(el, valor, fallbackMissing) {
-            if (!el) return;
-            var vazio = valor === null || valor === undefined || String(valor).trim() === '';
-            el.classList.toggle('missing-val', vazio && Boolean(fallbackMissing));
-            el.textContent = vazio ? (fallbackMissing ? 'Em falta' : '—') : String(valor);
+        function criarKvBox(label, valor, isMono, isErr) {
+            var box = document.createElement('div');
+            box.className = 'kv-box' + (isErr ? ' kv-box-err' : '');
+            var lbl = document.createElement('span');
+            lbl.className = 'kv-label';
+            lbl.textContent = label;
+            var val = document.createElement('span');
+            val.className = 'kv-value' + (isMono ? ' mono-val' : '');
+            val.textContent = valor;
+            box.appendChild(lbl);
+            box.appendChild(val);
+            return box;
         }
 
-        function atualizarChipValidacao(el, label, ok, anteriorOk) {
-            if (!el) return;
-            el.className = 'val-chip ' + (ok ? 'vc-ok' : (anteriorOk ? 'vc-fail' : 'vc-skip'));
-            el.textContent = (ok ? '✓ ' : (anteriorOk ? '✕ ' : '— ')) + label;
+        function criarNormRow(campo, origTxt, canonTxt, isErr) {
+            var row = document.createElement('div');
+            row.className = 'norm-row' + (isErr ? ' norm-row-err' : '');
+            var c1 = document.createElement('span');
+            c1.className = 'norm-field-name';
+            c1.textContent = campo;
+            var c2 = document.createElement('span');
+            c2.className = 'norm-orig';
+            c2.textContent = origTxt;
+            var arr = document.createElement('span');
+            arr.className = 'norm-arrow';
+            arr.textContent = '→';
+            var c3 = document.createElement('span');
+            c3.className = 'norm-canon';
+            c3.textContent = canonTxt;
+            row.appendChild(c1);
+            row.appendChild(c2);
+            row.appendChild(arr);
+            row.appendChild(c3);
+            return row;
         }
 
-        function renderTabelaMapeamento(item, origem, campoAfetado) {
-            if (!mapTableBody) return;
-            var formato = item.formatoEntrada || 'CSV';
-            var ehJson = formato === 'JSON';
-            var ehValido = item.estado === 'VALIDO';
-            var isRt = origem.isTempoReal || item.formatoNap === 'SIRI';
-
-            if (mapColOrigemHead) mapColOrigemHead.textContent = '1. Entrada (Origem · ' + formato + ')';
-            if (mapColNapHead) {
-                mapColNapHead.textContent = !ehValido
-                    ? '3. Saída NAP (Retido)'
-                    : (isRt ? '3. Saída NAP (SIRI 2.0-min)' : '3. Saída NAP (NeTEx 1.0-min)');
+        function renderErrMeta(container, regra, campo, detalheTec) {
+            container.innerHTML = '';
+            var r1 = document.createElement('div');
+            r1.className = 'val-err-row';
+            var b = document.createElement('span');
+            b.className = 'badge b-err';
+            b.textContent = regra || 'ERRO';
+            r1.appendChild(b);
+            if (campo && campo !== '—') {
+                var c = document.createElement('span');
+                c.innerHTML = 'Campo afetado: <strong></strong>';
+                c.querySelector('strong').textContent = campo;
+                r1.appendChild(c);
             }
-
-            var linhasMap = [];
-            var linhaTxt = origem.linha && String(origem.linha).trim() !== '' ? origem.linha : '(em falta)';
-            var viagemTxt = origem.viagem || '—';
-            var coordsTxt = origem.coords || '—';
-
-            if (isRt) {
-                linhasMap.push({
-                    campo: 'Linha',
-                    orig: 'linhaId: ' + linhaTxt,
-                    canon: 'linhaId: "' + linhaTxt + '"',
-                    nap: ehValido ? '<LineRef>' + linhaTxt + '</LineRef>' : null,
-                    erro: !ehValido && campoAfetado === 'linhaId'
-                });
-                linhasMap.push({
-                    campo: 'Veículo',
-                    orig: 'idVeiculo: ' + viagemTxt,
-                    canon: 'idVeiculo: "' + viagemTxt + '"',
-                    nap: ehValido ? '<VehicleRef>' + viagemTxt + '</VehicleRef>' : null,
-                    erro: !ehValido && campoAfetado === 'idVeiculo'
-                });
-                var velTxt = origem.velocidade != null ? (origem.velocidade + ' km/h') : '—';
-                linhasMap.push({
-                    campo: 'Velocidade',
-                    orig: 'velocidadeKmh: ' + velTxt,
-                    canon: 'velocidadeKmh: ' + (origem.velocidade != null ? origem.velocidade : 'null'),
-                    nap: ehValido ? '<VelocityKmh>' + (origem.velocidade != null ? origem.velocidade : 0) + '</VelocityKmh>' : null,
-                    erro: !ehValido && campoAfetado === 'velocidadeKmh'
-                });
-                linhasMap.push({
-                    campo: 'Coordenadas',
-                    orig: coordsTxt,
-                    canon: 'latitude, longitude: ' + coordsTxt,
-                    nap: ehValido ? '<VehicleLocation>' + coordsTxt + '</VehicleLocation>' : null,
-                    erro: !ehValido && (campoAfetado === 'latitude' || campoAfetado === 'longitude')
-                });
-            } else {
-                linhasMap.push({
-                    campo: 'Linha',
-                    orig: (ehJson ? 'codigoLinha: ' : 'CSV col[1]: ') + linhaTxt,
-                    canon: 'linhaId: "' + linhaTxt + '"',
-                    nap: ehValido ? '<LineRef>' + linhaTxt + '</LineRef>' : null,
-                    erro: !ehValido && campoAfetado === 'linhaId'
-                });
-                linhasMap.push({
-                    campo: 'Viagem',
-                    orig: (ehJson ? 'codigoViagem: ' : 'CSV col[2]: ') + viagemTxt,
-                    canon: 'viagemId: "' + viagemTxt + '"',
-                    nap: ehValido ? '<ServiceJourneyRef>' + viagemTxt + '</ServiceJourneyRef>' : null,
-                    erro: !ehValido && (campoAfetado === 'viagemId' || campoAfetado === 'paragemId')
-                });
-                var horTxt = origem.horario || '—';
-                linhasMap.push({
-                    campo: 'Horário',
-                    orig: (ehJson ? 'partida → chegada: ' : 'CSV col[4..5]: ') + horTxt,
-                    canon: 'horaPartida → horaChegada: ' + horTxt,
-                    nap: ehValido ? '<DepartureTime>' + (origem.partida || '—') + '</DepartureTime> <ArrivalTime>' + (origem.chegada || '—') + '</ArrivalTime>' : null,
-                    erro: !ehValido && (campoAfetado === 'horaPartida' || campoAfetado === 'horaChegada')
-                });
-                linhasMap.push({
-                    campo: 'Coordenadas',
-                    orig: (ehJson ? 'lat, lon: ' : 'CSV col[6..7]: ') + coordsTxt,
-                    canon: 'latitude, longitude: ' + coordsTxt,
-                    nap: ehValido ? '<Location>' + coordsTxt + '</Location>' : null,
-                    erro: !ehValido && (campoAfetado === 'latitude' || campoAfetado === 'longitude')
-                });
-                if (origem.paragem) {
-                    linhasMap.push({
-                        campo: 'Paragem',
-                        orig: (ehJson ? 'codigoParagem: ' : 'CSV col[3]: ') + origem.paragem,
-                        canon: 'paragemId: "' + origem.paragem + '"',
-                        nap: ehValido ? '<ScheduledStopPoint id="' + origem.paragem + '">' : null,
-                        erro: !ehValido && campoAfetado === 'paragemId'
-                    });
-                }
+            container.appendChild(r1);
+            if (detalheTec) {
+                var t = document.createElement('div');
+                t.className = 'val-err-tech';
+                t.textContent = detalheTec;
+                container.appendChild(t);
             }
+            container.style.display = '';
+        }
 
-            mapTableBody.innerHTML = '';
-            linhasMap.forEach(function (row) {
-                var tr = document.createElement('tr');
-                if (row.erro) tr.className = 'map-row-err';
-
-                var tdField = document.createElement('td');
-                tdField.className = 'map-field';
-                tdField.textContent = row.campo;
-
-                var tdOrig = document.createElement('td');
-                tdOrig.className = 'map-code';
-                tdOrig.textContent = row.orig;
-
-                var tdCanon = document.createElement('td');
-                tdCanon.className = 'map-code-canon';
-                tdCanon.textContent = row.canon;
-
-                var tdNap = document.createElement('td');
-                if (row.nap !== null) {
-                    tdNap.className = 'map-code-nap';
-                    tdNap.textContent = row.nap;
-                } else {
-                    var pill = document.createElement('span');
-                    pill.className = 'pill-retido';
-                    pill.textContent = row.erro ? 'Retido (erro)' : 'Retido';
-                    tdNap.appendChild(pill);
-                }
-
-                tr.appendChild(tdField);
-                tr.appendChild(tdOrig);
-                tr.appendChild(tdCanon);
-                tr.appendChild(tdNap);
-                mapTableBody.appendChild(tr);
+        function setTabPhase(phase) {
+            currentPhase = Math.max(0, Math.min(3, phase));
+            modalTabBtns.forEach(function (btn, idx) {
+                btn.classList.toggle('active', idx === currentPhase);
             });
+            modalPanes.forEach(function (pane, idx) {
+                pane.classList.toggle('active', idx === currentPhase);
+            });
+            if (modalStepLabel) modalStepLabel.textContent = 'Fase ' + (currentPhase + 1) + ' de 4';
+            if (btnFaseAnt) btnFaseAnt.disabled = currentPhase <= 0;
+            if (btnFaseProx) btnFaseProx.disabled = currentPhase >= 3;
         }
 
-        function atualizarFiltroPill(el, label, ok, anteriorOk) {
-            if (!el) return;
-            el.className = 'filter-pill ' + (ok ? 'fp-ok' : (anteriorOk ? 'fp-fail' : 'fp-skip'));
-            el.textContent = (ok ? '✓ ' : (anteriorOk ? '✕ ' : '— ')) + label;
-        }
-
-        function selecionarPorIndice(idx, scrollToComparator) {
+        function abrirModal(idx) {
             var item = registosData[idx];
-            if (!item) return;
+            if (!item || !modal) return;
 
             allRows.forEach(function (r) {
-                var rowIdx = parseInt(r.getAttribute('data-index'), 10);
-                r.classList.toggle('selected', rowIdx === idx);
+                var rIdx = parseInt(r.getAttribute('data-index'), 10);
+                r.classList.toggle('selected', rIdx === idx);
             });
 
-            var estado = item.estado || '';
+            var ehValido = item.estado === 'VALIDO';
             var formato = item.formatoEntrada || 'CSV';
-            var autoridade = item.autoridadeId || '';
-            var lote = item.idLote || '';
+            var ehJson = formato === 'JSON';
+            var aut = item.autoridadeId || '';
+            var nomeEnt = NOMES_ENTIDADES[aut] ? (NOMES_ENTIDADES[aut] + ' (' + aut + ')') : aut;
             var f1 = Boolean(item.filtro1NormalizacaoOk);
             var f2 = Boolean(item.filtro2SintaticaOk);
             var f3 = Boolean(item.filtro3SemanticaOk);
-            var formatoNap = item.formatoNap || '';
-            var estadoNap = item.estadoExportacaoNap || '';
-            var formatoBadgeClass = 'badge ' + (formato === 'JSON' ? 'b-json' : (formato === 'SIMULADOR' ? 'b-sim' : 'b-csv'));
-            var napBadgeClass = 'badge ' + (formatoNap === 'RETIDO' ? 'b-err' : 'b-nap');
-            var napBadgeText = formatoNap === 'NETEX' ? 'NeTEx 1.0-min' : (formatoNap === 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO');
 
-            // Header badges
-            if (compAut) compAut.textContent = autoridade;
-            if (compEstado) {
-                compEstado.className = 'badge ' + (estado === 'VALIDO' ? 'b-ok' : 'b-err');
-                compEstado.textContent = estado === 'VALIDO' ? 'VÁLIDO' : 'REJEITADO';
-            }
-            if (compLote) compLote.textContent = lote;
-
-            // --- MODO VISUAL (Layout limpo a 100% da largura) ---
             var origem = extrairCamposOrigem(item);
-            var diag = estado !== 'VALIDO' ? safeJsonParse(item.payloadCanonico) : null;
+            var diag = !ehValido ? safeJsonParse(item.payloadCanonico) : null;
             var campoAfetado = diag && diag.campoAfetado ? diag.campoAfetado : null;
             var motivoClaro = item.motivoNaoTecnico || (diag && diag.motivoNaoTecnico) || 'Regra de qualidade violada.';
             var motivoTec = diag && diag.motivoTecnico ? diag.motivoTecnico : '';
 
-            atualizarChipValidacao(visChipF1, 'Normalização', f1, true);
-            atualizarChipValidacao(visChipF2, 'Sintática', f2, f1);
-            atualizarChipValidacao(visChipF3, 'Semântica', f3, f2);
-
-            if (visDecisionPill) {
-                var ehValido = estado === 'VALIDO';
-                visDecisionPill.className = 'decision-pill ' + (ehValido ? 'decision-ok' : 'decision-err');
-                visDecisionPill.textContent = ehValido
-                    ? ('✓ Aprovado para o NAP · ' + napBadgeText)
-                    : '✕ Bloqueado pelo Quality Gate (0 fugas)';
+            // Header
+            if (modalTitulo) modalTitulo.textContent = nomeEnt;
+            if (modalEstadoBadge) {
+                modalEstadoBadge.className = 'badge ' + (ehValido ? 'b-ok' : 'b-err');
+                modalEstadoBadge.textContent = ehValido ? 'VÁLIDO' : 'REJEITADO';
             }
+            if (modalFormatoBadge) {
+                modalFormatoBadge.className = 'badge ' + (formato === 'JSON' ? 'b-json' : (formato === 'SIMULADOR' ? 'b-sim' : 'b-csv'));
+                modalFormatoBadge.textContent = formato;
+            }
+            if (modalTimestamp) modalTimestamp.textContent = formatTs(item.timestamp);
+            if (modalLote) modalLote.textContent = 'Lote: ' + (item.idLote || '—');
 
-            if (visRejCallout) {
-                if (estado !== 'VALIDO') {
-                    visRejCallout.style.display = '';
-                    if (visRejCalloutRegra) visRejCalloutRegra.textContent = item.codigoRegra || 'ERRO';
-                    if (visRejCalloutCampo) visRejCalloutCampo.textContent = campoAfetado && campoAfetado !== '—' ? ('Campo: ' + campoAfetado) : 'Rejeição';
-                    if (visRejCalloutMotivo) visRejCalloutMotivo.textContent = motivoClaro;
-                    if (visRejCalloutTech) {
-                        if (motivoTec) {
-                            visRejCalloutTech.textContent = motivoTec;
-                            visRejCalloutTech.style.display = '';
-                        } else {
-                            visRejCalloutTech.style.display = 'none';
-                        }
-                    }
-                } else {
-                    visRejCallout.style.display = 'none';
+            // Tab Dots
+            var d0 = document.getElementById('tabDot0');
+            var d1 = document.getElementById('tabDot1');
+            var d2 = document.getElementById('tabDot2');
+            var d3 = document.getElementById('tabDot3');
+            if (d0) d0.className = 'tab-dot ' + (item.faseFalha === 'INGESTAO' ? 'td-err' : 'td-ok');
+            if (d1) d1.className = 'tab-dot ' + (f1 ? 'td-ok' : 'td-err');
+            if (d2) d2.className = 'tab-dot ' + (f2 && f3 ? 'td-ok' : (f1 ? 'td-err' : 'td-skip'));
+            if (d3) d3.className = 'tab-dot ' + (ehValido ? 'td-ok' : 'td-err');
+
+            // ABA 1: Entrada (P1)
+            var kvGrid = document.getElementById('modalKvGrid');
+            if (kvGrid) {
+                kvGrid.innerHTML = '';
+                var linhaVazia = !origem.linha || String(origem.linha).trim() === '';
+                kvGrid.appendChild(criarKvBox('Autoridade', nomeEnt, false, false));
+                kvGrid.appendChild(criarKvBox('Formato de origem', formato + ' (' + (origem.isTempoReal ? 'Tempo Real' : 'Estático') + ')', false, false));
+                kvGrid.appendChild(criarKvBox('Linha', linhaVazia ? 'Em falta' : origem.linha, !linhaVazia, !ehValido && campoAfetado === 'linhaId'));
+                kvGrid.appendChild(criarKvBox(origem.isTempoReal ? 'Veículo / Velocidade' : 'Viagem',
+                    origem.isTempoReal
+                        ? ((origem.viagem || '—') + (origem.velocidade != null ? ' · ' + origem.velocidade + ' km/h' : ''))
+                        : (origem.viagem || '—'),
+                    true, !ehValido && (campoAfetado === 'viagemId' || campoAfetado === 'idVeiculo' || campoAfetado === 'velocidadeKmh')));
+                kvGrid.appendChild(criarKvBox('Horário', origem.horario || '—', true, !ehValido && (campoAfetado === 'horaPartida' || campoAfetado === 'horaChegada' || campoAfetado === 'timestampEvento')));
+                kvGrid.appendChild(criarKvBox('Coordenadas', origem.coords || '—', true, !ehValido && (campoAfetado === 'latitude' || campoAfetado === 'longitude')));
+                if (origem.paragem) {
+                    kvGrid.appendChild(criarKvBox('Paragem', origem.paragem, true, !ehValido && campoAfetado === 'paragemId'));
                 }
             }
+            var codeBruto = document.getElementById('modalCodeBruto');
+            if (codeBruto) codeBruto.textContent = item.payloadBruto || '';
 
-            renderTabelaMapeamento(item, origem, campoAfetado);
+            // ABA 2: Normalização (P2)
+            var normBanner = document.getElementById('modalNormBanner');
+            if (normBanner) {
+                normBanner.className = 'norm-banner ' + (f1 ? 'norm-ok' : 'norm-err');
+                normBanner.textContent = f1
+                    ? ('✓ Formato ' + formato + ' uniformizado com sucesso para o Modelo Canónico Comum.')
+                    : ('✕ Falha na normalização (' + (item.codigoRegra || 'NORM') + '): ' + motivoClaro);
+            }
+            var normList = document.getElementById('modalNormList');
+            if (normList) {
+                normList.innerHTML = '';
+                var lTxt = origem.linha && String(origem.linha).trim() !== '' ? origem.linha : '(vazio)';
+                if (origem.isTempoReal) {
+                    normList.appendChild(criarNormRow('Linha', 'linhaId: ' + lTxt, 'linhaId: "' + lTxt + '"', !ehValido && campoAfetado === 'linhaId'));
+                    normList.appendChild(criarNormRow('Veículo', 'idVeiculo: ' + (origem.viagem || '—'), 'idVeiculo: "' + (origem.viagem || '—') + '"', !ehValido && campoAfetado === 'idVeiculo'));
+                    normList.appendChild(criarNormRow('Velocidade', 'velocidadeKmh: ' + (origem.velocidade != null ? origem.velocidade : '—'), 'velocidadeKmh: ' + (origem.velocidade != null ? origem.velocidade : 'null'), !ehValido && campoAfetado === 'velocidadeKmh'));
+                    normList.appendChild(criarNormRow('Coordenadas', 'lat / lon: ' + (origem.coords || '—'), 'latitude / longitude: ' + (origem.coords || '—'), !ehValido && (campoAfetado === 'latitude' || campoAfetado === 'longitude')));
+                } else {
+                    normList.appendChild(criarNormRow('Linha', (ehJson ? 'codigoLinha: ' : 'CSV col[1]: ') + lTxt, 'linhaId: "' + lTxt + '"', !ehValido && campoAfetado === 'linhaId'));
+                    normList.appendChild(criarNormRow('Viagem', (ehJson ? 'codigoViagem: ' : 'CSV col[2]: ') + (origem.viagem || '—'), 'viagemId: "' + (origem.viagem || '—') + '"', !ehValido && campoAfetado === 'viagemId'));
+                    normList.appendChild(criarNormRow('Horário', (ehJson ? 'partida / chegada: ' : 'CSV col[4..5]: ') + (origem.horario || '—'), 'horaPartida / horaChegada: ' + (origem.horario || '—'), !ehValido && (campoAfetado === 'horaPartida' || campoAfetado === 'horaChegada')));
+                    normList.appendChild(criarNormRow('Coordenadas', (ehJson ? 'lat / lon: ' : 'CSV col[6..7]: ') + (origem.coords || '—'), 'latitude / longitude: ' + (origem.coords || '—'), !ehValido && (campoAfetado === 'latitude' || campoAfetado === 'longitude')));
+                    if (origem.paragem) {
+                        normList.appendChild(criarNormRow('Paragem', (ehJson ? 'codigoParagem: ' : 'CSV col[3]: ') + origem.paragem, 'paragemId: "' + origem.paragem + '"', !ehValido && campoAfetado === 'paragemId'));
+                    }
+                }
+            }
+            var codeCanon = document.getElementById('modalCodeCanonico');
+            if (codeCanon) codeCanon.textContent = item.payloadCanonico || '';
 
-            // --- MODO CÓDIGO TÉCNICO ---
-            if (compFormatoEntrada) { compFormatoEntrada.className = formatoBadgeClass; compFormatoEntrada.textContent = formato; }
-            if (compStripEntrada) compStripEntrada.textContent = 'Origem: ' + autoridade + ' · Payload original recebido em P1';
+            // ABA 3: Validação (P2)
+            var cardSin = document.getElementById('modalCardSintatica');
+            var pillSin = document.getElementById('modalPillSintatica');
+            var descSin = document.getElementById('modalDescSintatica');
+            var errSin = document.getElementById('modalErrSintatica');
 
-            atualizarFiltroPill(pillF1, 'F1 Normalização', f1, true);
-            atualizarFiltroPill(pillF2, 'F2 Sintática', f2, f1);
-            atualizarFiltroPill(pillF3, 'F3 Semântica', f3, f2);
-
-            if (compFormatoNap) { compFormatoNap.className = napBadgeClass; compFormatoNap.textContent = napBadgeText; }
-            if (compStripSaida) {
-                compStripSaida.textContent = estadoNap === 'CONFIRMADO'
-                    ? 'Destino: NAP (IMT) · Entrega confirmada'
-                    : (estadoNap === 'RETIDO'
-                        ? 'Quality Gate: bloqueado antes do NAP'
-                        : 'Destino: NAP (IMT) · Pronto para exportação');
+            if (f2) {
+                cardSin.className = 'val-card vc-pass';
+                pillSin.textContent = '✓ Passou';
+                descSin.textContent = 'Todos os campos obrigatórios estão preenchidos e os formatos (horas HH:MM:SS e coordenadas numéricas) são válidos.';
+                errSin.style.display = 'none';
+            } else if (f1) {
+                cardSin.className = 'val-card vc-fail';
+                pillSin.textContent = '✕ Falhou';
+                descSin.textContent = motivoClaro;
+                renderErrMeta(errSin, item.codigoRegra, campoAfetado, motivoTec);
+            } else {
+                cardSin.className = 'val-card vc-skip';
+                pillSin.textContent = '— Não executada';
+                descSin.textContent = 'Etapa não executada porque o registo falhou antes da validação sintática.';
+                errSin.style.display = 'none';
             }
 
-            if (codeBruto) codeBruto.textContent = item.payloadBruto || '';
-            if (codeCanonico) codeCanonico.textContent = item.payloadCanonico || '';
+            var cardSem = document.getElementById('modalCardSemantica');
+            var pillSem = document.getElementById('modalPillSemantica');
+            var descSem = document.getElementById('modalDescSemantica');
+            var errSem = document.getElementById('modalErrSemantica');
+
+            if (f3) {
+                cardSem.className = 'val-card vc-pass';
+                pillSem.textContent = '✓ Passou';
+                descSem.textContent = 'Horários coerentes (chegada posterior à partida), coordenadas dentro dos limites do Minho/Portugal e valores operacionais plausíveis.';
+                errSem.style.display = 'none';
+            } else if (f2) {
+                cardSem.className = 'val-card vc-fail';
+                pillSem.textContent = '✕ Falhou';
+                descSem.textContent = motivoClaro;
+                renderErrMeta(errSem, item.codigoRegra, campoAfetado, motivoTec);
+            } else {
+                cardSem.className = 'val-card vc-skip';
+                pillSem.textContent = '— Não executada';
+                descSem.textContent = 'Etapa não executada porque o registo foi retido numa fase anterior.';
+                errSem.style.display = 'none';
+            }
+
+            // ABA 4: Saída NAP (P3)
+            var napOk = document.getElementById('modalNapOk');
+            var napBlocked = document.getElementById('modalNapBlocked');
+            var napDrawer = document.getElementById('modalNapCodeDrawer');
+            var napSummary = document.getElementById('modalNapCodeSummary');
+            var codeNap = document.getElementById('modalCodeNap');
+
+            if (ehValido) {
+                if (napOk) napOk.style.display = '';
+                if (napBlocked) napBlocked.style.display = 'none';
+                var normaTxt = item.formatoNap === 'SIRI' ? 'SIRI 2.0-min' : 'NeTEx 1.0-min';
+                var estadoTxt = item.estadoExportacaoNap === 'CONFIRMADO' ? 'Confirmado no NAP' : 'Pronto / em agregação';
+                document.getElementById('modalNapNorma').textContent = normaTxt;
+                document.getElementById('modalNapEstado').textContent = estadoTxt;
+                if (napSummary) napSummary.textContent = 'Ver XML ' + normaTxt;
+                if (napDrawer) napDrawer.style.display = '';
+            } else {
+                if (napOk) napOk.style.display = 'none';
+                if (napBlocked) napBlocked.style.display = '';
+                document.getElementById('modalNapRegra').textContent = item.codigoRegra || '—';
+                if (napDrawer) napDrawer.style.display = 'none';
+            }
             if (codeNap) codeNap.textContent = item.payloadNap || '';
 
-            if (scrollToComparator && comparadorEl) {
-                comparadorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            // Reset <details> closed & start on Phase 1
+            modal.querySelectorAll('details.code-drawer').forEach(function (d) { d.open = false; });
+            setTabPhase(0);
+            modal.classList.add('open');
+            document.body.classList.add('modal-open');
         }
 
+        function fecharModal() {
+            if (!modal) return;
+            modal.classList.remove('open');
+            document.body.classList.remove('modal-open');
+        }
+
+        if (btnFechar) btnFechar.addEventListener('click', fecharModal);
+        if (modal) {
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) fecharModal();
+            });
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+                fecharModal();
+            }
+        });
+
+        modalTabBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var ph = parseInt(btn.getAttribute('data-phase'), 10);
+                if (!isNaN(ph)) setTabPhase(ph);
+            });
+        });
+        if (btnFaseAnt) btnFaseAnt.addEventListener('click', function () { setTabPhase(currentPhase - 1); });
+        if (btnFaseProx) btnFaseProx.addEventListener('click', function () { setTabPhase(currentPhase + 1); });
+
+        // Table pagination & filters
         function obterFiltradas() {
             return allRows.filter(function (tr) {
                 var est = tr.getAttribute('data-estado');
@@ -1744,7 +1875,7 @@
             });
         }
 
-        function renderPage(selectFirst) {
+        function renderPage() {
             var filtered = obterFiltradas();
             var total = filtered.length;
             var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -1767,30 +1898,19 @@
             if (numEl) numEl.textContent = currentPage + ' / ' + totalPages;
             if (prevBtn) prevBtn.disabled = currentPage <= 1;
             if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
-
-            if (selectFirst && filtered.length > start) {
-                var firstIdx = parseInt(filtered[start].getAttribute('data-index'), 10);
-                if (!isNaN(firstIdx)) {
-                    selecionarPorIndice(firstIdx, false);
-                }
-            }
         }
 
         allRows.forEach(function (tr) {
             tr.addEventListener('click', function () {
                 var idx = parseInt(tr.getAttribute('data-index'), 10);
-                if (!isNaN(idx)) {
-                    selecionarPorIndice(idx, true);
-                }
+                if (!isNaN(idx)) abrirModal(idx);
             });
             var btn = tr.querySelector('.btn-inspect');
             if (btn) {
                 btn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     var idx = parseInt(btn.getAttribute('data-index'), 10);
-                    if (!isNaN(idx)) {
-                        selecionarPorIndice(idx, true);
-                    }
+                    if (!isNaN(idx)) abrirModal(idx);
                 });
             }
         });
@@ -1802,25 +1922,20 @@
                 chip.classList.add('active');
                 currentFilter = chip.getAttribute('data-filter');
                 currentPage = 1;
-                renderPage(true);
+                renderPage();
             });
         });
 
         if (prevBtn) prevBtn.addEventListener('click', function () {
-            if (currentPage > 1) { currentPage--; renderPage(false); }
+            if (currentPage > 1) { currentPage--; renderPage(); }
         });
         if (nextBtn) nextBtn.addEventListener('click', function () {
             currentPage++;
-            renderPage(false);
+            renderPage();
         });
 
         if (allRows.length > 0) {
-            renderPage(false);
-            var selectedRow = document.querySelector('#tabelaTransformacao tr.rec-row.selected') || allRows[0];
-            var initIdx = parseInt(selectedRow.getAttribute('data-index'), 10);
-            if (!isNaN(initIdx)) {
-                selecionarPorIndice(initIdx, false);
-            }
+            renderPage();
         }
     })();
 </script>
