@@ -390,7 +390,13 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
+        }
+        .comparator-head-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         .comparator-head h2 {
             margin: 0;
@@ -406,6 +412,40 @@
             font-size: 0.78rem;
             color: #64748B;
         }
+        .btn-code-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0B4F5C;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+        .btn-code-toggle:hover {
+            border-color: #078CA9;
+            color: #078CA9;
+            background: #F8FAFC;
+        }
+        .btn-code-toggle.active {
+            background: #0B4F5C;
+            border-color: #0B4F5C;
+            color: #FFFFFF;
+        }
+        .btn-code-toggle .code-glyph {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
         .comparator-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -413,6 +453,217 @@
             padding: 16px 20px;
             background: #FAFCFD;
         }
+        .comparator-grid.is-hidden {
+            display: none;
+        }
+
+        /* Visual (Human) Mode Cards */
+        .visual-body {
+            padding: 14px 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .kv-list {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .kv-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 0.82rem;
+        }
+        .kv-row:first-child { padding-top: 2px; }
+        .kv-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+        .kv-key {
+            color: #64748B;
+            font-weight: 600;
+            font-size: 0.77rem;
+            white-space: nowrap;
+        }
+        .kv-val {
+            color: #0F172A;
+            font-weight: 600;
+            text-align: right;
+            word-break: break-word;
+        }
+        .kv-val.mono-val {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.79rem;
+            color: #0B4F5C;
+        }
+        .kv-val.missing-val {
+            color: #DC2626;
+            font-style: italic;
+        }
+
+        .v-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            flex: 1;
+        }
+        .v-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+        }
+        .v-step.step-ok {
+            background: #F4FBFD;
+            border-color: #CCEBF3;
+        }
+        .v-step.step-fail {
+            background: #FEF2F2;
+            border-color: #FECACA;
+        }
+        .v-step.step-skip {
+            background: #F8FAFC;
+            border-color: #E2E8F0;
+            opacity: 0.75;
+        }
+        .v-step-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .step-ok .v-step-icon {
+            background: #078CA9;
+            color: #FFFFFF;
+        }
+        .step-fail .v-step-icon {
+            background: #DC2626;
+            color: #FFFFFF;
+        }
+        .step-skip .v-step-icon {
+            background: #CBD5E1;
+            color: #475569;
+        }
+        .v-step-content {
+            min-width: 0;
+            flex: 1;
+        }
+        .v-step-title {
+            font-size: 0.81rem;
+            font-weight: 700;
+            color: #0B4F5C;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .step-fail .v-step-title { color: #991B1B; }
+        .v-step-desc {
+            margin-top: 3px;
+            font-size: 0.77rem;
+            color: #475569;
+            line-height: 1.4;
+        }
+        .step-fail .v-step-desc { color: #991B1B; }
+        .v-step-tech {
+            margin-top: 5px;
+            padding: 4px 7px;
+            border-radius: 6px;
+            background: rgba(220, 38, 38, 0.08);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.71rem;
+            color: #B91C1C;
+            word-break: break-word;
+        }
+
+        /* Outcome Box in Column 3 */
+        .outcome-box {
+            flex: 1;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .outcome-valid {
+            background: #F0FAFC;
+            border: 1px solid #A5E8F7;
+            border-left: 4px solid #078CA9;
+        }
+        .outcome-rejected {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-left: 4px solid #DC2626;
+        }
+        .outcome-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+        }
+        .outcome-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .outcome-valid .outcome-icon {
+            background: #078CA9;
+            color: #FFFFFF;
+        }
+        .outcome-rejected .outcome-icon {
+            background: #DC2626;
+            color: #FFFFFF;
+        }
+        .outcome-icon svg { width: 17px; height: 17px; }
+        .outcome-title {
+            margin: 0;
+            font-size: 0.94rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .outcome-valid .outcome-title { color: #0B4F5C; }
+        .outcome-rejected .outcome-title { color: #991B1B; }
+        .outcome-text {
+            margin: 5px 0 0;
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+        .outcome-valid .outcome-text { color: #334155; }
+        .outcome-rejected .outcome-text { color: #7F1D1D; }
+        .outcome-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            font-size: 0.79rem;
+        }
+        .outcome-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .outcome-meta-label { color: #64748B; font-weight: 600; }
+        .outcome-meta-val { color: #0B4F5C; font-weight: 700; }
+        .outcome-rejected .outcome-meta-val { color: #991B1B; }
         .comp-col {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
@@ -885,25 +1136,197 @@
                      th:text="${demoMensagem}">Resultado da ingestão</div>
             </section>
 
-            <!-- 3. Comparador 3 colunas ("Antes -> Durante -> Depois") -->
+            <!-- 3. Comparador 3 colunas ("Antes -> Durante -> Depois"): Modo Visual por defeito + Toggle Código Técnico -->
             <section class="comparator-card" id="comparador-section" aria-label="Comparador visual de transformação">
                 <div class="comparator-head">
-                    <h2>Antes → Durante → Depois</h2>
-                    <div class="comparator-meta" th:if="${selecionado != null}">
-                        <span class="badge b-neutral" id="compAutoridade" th:text="${selecionado.autoridadeId}">AT-BRAGA</span>
-                        <span class="badge"
-                              id="compEstado"
-                              th:classappend="${selecionado.estado == 'VALIDO' ? 'b-ok' : 'b-err'}"
-                              th:text="${selecionado.estado == 'VALIDO' ? 'VÁLIDO' : 'REJEITADO'}">VÁLIDO</span>
-                        <span class="mono" id="compLote" th:text="${selecionado.idLote}">Lote</span>
+                    <div class="comparator-head-left">
+                        <h2>Antes → Durante → Depois</h2>
+                        <div class="comparator-meta" th:if="${selecionado != null}">
+                            <span class="badge b-neutral" id="compAutoridade" th:text="${selecionado.autoridadeId}">AT-BRAGA</span>
+                            <span class="badge"
+                                  id="compEstado"
+                                  th:classappend="${selecionado.estado == 'VALIDO' ? 'b-ok' : 'b-err'}"
+                                  th:text="${selecionado.estado == 'VALIDO' ? 'VÁLIDO' : 'REJEITADO'}">VÁLIDO</span>
+                            <span class="mono" id="compLote" th:text="${selecionado.idLote}">Lote</span>
+                        </div>
                     </div>
+                    <button type="button"
+                            class="btn-code-toggle"
+                            id="btnToggleCodigo"
+                            aria-pressed="false"
+                            th:if="${selecionado != null}">
+                        <span class="code-glyph">&lt;/&gt;</span>
+                        <span id="labelToggleCodigo">Ver código técnico</span>
+                    </button>
                 </div>
 
                 <p class="empty-state" th:if="${selecionado == null}">
                     Ainda não existem registos processados. Utilize o botão acima para ingerir amostras reais do MAP.
                 </p>
 
-                <div class="comparator-grid" th:if="${selecionado != null}">
+                <!-- MODO VISUAL (por defeito) -->
+                <div class="comparator-grid" id="modoVisualGrid" th:if="${selecionado != null}">
+                    <!-- Coluna 1: Entrada (Origem) -->
+                    <div class="comp-col">
+                        <div class="comp-col-head">
+                            <h3 class="comp-col-title">1. Entrada (Origem)</h3>
+                            <span class="badge"
+                                  id="visFormatoBadge"
+                                  th:classappend="${selecionado.formatoEntrada == 'JSON' ? 'b-json' : (selecionado.formatoEntrada == 'SIMULADOR' ? 'b-sim' : 'b-csv')}"
+                                  th:text="${selecionado.formatoEntrada}">CSV</span>
+                        </div>
+                        <div class="visual-body">
+                            <dl class="kv-list">
+                                <div class="kv-row">
+                                    <dt class="kv-key">Formato</dt>
+                                    <dd class="kv-val" id="visFormato" th:text="${selecionado.formatoEntrada}">CSV</dd>
+                                </div>
+                                <div class="kv-row">
+                                    <dt class="kv-key">Autoridade</dt>
+                                    <dd class="kv-val" id="visAutoridade" th:text="${selecionado.autoridadeId}">AT-BRAGA</dd>
+                                </div>
+                                <div class="kv-row">
+                                    <dt class="kv-key">Linha</dt>
+                                    <dd class="kv-val mono-val" id="visLinha" th:text="${selecionado.linhaId != null ? selecionado.linhaId : '—'}">—</dd>
+                                </div>
+                                <div class="kv-row">
+                                    <dt class="kv-key">Viagem / Veículo</dt>
+                                    <dd class="kv-val mono-val" id="visViagem">—</dd>
+                                </div>
+                                <div class="kv-row">
+                                    <dt class="kv-key">Horário</dt>
+                                    <dd class="kv-val mono-val" id="visHorario">—</dd>
+                                </div>
+                                <div class="kv-row">
+                                    <dt class="kv-key">Coordenadas</dt>
+                                    <dd class="kv-val mono-val" id="visCoords">—</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 2: Validação & Uniformização (P2) -->
+                    <div class="comp-col">
+                        <div class="comp-col-head">
+                            <h3 class="comp-col-title">2. Validação &amp; Uniformização (P2)</h3>
+                            <span class="badge b-neutral">3 filtros</span>
+                        </div>
+                        <div class="visual-body">
+                            <div class="v-steps">
+                                <div class="v-step step-ok" id="vStep1">
+                                    <span class="v-step-icon" id="vStep1Icon">✓</span>
+                                    <div class="v-step-content">
+                                        <div class="v-step-title">
+                                            <span>Normalização</span>
+                                            <span class="badge b-err" id="vStep1Rule" style="display:none;"></span>
+                                        </div>
+                                        <div class="v-step-desc" id="vStep1Desc">Formato de origem uniformizado para o Modelo Canónico Comum.</div>
+                                        <div class="v-step-tech" id="vStep1Tech" style="display:none;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="v-step step-ok" id="vStep2">
+                                    <span class="v-step-icon" id="vStep2Icon">✓</span>
+                                    <div class="v-step-content">
+                                        <div class="v-step-title">
+                                            <span>Validação Sintática</span>
+                                            <span class="badge b-err" id="vStep2Rule" style="display:none;"></span>
+                                        </div>
+                                        <div class="v-step-desc" id="vStep2Desc">Campos obrigatórios e formatos corretos.</div>
+                                        <div class="v-step-tech" id="vStep2Tech" style="display:none;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="v-step step-ok" id="vStep3">
+                                    <span class="v-step-icon" id="vStep3Icon">✓</span>
+                                    <div class="v-step-content">
+                                        <div class="v-step-title">
+                                            <span>Validação Semântica</span>
+                                            <span class="badge b-err" id="vStep3Rule" style="display:none;"></span>
+                                        </div>
+                                        <div class="v-step-desc" id="vStep3Desc">Horários coerentes e coordenadas dentro do Minho.</div>
+                                        <div class="v-step-tech" id="vStep3Tech" style="display:none;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 3: Decisão & Saída (P3 — NAP) -->
+                    <div class="comp-col">
+                        <div class="comp-col-head">
+                            <h3 class="comp-col-title">3. Decisão &amp; Saída (P3 — NAP)</h3>
+                            <span class="badge"
+                                  id="visFormatoNap"
+                                  th:classappend="${selecionado.formatoNap == 'RETIDO' ? 'b-err' : 'b-nap'}"
+                                  th:text="${selecionado.formatoNap == 'NETEX' ? 'NeTEx 1.0-min' : (selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO')}">NeTEx 1.0-min</span>
+                        </div>
+                        <div class="visual-body">
+                            <!-- Card Aprovado -->
+                            <div class="outcome-box outcome-valid" id="visOutcomeValid"
+                                 th:style="${selecionado.estado == 'VALIDO' ? '' : 'display:none;'}">
+                                <div class="outcome-head">
+                                    <span class="outcome-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                            <polyline points="9 12 11 14 15 10"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="outcome-title">Aprovado para o NAP</h4>
+                                        <p class="outcome-text">O registo cumpriu todas as regras de qualidade e foi convertido para a norma europeia de mobilidade.</p>
+                                    </div>
+                                </div>
+                                <div class="outcome-meta">
+                                    <div class="outcome-meta-row">
+                                        <span class="outcome-meta-label">Formato europeu</span>
+                                        <span class="outcome-meta-val" id="visNapNorma"
+                                              th:text="${selecionado.formatoNap == 'SIRI' ? 'SIRI 2.0-min (Tempo Real)' : 'NeTEx 1.0-min (Estático)'}">NeTEx 1.0-min</span>
+                                    </div>
+                                    <div class="outcome-meta-row">
+                                        <span class="outcome-meta-label">Estado de envio</span>
+                                        <span class="outcome-meta-val" id="visNapEstado"
+                                              th:text="${selecionado.estadoExportacaoNap == 'CONFIRMADO' ? 'Confirmado no NAP' : 'Pronto / em agregação'}">Confirmado no NAP</span>
+                                    </div>
+                                    <div class="outcome-meta-row">
+                                        <span class="outcome-meta-label">Destino</span>
+                                        <span class="outcome-meta-val">NAP / IMT</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Bloqueado pelo Quality Gate -->
+                            <div class="outcome-box outcome-rejected" id="visOutcomeRejected"
+                                 th:style="${selecionado.estado == 'VALIDO' ? 'display:none;' : ''}">
+                                <div class="outcome-head">
+                                    <span class="outcome-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="9"/>
+                                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="outcome-title">Bloqueado pelo Quality Gate (Zero Fugas)</h4>
+                                        <p class="outcome-text">Este registo não foi enviado para o NAP e ficou retido no Painel de Qualidade para correção na origem.</p>
+                                    </div>
+                                </div>
+                                <div class="outcome-meta">
+                                    <div class="outcome-meta-row">
+                                        <span class="outcome-meta-label">Regra violada</span>
+                                        <span class="outcome-meta-val" id="visRejRegra" th:text="${selecionado.codigoRegra != null ? selecionado.codigoRegra : '—'}">—</span>
+                                    </div>
+                                    <div class="outcome-meta-row">
+                                        <span class="outcome-meta-label">Exportação NAP</span>
+                                        <span class="outcome-meta-val">Bloqueada (0 fugas)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODO CÓDIGO TÉCNICO (oculto por defeito) -->
+                <div class="comparator-grid is-hidden" id="modoCodigoGrid" th:if="${selecionado != null}">
                     <!-- Coluna 1: Entrada -->
                     <div class="comp-col">
                         <div class="comp-col-head">
@@ -1071,6 +1494,24 @@
         }
 
         var comparadorEl = document.getElementById('comparador-section');
+        var btnToggleCodigo = document.getElementById('btnToggleCodigo');
+        var labelToggleCodigo = document.getElementById('labelToggleCodigo');
+        var modoVisualGrid = document.getElementById('modoVisualGrid');
+        var modoCodigoGrid = document.getElementById('modoCodigoGrid');
+
+        if (btnToggleCodigo && modoVisualGrid && modoCodigoGrid) {
+            btnToggleCodigo.addEventListener('click', function () {
+                var mostrarCodigo = modoCodigoGrid.classList.contains('is-hidden');
+                modoCodigoGrid.classList.toggle('is-hidden', !mostrarCodigo);
+                modoVisualGrid.classList.toggle('is-hidden', mostrarCodigo);
+                btnToggleCodigo.classList.toggle('active', mostrarCodigo);
+                btnToggleCodigo.setAttribute('aria-pressed', mostrarCodigo ? 'true' : 'false');
+                if (labelToggleCodigo) {
+                    labelToggleCodigo.textContent = mostrarCodigo ? 'Ver vista visual' : 'Ver código técnico';
+                }
+            });
+        }
+
         var allRows = Array.prototype.slice.call(document.querySelectorAll('#tabelaTransformacao tr.rec-row'));
         var compAut = document.getElementById('compAutoridade');
         var compEstado = document.getElementById('compEstado');
@@ -1086,12 +1527,130 @@
         var codeCanonico = document.getElementById('codeCanonico');
         var codeNap = document.getElementById('codeNap');
 
+        // Visual Mode Elements
+        var visFormatoBadge = document.getElementById('visFormatoBadge');
+        var visFormato = document.getElementById('visFormato');
+        var visAutoridade = document.getElementById('visAutoridade');
+        var visLinha = document.getElementById('visLinha');
+        var visViagem = document.getElementById('visViagem');
+        var visHorario = document.getElementById('visHorario');
+        var visCoords = document.getElementById('visCoords');
+        var visFormatoNap = document.getElementById('visFormatoNap');
+        var visOutcomeValid = document.getElementById('visOutcomeValid');
+        var visOutcomeRejected = document.getElementById('visOutcomeRejected');
+        var visNapNorma = document.getElementById('visNapNorma');
+        var visNapEstado = document.getElementById('visNapEstado');
+        var visRejRegra = document.getElementById('visRejRegra');
+
         var badgeTotal = document.getElementById('badgeTotalVisivel');
         var pager = document.getElementById('pagerTransformacao');
         var infoEl = pager ? pager.querySelector('.pager-info') : null;
         var numEl = pager ? pager.querySelector('.pager-num') : null;
         var prevBtn = pager ? pager.querySelector('.pager-prev') : null;
         var nextBtn = pager ? pager.querySelector('.pager-next') : null;
+
+        function safeJsonParse(str) {
+            if (!str) return null;
+            try { return JSON.parse(str); } catch (e) { return null; }
+        }
+
+        function extrairCamposOrigem(item) {
+            var canon = safeJsonParse(item.payloadCanonico);
+            var brutoJson = safeJsonParse(item.payloadBruto);
+            var info = {
+                linha: null,
+                viagem: null,
+                horario: null,
+                coords: null
+            };
+
+            if (item.estado === 'VALIDO' && canon) {
+                info.linha = canon.linhaId || item.linhaId;
+                if (canon.idVeiculo) {
+                    info.viagem = canon.idVeiculo + (canon.velocidadeKmh != null ? (' (' + canon.velocidadeKmh + ' km/h)') : '');
+                } else {
+                    info.viagem = canon.viagemId || '—';
+                }
+                if (canon.horaPartida || canon.horaChegada) {
+                    info.horario = (canon.horaPartida || '—') + ' → ' + (canon.horaChegada || '—');
+                } else if (canon.timestampEvento) {
+                    info.horario = String(canon.timestampEvento).substring(0, 19).replace('T', ' ');
+                }
+                if (canon.latitude != null && canon.longitude != null) {
+                    info.coords = canon.latitude + ', ' + canon.longitude;
+                }
+                return info;
+            }
+
+            if (brutoJson && typeof brutoJson === 'object' && !Array.isArray(brutoJson)) {
+                info.linha = brutoJson.codigoLinha || brutoJson.linhaId || '';
+                info.viagem = brutoJson.codigoViagem || brutoJson.viagemId || brutoJson.idVeiculo || '—';
+                var p = brutoJson.partida || brutoJson.horaPartida;
+                var c = brutoJson.chegada || brutoJson.horaChegada;
+                if (p || c) {
+                    info.horario = (p || '—') + ' → ' + (c || '—');
+                } else if (brutoJson.timestampEvento) {
+                    info.horario = String(brutoJson.timestampEvento).substring(0, 19).replace('T', ' ');
+                }
+                var lat = brutoJson.lat != null ? brutoJson.lat : brutoJson.latitude;
+                var lon = brutoJson.lon != null ? brutoJson.lon : brutoJson.longitude;
+                if (lat != null || lon != null) {
+                    info.coords = (lat != null ? lat : '—') + ', ' + (lon != null ? lon : '—');
+                }
+                return info;
+            }
+
+            if (item.payloadBruto && item.payloadBruto.indexOf(',') !== -1) {
+                var linhas = item.payloadBruto.trim().split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
+                var dadosLinha = linhas[linhas.length - 1];
+                if (dadosLinha && dadosLinha.toLowerCase().indexOf('autoridadeid') === -1) {
+                    var cols = dadosLinha.split(',');
+                    if (cols.length >= 8) {
+                        info.linha = (cols[1] || '').trim();
+                        info.viagem = (cols[2] || '').trim() || '—';
+                        info.horario = ((cols[4] || '').trim() || '—') + ' → ' + ((cols[5] || '').trim() || '—');
+                        info.coords = ((cols[6] || '').trim() || '—') + ', ' + ((cols[7] || '').trim() || '—');
+                    }
+                }
+            }
+            return info;
+        }
+
+        function setKv(el, valor, fallbackMissing) {
+            if (!el) return;
+            var vazio = valor === null || valor === undefined || String(valor).trim() === '';
+            el.classList.toggle('missing-val', vazio && Boolean(fallbackMissing));
+            el.textContent = vazio ? (fallbackMissing ? 'Em falta' : '—') : String(valor);
+        }
+
+        function atualizarPassoVisual(num, status, desc, regra, detalheTec) {
+            var box = document.getElementById('vStep' + num);
+            var icon = document.getElementById('vStep' + num + 'Icon');
+            var descEl = document.getElementById('vStep' + num + 'Desc');
+            var ruleEl = document.getElementById('vStep' + num + 'Rule');
+            var techEl = document.getElementById('vStep' + num + 'Tech');
+            if (!box) return;
+
+            box.className = 'v-step ' + (status === 'ok' ? 'step-ok' : (status === 'fail' ? 'step-fail' : 'step-skip'));
+            if (icon) icon.textContent = status === 'ok' ? '✓' : (status === 'fail' ? '✕' : '—');
+            if (descEl) descEl.textContent = desc;
+            if (ruleEl) {
+                if (status === 'fail' && regra) {
+                    ruleEl.textContent = regra;
+                    ruleEl.style.display = '';
+                } else {
+                    ruleEl.style.display = 'none';
+                }
+            }
+            if (techEl) {
+                if (status === 'fail' && detalheTec) {
+                    techEl.textContent = detalheTec;
+                    techEl.style.display = '';
+                } else {
+                    techEl.style.display = 'none';
+                }
+            }
+        }
 
         function atualizarFiltroPill(el, label, ok, anteriorOk) {
             if (!el) return;
@@ -1117,29 +1676,86 @@
             var f3 = Boolean(item.filtro3SemanticaOk);
             var formatoNap = item.formatoNap || '';
             var estadoNap = item.estadoExportacaoNap || '';
+            var formatoBadgeClass = 'badge ' + (formato === 'JSON' ? 'b-json' : (formato === 'SIMULADOR' ? 'b-sim' : 'b-csv'));
+            var napBadgeClass = 'badge ' + (formatoNap === 'RETIDO' ? 'b-err' : 'b-nap');
+            var napBadgeText = formatoNap === 'NETEX' ? 'NeTEx 1.0-min' : (formatoNap === 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO');
 
+            // Header badges
             if (compAut) compAut.textContent = autoridade;
             if (compEstado) {
                 compEstado.className = 'badge ' + (estado === 'VALIDO' ? 'b-ok' : 'b-err');
                 compEstado.textContent = estado === 'VALIDO' ? 'VÁLIDO' : 'REJEITADO';
             }
             if (compLote) compLote.textContent = lote;
-            if (compFormatoEntrada) {
-                compFormatoEntrada.className = 'badge ' + (formato === 'JSON' ? 'b-json' : (formato === 'SIMULADOR' ? 'b-sim' : 'b-csv'));
-                compFormatoEntrada.textContent = formato;
+
+            // --- MODO VISUAL (Humano) ---
+            var origem = extrairCamposOrigem(item);
+            var diag = estado !== 'VALIDO' ? safeJsonParse(item.payloadCanonico) : null;
+            var campoAfetado = diag && diag.campoAfetado ? diag.campoAfetado : null;
+            var motivoClaro = item.motivoNaoTecnico || (diag && diag.motivoNaoTecnico) || 'Regra de qualidade violada.';
+            var motivoTec = diag && diag.motivoTecnico ? diag.motivoTecnico : '';
+            var detalheFalha = (campoAfetado && campoAfetado !== '—' ? ('Campo: ' + campoAfetado + (motivoTec ? ' · ' : '')) : '') + motivoTec;
+
+            if (visFormatoBadge) { visFormatoBadge.className = formatoBadgeClass; visFormatoBadge.textContent = formato; }
+            if (visFormato) {
+                var fluxoTxt = item.tipoFluxo === 'TEMPO_REAL' ? 'Tempo Real' : 'Estático';
+                visFormato.textContent = formato + ' (' + fluxoTxt + ')';
             }
-            if (compStripEntrada) {
-                compStripEntrada.textContent = 'Origem: ' + autoridade + ' · Payload original recebido em P1';
+            if (visAutoridade) visAutoridade.textContent = autoridade;
+            setKv(visLinha, origem.linha, item.estado !== 'VALIDO' && campoAfetado === 'linhaId');
+            setKv(visViagem, origem.viagem, false);
+            setKv(visHorario, origem.horario, false);
+            setKv(visCoords, origem.coords, false);
+
+            // Coluna 2: 3 blocos empilhados
+            if (f1) {
+                atualizarPassoVisual(1, 'ok', 'Formato ' + formato + ' uniformizado para o Modelo Canónico Comum.', null, null);
+            } else {
+                atualizarPassoVisual(1, 'fail', motivoClaro, item.codigoRegra, detalheFalha);
             }
+
+            if (f2) {
+                atualizarPassoVisual(2, 'ok', 'Campos obrigatórios e formatos (HH:MM:SS, coordenadas) corretos.', null, null);
+            } else if (f1) {
+                atualizarPassoVisual(2, 'fail', motivoClaro, item.codigoRegra, detalheFalha);
+            } else {
+                atualizarPassoVisual(2, 'skip', 'Não executado porque a normalização falhou.', null, null);
+            }
+
+            if (f3) {
+                atualizarPassoVisual(3, 'ok', 'Horários coerentes e coordenadas dentro dos limites do Minho.', null, null);
+            } else if (f2) {
+                atualizarPassoVisual(3, 'fail', motivoClaro, item.codigoRegra, detalheFalha);
+            } else {
+                atualizarPassoVisual(3, 'skip', 'Não executado devido a falha numa etapa anterior.', null, null);
+            }
+
+            // Coluna 3: Decisão & Saída
+            if (visFormatoNap) { visFormatoNap.className = napBadgeClass; visFormatoNap.textContent = napBadgeText; }
+            if (visOutcomeValid && visOutcomeRejected) {
+                var ehValido = estado === 'VALIDO';
+                visOutcomeValid.style.display = ehValido ? '' : 'none';
+                visOutcomeRejected.style.display = ehValido ? 'none' : '';
+            }
+            if (visNapNorma) {
+                visNapNorma.textContent = formatoNap === 'SIRI' ? 'SIRI 2.0-min (Tempo Real)' : 'NeTEx 1.0-min (Estático)';
+            }
+            if (visNapEstado) {
+                visNapEstado.textContent = estadoNap === 'CONFIRMADO' ? 'Confirmado no NAP' : 'Pronto / em agregação';
+            }
+            if (visRejRegra) {
+                visRejRegra.textContent = item.codigoRegra || '—';
+            }
+
+            // --- MODO CÓDIGO TÉCNICO ---
+            if (compFormatoEntrada) { compFormatoEntrada.className = formatoBadgeClass; compFormatoEntrada.textContent = formato; }
+            if (compStripEntrada) compStripEntrada.textContent = 'Origem: ' + autoridade + ' · Payload original recebido em P1';
 
             atualizarFiltroPill(pillF1, 'F1 Normalização', f1, true);
             atualizarFiltroPill(pillF2, 'F2 Sintática', f2, f1);
             atualizarFiltroPill(pillF3, 'F3 Semântica', f3, f2);
 
-            if (compFormatoNap) {
-                compFormatoNap.className = 'badge ' + (formatoNap === 'RETIDO' ? 'b-err' : 'b-nap');
-                compFormatoNap.textContent = formatoNap === 'NETEX' ? 'NeTEx 1.0-min' : (formatoNap === 'SIRI' ? 'SIRI 2.0-min' : 'RETIDO');
-            }
+            if (compFormatoNap) { compFormatoNap.className = napBadgeClass; compFormatoNap.textContent = napBadgeText; }
             if (compStripSaida) {
                 compStripSaida.textContent = estadoNap === 'CONFIRMADO'
                     ? 'Destino: NAP (IMT) · Entrega confirmada'
@@ -1241,6 +1857,11 @@
 
         if (allRows.length > 0) {
             renderPage(false);
+            var selectedRow = document.querySelector('#tabelaTransformacao tr.rec-row.selected') || allRows[0];
+            var initIdx = parseInt(selectedRow.getAttribute('data-index'), 10);
+            if (!isNaN(initIdx)) {
+                selecionarPorIndice(initIdx, false);
+            }
         }
     })();
 </script>
