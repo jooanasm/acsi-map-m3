@@ -224,12 +224,6 @@ public class TransformacaoService {
     }
 
     public PipelineMetricas obterMetricasPipeline(String autoridadeFiltro) {
-        long lotesP1 = queryLong(
-                autoridadeFiltro == null
-                        ? "SELECT COUNT(*) FROM lotes_rececao"
-                        : "SELECT COUNT(*) FROM lotes_rececao WHERE UPPER(autoridade_id) = UPPER(?)",
-                autoridadeFiltro
-        );
         long validosP2 = queryLong(
                 autoridadeFiltro == null
                         ? "SELECT COUNT(*) FROM registos_validos WHERE estado_validacao = 'VALIDO'"
@@ -251,8 +245,38 @@ public class TransformacaoService {
         long normalizadosP2 = validosP2 + rejeitadosValidacaoP2;
         long retidosAntesNormalizacao = Math.max(0L, rejeitadosP2 - rejeitadosValidacaoP2);
 
+        // Lotes distintos realmente presentes nos registos processados (garante sempre lotes <= registos)
+        long lotesP1;
+        if (autoridadeFiltro == null) {
+            lotesP1 = queryLong(
+                    """
+                    SELECT COUNT(DISTINCT id_lote) FROM (
+                        SELECT id_lote FROM registos_validos WHERE estado_validacao = 'VALIDO'
+                        UNION
+                        SELECT id_lote FROM registos_rejeitados
+                    ) lotes
+                    """,
+                    null
+            );
+        } else {
+            String aut = autoridadeFiltro.trim();
+            Long res = jdbcTemplate.queryForObject(
+                    """
+                    SELECT COUNT(DISTINCT id_lote) FROM (
+                        SELECT id_lote FROM registos_validos WHERE estado_validacao = 'VALIDO' AND UPPER(autoridade_id) = UPPER(?)
+                        UNION
+                        SELECT id_lote FROM registos_rejeitados WHERE UPPER(autoridade_id) = UPPER(?)
+                    ) lotes
+                    """,
+                    Long.class,
+                    aut, aut
+            );
+            lotesP1 = res != null ? res : 0L;
+        }
+
         long exportadosP3;
-        long conjuntosConfirmadosP3;
+        long conjuntosNetexP3;
+        long conjuntosSiriP3;
         if (autoridadeFiltro == null) {
             exportadosP3 = queryLong(
                     """
@@ -265,8 +289,12 @@ public class TransformacaoService {
                     """,
                     null
             );
-            conjuntosConfirmadosP3 = queryLong(
-                    "SELECT COUNT(*) FROM conjuntos_exportacao WHERE estado_envio = 'CONFIRMADO'",
+            conjuntosNetexP3 = queryLong(
+                    "SELECT COUNT(*) FROM conjuntos_exportacao WHERE estado_envio = 'CONFIRMADO' AND UPPER(formato) = 'NETEX'",
+                    null
+            );
+            conjuntosSiriP3 = queryLong(
+                    "SELECT COUNT(*) FROM conjuntos_exportacao WHERE estado_envio = 'CONFIRMADO' AND UPPER(formato) = 'SIRI'",
                     null
             );
         } else {
@@ -282,13 +310,27 @@ public class TransformacaoService {
                     """,
                     autoridadeFiltro
             );
-            conjuntosConfirmadosP3 = queryLong(
+            conjuntosNetexP3 = queryLong(
                     """
                     SELECT COUNT(DISTINCT c.conjunto_id)
                     FROM conjuntos_exportacao c
                     JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
                     JOIN registos_validos v ON v.id_registo = elem.id_reg
                     WHERE c.estado_envio = 'CONFIRMADO'
+                      AND UPPER(c.formato) = 'NETEX'
+                      AND v.estado_validacao = 'VALIDO'
+                      AND UPPER(v.autoridade_id) = UPPER(?)
+                    """,
+                    autoridadeFiltro
+            );
+            conjuntosSiriP3 = queryLong(
+                    """
+                    SELECT COUNT(DISTINCT c.conjunto_id)
+                    FROM conjuntos_exportacao c
+                    JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
+                    JOIN registos_validos v ON v.id_registo = elem.id_reg
+                    WHERE c.estado_envio = 'CONFIRMADO'
+                      AND UPPER(c.formato) = 'SIRI'
                       AND v.estado_validacao = 'VALIDO'
                       AND UPPER(v.autoridade_id) = UPPER(?)
                     """,
@@ -297,9 +339,11 @@ public class TransformacaoService {
         }
 
         exportadosP3 = Math.min(exportadosP3, validosP2);
+        long conjuntosConfirmadosP3 = conjuntosNetexP3 + conjuntosSiriP3;
 
         // Total processado reconciliado: Válidos + Rejeitados == Normalizados + Retidos na receção/normalização
         long totalProcessadosP1 = validosP2 + rejeitadosP2;
+        lotesP1 = Math.min(lotesP1, totalProcessadosP1);
         return new PipelineMetricas(
                 totalProcessadosP1,
                 lotesP1,
@@ -309,7 +353,9 @@ public class TransformacaoService {
                 rejeitadosValidacaoP2,
                 rejeitadosP2,
                 exportadosP3,
-                conjuntosConfirmadosP3
+                conjuntosConfirmadosP3,
+                conjuntosNetexP3,
+                conjuntosSiriP3
         );
     }
 

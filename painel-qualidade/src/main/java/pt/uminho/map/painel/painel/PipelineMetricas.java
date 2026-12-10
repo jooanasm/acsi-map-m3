@@ -9,5 +9,7 @@ public record PipelineMetricas(
         long rejeitadosValidacaoP2,
         long totalRejeitadosP2,
         long totalExportadosP3,
-        long conjuntosConfirmadosP3
+        long conjuntosConfirmadosP3,
+        long conjuntosNetexP3,
+        long conjuntosSiriP3
 ) {}

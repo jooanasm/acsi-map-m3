@@ -16,10 +16,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        .app-shell {
-            display: flex;
-            min-height: 100vh;
-        }
+        .app-shell { display: flex; min-height: 100vh; }
 
         /* Dark Petrol Sidebar (#0B4F5C) */
         .sidebar {
@@ -49,7 +46,7 @@
             justify-content: center;
             width: 36px;
             height: 36px;
-            border-radius: 10px;
+            border-radius: 8px;
             background: #C5DF16;
             color: #0B4F5C;
             font-size: 0.8rem;
@@ -84,6 +81,7 @@
             color: rgba(203, 213, 225, 0.65);
             padding: 4px 12px 8px;
         }
+        .nav-section-label.nav-gap { margin-top: 12px; }
         .nav-link {
             display: flex;
             align-items: center;
@@ -184,19 +182,16 @@
             min-width: 0;
             padding: 28px 32px 40px;
         }
-        .container {
-            max-width: 1240px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1240px; margin: 0 auto; }
         .view-section { display: none; }
         .view-section.active { display: block; }
 
         .page-header {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
             flex-wrap: wrap;
         }
         .page-header h1 {
@@ -212,12 +207,46 @@
             font-size: 0.85rem;
             color: #475569;
         }
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
         .update-stamp {
             font-size: 0.78rem;
             font-weight: 500;
             color: #475569;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
+        }
+        .update-rel { color: #64748B; }
+
+        /* Segmented Scope Toggle */
+        .scope-toggle {
+            display: inline-flex;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+        .scope-link, .scope-btn {
+            border: 0;
+            background: transparent;
+            color: #475569;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.77rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+        .scope-link:hover, .scope-btn:hover { color: #0B4F5C; background: #F8FAFC; }
+        .scope-link.active, .scope-btn.active {
+            background: #0B4F5C;
+            color: #FFFFFF;
         }
 
         /* Row 1: 4 KPI Cards */
@@ -258,7 +287,6 @@
         }
         .kpi-icon svg { width: 16px; height: 16px; }
         .kpi-icon-err { color: #DC2626; }
-
         .kpi-value {
             font-size: 1.82rem;
             font-weight: 700;
@@ -268,6 +296,12 @@
             line-height: 1.1;
         }
         .kpi-value-err { color: #DC2626; }
+        .kpi-meta {
+            margin-top: 6px;
+            font-size: 0.75rem;
+            color: #475569;
+            font-variant-numeric: tabular-nums;
+        }
 
         .progress-track {
             margin-top: 8px;
@@ -283,10 +317,10 @@
             border-radius: 999px;
         }
 
-        /* Row 2: 2-Column Executive Charts Grid */
+        /* Row 2: ISO 19157 Scorecard + Top Motivos */
         .dash-charts {
             display: grid;
-            grid-template-columns: 1fr 1.4fr;
+            grid-template-columns: 1.05fr 1.35fr;
             gap: 20px;
             margin-bottom: 20px;
         }
@@ -304,7 +338,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
         }
         .dash-card-head h2 {
@@ -313,6 +347,15 @@
             font-weight: 700;
             color: #0B4F5C;
             letter-spacing: -0.01em;
+        }
+        .iso-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #475569;
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            padding: 2px 8px;
         }
         .dash-link {
             color: #078CA9;
@@ -324,103 +367,72 @@
         }
         .dash-link:hover { color: #0B4F5C; }
 
-        /* Donut Chart Layout */
-        .donut-wrap {
+        /* ISO 19157 Scorecard Bars */
+        .iso-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
             flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-        }
-        .donut-box {
-            position: relative;
-            width: 164px;
-            height: 164px;
-            display: flex;
-            align-items: center;
             justify-content: center;
         }
-        .donut-svg {
-            width: 164px;
-            height: 164px;
-            display: block;
-        }
-        .donut-center {
-            position: absolute;
-            inset: 0;
+        .iso-row { display: flex; flex-direction: column; gap: 5px; }
+        .iso-meta {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            pointer-events: none;
-        }
-        .donut-pct {
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: #0B4F5C;
-            letter-spacing: -0.03em;
-            font-variant-numeric: tabular-nums;
-            line-height: 1.1;
-        }
-        .donut-caption {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: #475569;
-            margin-top: 2px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .donut-legend {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            padding-top: 12px;
-            border-top: 1px solid #F1F5F9;
-        }
-        .legend-item {
-            display: flex;
-            align-items: center;
+            align-items: baseline;
             justify-content: space-between;
-            gap: 8px;
-            padding: 8px 10px;
-            border-radius: 6px;
-            background: #F8FAFC;
-            font-size: 0.8rem;
+            gap: 10px;
         }
-        .legend-left {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            color: #334155;
+        .iso-name {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #0F172A;
+        }
+        .iso-rules {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.71rem;
+            color: #475569;
+            margin-left: 6px;
             font-weight: 500;
         }
-        .legend-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 999px;
-            flex-shrink: 0;
-        }
-        .dot-ok { background: #078CA9; }
-        .dot-err { background: #DC2626; }
-        .dot-sem { background: #DC2626; }
-        .dot-sin { background: #D97706; }
-        .dot-rec { background: #64748B; }
-        .legend-val {
+        .iso-score {
+            font-size: 0.82rem;
             font-weight: 700;
-            color: #0B4F5C;
             font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
-        .donut-total {
-            font-size: 0.79rem;
+        .score-ok { color: #15803D; }
+        .score-warn { color: #B45309; }
+        .score-crit { color: #DC2626; }
+        .iso-fails {
+            font-size: 0.73rem;
+            font-weight: 500;
             color: #475569;
-            font-variant-numeric: tabular-nums;
+            margin-left: 5px;
         }
-        .donut-total strong { color: #0B4F5C; }
+        .iso-track {
+            width: 100%;
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .iso-fill { height: 100%; border-radius: 999px; }
+        .fill-ok { background: #15803D; }
+        .fill-warn { background: #B45309; }
+        .fill-crit { background: #DC2626; }
+        .iso-footer {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #F1F5F9;
+            font-size: 0.76rem;
+            color: #475569;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-        /* Horizontal Motivos Bars (Always Visible) */
+        /* Horizontal Motivos Bars */
         .motivos-legend {
             display: flex;
             align-items: center;
@@ -431,11 +443,11 @@
             color: #475569;
             font-weight: 500;
         }
-        .motivos-legend-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
+        .motivos-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+        .legend-dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+        .dot-sem { background: #DC2626; }
+        .dot-sin { background: #D97706; }
+        .dot-rec { background: #475569; }
         .motivos-list {
             display: flex;
             flex-direction: column;
@@ -443,12 +455,7 @@
             flex: 1;
             justify-content: center;
         }
-        .bar-item {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            min-width: 0;
-        }
+        .bar-item { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
         .bar-meta {
             display: flex;
             justify-content: space-between;
@@ -480,15 +487,15 @@
         .all-clear {
             margin: auto 0;
             padding: 18px;
-            border-radius: 10px;
-            background: #F0FAFC;
-            border: 1px solid #CCEBF3;
-            color: #0B4F5C;
+            border-radius: 8px;
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: #15803D;
             font-size: 0.86rem;
             text-align: center;
         }
 
-        /* Row 3: Per-Authority Coverage Card */
+        /* Cards & Tables */
         .card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
@@ -505,47 +512,22 @@
             border-bottom: 1px solid #E2E8F0;
             flex-wrap: wrap;
         }
-        .card-head-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .card-head-right {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .card-head h2 {
-            margin: 0;
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: #0B4F5C;
-        }
-        .scope-toggle {
+        .card-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .card-head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .card-head h2 { margin: 0; font-size: 0.98rem; font-weight: 700; color: #0B4F5C; }
+        .count-pill {
             display: inline-flex;
-            border: 1px solid #CBD5E1;
-            border-radius: 6px;
-            overflow: hidden;
-            background: #F8FAFC;
+            align-items: center;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: #0B4F5C;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
         }
-        .scope-btn {
-            border: 0;
-            background: transparent;
-            color: #475569;
-            padding: 5px 11px;
-            font-family: inherit;
-            font-size: 0.76rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.14s ease, color 0.14s ease;
-        }
-        .scope-btn:hover { color: #0B4F5C; }
-        .scope-btn.active {
-            background: #0B4F5C;
-            color: #FFFFFF;
-        }
+        .count-pill-err { background: #FEF2F2; color: #DC2626; }
+
         .group-row td {
             background: #F8FAFC;
             color: #475569;
@@ -559,6 +541,7 @@
         }
         .group-row td:first-child { padding-left: 22px; }
         tbody tr.group-row:hover { background: #F8FAFC; }
+
         .table-note {
             margin: 0;
             padding: 11px 22px;
@@ -567,28 +550,8 @@
             font-size: 0.77rem;
             color: #475569;
         }
-        .count-pill {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px 10px;
-            border-radius: 999px;
-            background: #E6F8FC;
-            color: #0B4F5C;
-            font-size: 0.75rem;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-        }
-        .count-pill-err {
-            background: #FEF2F2;
-            color: #DC2626;
-        }
 
-        .mini-rate {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 170px;
-        }
+        .mini-rate { display: flex; align-items: center; gap: 10px; min-width: 155px; }
         .mini-track {
             flex: 1;
             height: 7px;
@@ -596,11 +559,7 @@
             border-radius: 999px;
             overflow: hidden;
         }
-        .mini-fill {
-            height: 100%;
-            background: #078CA9;
-            border-radius: 999px;
-        }
+        .mini-fill { height: 100%; border-radius: 999px; }
         .mini-pct {
             font-size: 0.8rem;
             font-weight: 700;
@@ -610,7 +569,7 @@
             text-align: right;
         }
 
-        /* Compact Horizontal Filter Bar (only on Rejeitados / Aceites views) */
+        /* Filter Bar */
         .filters-bar {
             padding: 16px 22px;
             border-bottom: 1px solid #E2E8F0;
@@ -643,7 +602,7 @@
             height: 36px;
             padding: 0 10px;
             border: 1px solid #CBD5E1;
-            border-radius: 8px;
+            border-radius: 6px;
             font-family: inherit;
             font-size: 0.83rem;
             color: #0F172A;
@@ -662,16 +621,11 @@
             border-color: #078CA9;
             box-shadow: 0 0 0 3px rgba(7, 140, 169, 0.14);
         }
-        .filter-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            height: 36px;
-        }
+        .filter-actions { display: flex; align-items: center; gap: 8px; height: 36px; }
         .btn-primary {
             height: 36px;
             padding: 0 16px;
-            border-radius: 8px;
+            border-radius: 6px;
             border: 1px solid #078CA9;
             background: #078CA9;
             color: #FFFFFF;
@@ -685,10 +639,7 @@
             white-space: nowrap;
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
-        .btn-primary:hover {
-            background: #0B4F5C;
-            border-color: #0B4F5C;
-        }
+        .btn-primary:hover { background: #0B4F5C; border-color: #0B4F5C; }
         .link-clear {
             color: #475569;
             text-decoration: none;
@@ -698,21 +649,16 @@
             border-radius: 6px;
             white-space: nowrap;
         }
-        .link-clear:hover {
-            color: #0B4F5C;
-            background: #F1F5F9;
-        }
+        .link-clear:hover { color: #0B4F5C; background: #F1F5F9; }
 
         .table-panel { display: none; }
         .table-panel.active { display: block; }
+        .rej-subview { display: none; }
+        .rej-subview.active { display: block; }
 
         /* Tables */
         .table-wrap { overflow-x: auto; }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
         th {
             text-align: left;
             padding: 10px 14px;
@@ -725,6 +671,10 @@
             letter-spacing: 0.05em;
             white-space: nowrap;
         }
+        th.sortable { cursor: pointer; user-select: none; }
+        th.sortable:hover { color: #0B4F5C; }
+        .sort-ind { margin-left: 4px; font-size: 0.68rem; color: #94A3B8; }
+        th.sort-asc .sort-ind, th.sort-desc .sort-ind { color: #078CA9; }
         th:first-child, td:first-child { padding-left: 22px; }
         th:last-child, td:last-child { padding-right: 22px; }
         td {
@@ -742,17 +692,8 @@
             color: #475569;
             white-space: nowrap;
         }
-        .authority-cell {
-            font-weight: 600;
-            color: #0B4F5C;
-            white-space: nowrap;
-        }
-        .entity-name {
-            display: block;
-            font-weight: 600;
-            color: #0B4F5C;
-            line-height: 1.3;
-        }
+        .authority-cell { font-weight: 600; color: #0B4F5C; white-space: nowrap; }
+        .entity-name { display: block; font-weight: 600; color: #0B4F5C; line-height: 1.3; }
         .entity-code {
             display: block;
             margin-top: 2px;
@@ -760,23 +701,16 @@
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.73rem;
         }
-        .flux-text {
-            font-size: 0.83rem;
-            color: #334155;
-            white-space: nowrap;
-        }
-        .num-ok { font-weight: 700; color: #078CA9; font-variant-numeric: tabular-nums; }
+        .flux-text { font-size: 0.83rem; color: #334155; white-space: nowrap; }
+        .num-ok { font-weight: 700; color: #0B4F5C; font-variant-numeric: tabular-nums; }
         .num-err { font-weight: 700; color: #DC2626; font-variant-numeric: tabular-nums; }
         .num-muted { font-weight: 600; color: #475569; font-variant-numeric: tabular-nums; }
         .reason-cell { color: #334155; min-width: 220px; }
-        .sub-meta {
-            display: block;
-            margin-top: 3px;
-            font-size: 0.73rem;
-            color: #475569;
-        }
+        .sub-meta { display: block; margin-top: 3px; font-size: 0.73rem; color: #475569; }
+        .occ-num { font-weight: 700; color: #0B4F5C; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+        .row-actions { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 
-        /* Badges */
+        /* Paleta única de pílulas (estado / regra) */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -788,10 +722,11 @@
             white-space: nowrap;
             line-height: 1.45;
         }
+        .badge-ok { background: #DCFCE7; border-color: #BBF7D0; color: #15803D; }
         .badge-sem { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
-        .badge-sin { background: #FFFBEB; border-color: #FDE68A; color: #B45309; }
+        .badge-sin { background: #FEF3C7; border-color: #FDE68A; color: #B45309; }
         .badge-rec { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
-        .badge-other { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
+        .badge-other { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
 
         .btn-outline {
             display: inline-flex;
@@ -809,11 +744,7 @@
             transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
         }
         .btn-outline svg { width: 14px; height: 14px; }
-        .btn-outline:hover {
-            border-color: #078CA9;
-            color: #078CA9;
-            background: #F8FAFC;
-        }
+        .btn-outline:hover { border-color: #078CA9; color: #078CA9; background: #F8FAFC; }
 
         /* Pagination Footer */
         .pager {
@@ -831,7 +762,7 @@
         .pager-controls { display: flex; align-items: center; gap: 8px; }
         .btn-page {
             padding: 5px 12px;
-            border-radius: 7px;
+            border-radius: 6px;
             border: 1px solid #CBD5E1;
             background: #FFFFFF;
             color: #0B4F5C;
@@ -850,13 +781,7 @@
             min-width: 72px;
             text-align: center;
         }
-
-        .empty-state {
-            padding: 24px 22px;
-            margin: 0;
-            color: #475569;
-            font-size: 0.86rem;
-        }
+        .empty-state { padding: 24px 22px; margin: 0; color: #475569; font-size: 0.86rem; }
 
         @media (max-width: 1180px) {
             .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -881,18 +806,19 @@
             .user-card { margin-bottom: 0; }
             .btn-logout { width: auto; }
             .main-content { margin-left: 0; padding: 20px 16px 36px; }
-            .filters-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .header-right { align-items: flex-start; }
+            .filters-form, .filters-form.filters-aceites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 560px) {
             .kpis { grid-template-columns: 1fr; }
-            .filters-form { grid-template-columns: 1fr; }
+            .filters-form, .filters-form.filters-aceites { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body th:attr="data-initial-view=${vistaAtiva}">
 <div class="app-shell">
     <aside class="sidebar">
-        <a th:href="@{/painel(vista='resumo')}" class="sidebar-brand">
+        <a th:href="@{/painel}" class="sidebar-brand">
             <span class="brand-mark">MAP</span>
             <span class="brand-text">
                 <span class="brand-title">MAP</span>
@@ -902,9 +828,8 @@
 
         <nav class="sidebar-nav" aria-label="Navegação principal">
             <span class="nav-section-label">Monitorização</span>
-            <a href="#resumo"
+            <a th:href="@{/painel}"
                class="nav-link"
-               data-view="resumo"
                th:classappend="${vistaAtiva == 'resumo' ? 'active' : ''}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="3" width="7" height="7" rx="1.5"/>
@@ -924,9 +849,8 @@
                 </svg>
                 <span>Transformação &amp; Pipeline</span>
             </a>
-            <a href="#rejeitados"
+            <a th:href="@{/painel/rejeitados}"
                class="nav-link"
-               data-view="rejeitados"
                th:classappend="${vistaAtiva == 'rejeitados' ? 'active' : ''}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="9"/>
@@ -935,15 +859,25 @@
                 </svg>
                 <span>Registos Rejeitados</span>
             </a>
-            <a href="#aceites"
+            <a th:href="@{/painel/aceites}"
                class="nav-link"
-               data-view="aceites"
                th:classappend="${vistaAtiva == 'aceites' ? 'active' : ''}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
                     <polyline points="22 4 12 14.01 9 11.01"/>
                 </svg>
                 <span>Registos Aceites</span>
+            </a>
+
+            <span class="nav-section-label nav-gap">Governação</span>
+            <a th:href="@{/painel/auditoria}" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="13" y2="17"/>
+                </svg>
+                <span>Auditoria</span>
             </a>
         </nav>
 
@@ -983,14 +917,26 @@
                 <header class="page-header">
                     <div>
                         <h1>Resumo de Qualidade</h1>
-                        <p>Indicadores de conformidade dos registos submetidos e exportados para o NAP</p>
+                        <p th:text="${ambitoAtivo == 'reais' ? 'Indicadores das entidades reais do MAP (sem distorção de simulador ou testes)' : 'Indicadores consolidados de todas as fontes (inclui simulador e testes)'}">Indicadores de qualidade</p>
                     </div>
-                    <span class="update-stamp"
-                          th:title="${'Última atualização: ' + dataHoraAtualizacao}"
-                          th:text="${'Dados atualizados às ' + horaAtualizacao}">Dados atualizados às 00:00</span>
+                    <div class="header-right">
+                        <span class="update-stamp">
+                            <span th:text="${'Última ingestão: ' + ultimaIngestaoUtc}">Última ingestão: —</span>
+                            <span class="update-rel" th:if="${tempoRelativo != null and !#strings.isEmpty(tempoRelativo)}"
+                                  th:text="${' · ' + tempoRelativo}"> · há 5 min</span>
+                        </span>
+                        <div class="scope-toggle" role="group" aria-label="Âmbito dos indicadores" th:if="${isGlobal}">
+                            <a th:href="@{/painel(ambito='reais')}"
+                               class="scope-link"
+                               th:classappend="${ambitoAtivo == 'reais' ? 'active' : ''}">Entidades Reais do MAP</a>
+                            <a th:href="@{/painel(ambito='todos')}"
+                               class="scope-link"
+                               th:classappend="${ambitoAtivo == 'todos' ? 'active' : ''}">Todos (inclui Simulação/Testes)</a>
+                        </div>
+                    </div>
                 </header>
 
-                <!-- Linha 1: 4 Cartões KPI -->
+                <!-- Linha 1: 4 Cartões KPI (sem duplicação Aceites/Exportados) -->
                 <section class="kpis" aria-label="Indicadores de qualidade">
                     <div class="kpi-card">
                         <div class="kpi-top">
@@ -1001,7 +947,10 @@
                                 </svg>
                             </span>
                         </div>
-                        <div class="kpi-value" th:text="${resumo.totalAceites}">0</div>
+                        <div>
+                            <div class="kpi-value" th:text="${resumo.totalAceites}">0</div>
+                            <div class="kpi-meta" th:text="${resumo.totalExportadosNAP + ' confirmados no NAP'}">0 confirmados no NAP</div>
+                        </div>
                     </div>
 
                     <div class="kpi-card">
@@ -1015,12 +964,15 @@
                                 </svg>
                             </span>
                         </div>
-                        <div class="kpi-value kpi-value-err" th:text="${resumo.totalRejeitados}">0</div>
+                        <div>
+                            <div class="kpi-value kpi-value-err" th:text="${resumo.totalRejeitados}">0</div>
+                            <div class="kpi-meta">Retidos na barreira de qualidade</div>
+                        </div>
                     </div>
 
                     <div class="kpi-card">
                         <div class="kpi-top">
-                            <span class="kpi-label">Taxa de Validade</span>
+                            <span class="kpi-label" th:text="${ambitoAtivo == 'reais' ? 'Taxa de Validade (MAP Real)' : 'Taxa de Validade (Global)'}">Taxa de Validade</span>
                             <span class="kpi-icon" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -1035,75 +987,114 @@
                                 <div class="progress-fill"
                                      th:style="${'width: ' + (resumo.taxaValidade > 100 ? 100 : (resumo.taxaValidade < 0 ? 0 : resumo.taxaValidade)) + '%'}"></div>
                             </div>
+                            <div class="kpi-meta" th:if="${isGlobal}"
+                                 th:text="${ambitoAtivo == 'reais' ? ('Global (c/ simulador): ' + resumoGlobal.taxaValidade + '%') : ('Entidades reais MAP: ' + resumoReais.taxaValidade + '%')}">Global: 100%</div>
                         </div>
                     </div>
 
                     <div class="kpi-card">
                         <div class="kpi-top">
-                            <span class="kpi-label">Exportados para o NAP</span>
+                            <span class="kpi-label">Conjuntos NAP Gerados</span>
                             <span class="kpi-icon" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                    <polyline points="17 8 12 3 7 8"/>
-                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
                                 </svg>
                             </span>
                         </div>
-                        <div class="kpi-value" th:text="${resumo.totalExportadosNAP}">0</div>
+                        <div>
+                            <div class="kpi-value" th:text="${conjuntosNap.totalConjuntos}">0</div>
+                            <div class="kpi-meta"
+                                 th:text="${conjuntosNap.totalNetex + ' NeTEx · ' + conjuntosNap.totalSiri + ' SIRI · ' + conjuntosNap.pendentesRetry + ' pendentes'}">0 NeTEx · 0 SIRI</div>
+                        </div>
                     </div>
                 </section>
 
-                <!-- Linha 2: Grelha de 2 colunas (Donut + Principais Motivos de Rejeição) -->
-                <section class="dash-charts" aria-label="Gráficos de qualidade">
-                    <!-- Cartão Esquerdo: Donut SVG -->
-                    <div class="dash-card"
-                         th:with="totalProc=${resumo.totalAceites + resumo.totalRejeitados},
-                                  taxaClamped=${resumo.taxaValidade > 100 ? 100 : (resumo.taxaValidade < 0 ? 0 : resumo.taxaValidade)}">
+                <!-- Linha 2: Scorecard ISO 19157 + Principais Motivos de Rejeição -->
+                <section class="dash-charts" aria-label="Scorecard ISO 19157 e motivos de rejeição">
+                    <!-- Cartão Esquerdo: Scorecard de Qualidade de Dados (ISO 19157) -->
+                    <div class="dash-card">
                         <div class="dash-card-head">
-                            <h2>Visão Geral da Qualidade</h2>
+                            <h2>Scorecard de Qualidade de Dados</h2>
+                            <span class="iso-tag">ISO 19157</span>
                         </div>
-                        <div class="donut-wrap">
-                            <div class="donut-box">
-                                <svg class="donut-svg" viewBox="0 0 160 160" role="img"
-                                     th:attr="aria-label=${'Taxa de validade: ' + resumo.taxaValidade + '%'}">
-                                    <!-- Fundo / fatia rejeitados -->
-                                    <circle cx="80" cy="80" r="58" fill="none" stroke-width="15" pathLength="100"
-                                            th:attr="stroke=${resumo.totalRejeitados > 0 ? '#DC2626' : '#E2E8F0'}"/>
-                                    <!-- Fatia aceites (cor sólida semântica) -->
-                                    <circle cx="80" cy="80" r="58" fill="none" stroke="#078CA9"
-                                            stroke-width="15" pathLength="100"
-                                            transform="rotate(-90 80 80)"
-                                            th:if="${totalProc > 0 and taxaClamped > 0}"
-                                            th:attr="stroke-dasharray=${taxaClamped + ' ' + (100 - taxaClamped)}"/>
-                                </svg>
-                                <div class="donut-center">
-                                    <span class="donut-pct" th:text="${resumo.taxaValidade} + '%'">100%</span>
-                                    <span class="donut-caption">Validade</span>
+
+                        <div class="iso-list">
+                            <div class="iso-row">
+                                <div class="iso-meta">
+                                    <span class="iso-name">Completude <span class="iso-rules">VAL-SIN-001 · VAL-SIN-004</span></span>
+                                    <span class="iso-score"
+                                          th:classappend="${scorecard.completude >= 95 ? 'score-ok' : (scorecard.completude >= 85 ? 'score-warn' : 'score-crit')}">
+                                        <span th:text="${scorecard.completude + '%'}">100%</span>
+                                        <span class="iso-fails" th:text="${'(' + scorecard.falhasCompletude + ' falhas)'}">(0 falhas)</span>
+                                    </span>
+                                </div>
+                                <div class="iso-track">
+                                    <div class="iso-fill"
+                                         th:classappend="${scorecard.completude >= 95 ? 'fill-ok' : (scorecard.completude >= 85 ? 'fill-warn' : 'fill-crit')}"
+                                         th:style="${'width: ' + scorecard.completude + '%'}"></div>
                                 </div>
                             </div>
 
-                            <div class="donut-total">
-                                Total processado: <strong th:text="${totalProc}">0</strong> registo(s)
+                            <div class="iso-row">
+                                <div class="iso-meta">
+                                    <span class="iso-name">Conformidade de Formato <span class="iso-rules">VAL-SIN-003</span></span>
+                                    <span class="iso-score"
+                                          th:classappend="${scorecard.conformidadeFormato >= 95 ? 'score-ok' : (scorecard.conformidadeFormato >= 85 ? 'score-warn' : 'score-crit')}">
+                                        <span th:text="${scorecard.conformidadeFormato + '%'}">100%</span>
+                                        <span class="iso-fails" th:text="${'(' + scorecard.falhasFormato + ' falhas)'}">(0 falhas)</span>
+                                    </span>
+                                </div>
+                                <div class="iso-track">
+                                    <div class="iso-fill"
+                                         th:classappend="${scorecard.conformidadeFormato >= 95 ? 'fill-ok' : (scorecard.conformidadeFormato >= 85 ? 'fill-warn' : 'fill-crit')}"
+                                         th:style="${'width: ' + scorecard.conformidadeFormato + '%'}"></div>
+                                </div>
                             </div>
 
-                            <div class="donut-legend">
-                                <div class="legend-item">
-                                    <span class="legend-left"><span class="legend-dot dot-ok"></span>Aceites</span>
-                                    <span class="legend-val" th:text="${resumo.totalAceites}">0</span>
+                            <div class="iso-row">
+                                <div class="iso-meta">
+                                    <span class="iso-name">Consistência Lógica <span class="iso-rules">VAL-SEM-001</span></span>
+                                    <span class="iso-score"
+                                          th:classappend="${scorecard.consistenciaLogica >= 95 ? 'score-ok' : (scorecard.consistenciaLogica >= 85 ? 'score-warn' : 'score-crit')}">
+                                        <span th:text="${scorecard.consistenciaLogica + '%'}">100%</span>
+                                        <span class="iso-fails" th:text="${'(' + scorecard.falhasLogica + ' falhas)'}">(0 falhas)</span>
+                                    </span>
                                 </div>
-                                <div class="legend-item">
-                                    <span class="legend-left"><span class="legend-dot dot-err"></span>Rejeitados</span>
-                                    <span class="legend-val" th:text="${resumo.totalRejeitados}">0</span>
+                                <div class="iso-track">
+                                    <div class="iso-fill"
+                                         th:classappend="${scorecard.consistenciaLogica >= 95 ? 'fill-ok' : (scorecard.consistenciaLogica >= 85 ? 'fill-warn' : 'fill-crit')}"
+                                         th:style="${'width: ' + scorecard.consistenciaLogica + '%'}"></div>
                                 </div>
                             </div>
+
+                            <div class="iso-row">
+                                <div class="iso-meta">
+                                    <span class="iso-name">Exatidão Posicional <span class="iso-rules">VAL-SEM-002</span></span>
+                                    <span class="iso-score"
+                                          th:classappend="${scorecard.exatidaoPosicional >= 95 ? 'score-ok' : (scorecard.exatidaoPosicional >= 85 ? 'score-warn' : 'score-crit')}">
+                                        <span th:text="${scorecard.exatidaoPosicional + '%'}">100%</span>
+                                        <span class="iso-fails" th:text="${'(' + scorecard.falhasPosicional + ' falhas)'}">(0 falhas)</span>
+                                    </span>
+                                </div>
+                                <div class="iso-track">
+                                    <div class="iso-fill"
+                                         th:classappend="${scorecard.exatidaoPosicional >= 95 ? 'fill-ok' : (scorecard.exatidaoPosicional >= 85 ? 'fill-warn' : 'fill-crit')}"
+                                         th:style="${'width: ' + scorecard.exatidaoPosicional + '%'}"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="iso-footer">
+                            <span th:text="${'Base avaliada: ' + scorecard.totalAvaliados + ' registo(s)'}">Base avaliada: 0</span>
+                            <span>Meta de conformidade: &ge; 95%</span>
                         </div>
                     </div>
 
-                    <!-- Cartão Direito: Principais Motivos de Rejeição (sempre visível) -->
+                    <!-- Cartão Direito: Principais Motivos de Rejeição -->
                     <div class="dash-card">
                         <div class="dash-card-head">
                             <h2>Principais Motivos de Rejeição</h2>
-                            <a href="#rejeitados" class="dash-link" data-switch-view="rejeitados">Ver todos os rejeitados &rsaquo;</a>
+                            <a th:href="@{/painel/rejeitados}" class="dash-link">Ver todos os rejeitados &rsaquo;</a>
                         </div>
 
                         <div class="motivos-legend" th:if="${topMotivos != null and !#lists.isEmpty(topMotivos)}">
@@ -1126,32 +1117,37 @@
                                      th:attr="aria-label=${m.rotulo + ': ' + m.percentagem + '%'}">
                                     <rect x="0" y="0" width="100" height="8" rx="4" fill="#E2E8F0"/>
                                     <rect x="0" y="0" height="8" rx="4"
-                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#DC2626' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#D97706' : '#64748B')}"/>
+                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#DC2626' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#D97706' : '#475569')}"/>
                                 </svg>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Linha 3: Resumo por Entidade do MAP (Autoridades) -->
+                <!-- Linha 3: Resumo por Entidade do MAP (Semáforo + Ordenação) -->
                 <section class="card" aria-label="Resumo por Entidade do MAP">
                     <div class="card-head">
                         <div class="card-head-left">
                             <h2>Resumo por Entidade do MAP</h2>
                             <span class="count-pill"
                                   id="entidadesCountPill"
+                                  th:with="cntInit=${ambitoAtivo == 'reais' ? (resumoAutoridadesReais != null ? #lists.size(resumoAutoridadesReais) : 0) : (resumoAutoridades != null ? #lists.size(resumoAutoridades) : 0)}"
                                   th:attr="data-total-todos=${resumoAutoridades != null ? #lists.size(resumoAutoridades) : 0},data-total-reais=${resumoAutoridadesReais != null ? #lists.size(resumoAutoridadesReais) : 0}"
-                                  th:text="${resumoAutoridades != null ? (#lists.size(resumoAutoridades) + (#lists.size(resumoAutoridades) == 1 ? ' entidade' : ' entidades')) : '0 entidades'}">0 entidades</span>
+                                  th:text="${cntInit + (cntInit == 1 ? ' entidade' : ' entidades')}">0 entidades</span>
                         </div>
                         <div class="card-head-right">
                             <div class="scope-toggle"
                                  role="group"
-                                 aria-label="Filtrar entidades"
+                                 aria-label="Filtrar entidades na tabela"
                                  th:if="${resumoAutoridadesSimulacao != null and !#lists.isEmpty(resumoAutoridadesSimulacao)}">
-                                <button type="button" class="scope-btn active" data-ent-scope="todos">Todos</button>
-                                <button type="button" class="scope-btn" data-ent-scope="reais">Apenas Entidades Reais do MAP</button>
+                                <button type="button" class="scope-btn"
+                                        th:classappend="${ambitoAtivo == 'reais' ? 'active' : ''}"
+                                        data-ent-scope="reais">Apenas Entidades Reais</button>
+                                <button type="button" class="scope-btn"
+                                        th:classappend="${ambitoAtivo != 'reais' ? 'active' : ''}"
+                                        data-ent-scope="todos">Todos</button>
                             </div>
-                            <a href="#aceites" class="dash-link" data-switch-view="aceites">Explorar registos aceites &rsaquo;</a>
+                            <a th:href="@{/painel/aceites}" class="dash-link">Explorar registos aceites &rsaquo;</a>
                         </div>
                     </div>
 
@@ -1160,21 +1156,25 @@
                     </p>
 
                     <div class="table-wrap" th:if="${resumoAutoridades != null and !#lists.isEmpty(resumoAutoridades)}">
-                        <table>
+                        <table id="tabelaEntidades">
                             <thead>
                             <tr>
-                                <th>Entidade / Autoridade</th>
-                                <th>Aceites</th>
-                                <th>Rejeitados</th>
-                                <th>Total Processado</th>
-                                <th>Taxa de Validade</th>
+                                <th class="sortable" data-sort="nome" data-type="str">Entidade / Autoridade <span class="sort-ind">↕</span></th>
+                                <th class="sortable" data-sort="aceites" data-type="num">Aceites <span class="sort-ind">↕</span></th>
+                                <th class="sortable" data-sort="rejeitados" data-type="num">Rejeitados <span class="sort-ind">↕</span></th>
+                                <th class="sortable" data-sort="total" data-type="num">Total Processado <span class="sort-ind">↕</span></th>
+                                <th class="sortable sort-asc" data-sort="taxa" data-type="num">Taxa de Validade <span class="sort-ind">↑</span></th>
+                                <th>Estado</th>
                             </tr>
                             </thead>
-                            <tbody id="tbody-entidades">
+                            <tbody id="tbody-entidades-reais">
                             <tr class="group-row" th:if="${resumoAutoridadesReais != null and !#lists.isEmpty(resumoAutoridadesReais)}">
-                                <td colspan="5">Entidades Reais do MAP</td>
+                                <td colspan="6">Entidades Reais do MAP</td>
                             </tr>
-                            <tr th:each="ea : ${resumoAutoridadesReais}" data-ent-group="real">
+                            <tr th:each="ea : ${resumoAutoridadesReais}"
+                                class="ent-data-row"
+                                data-ent-group="real"
+                                th:attr="data-nome=${nomesEntidades != null and nomesEntidades.containsKey(ea.autoridadeId) ? nomesEntidades.get(ea.autoridadeId) : ea.autoridadeId},data-aceites=${ea.totalAceites},data-rejeitados=${ea.totalRejeitados},data-total=${ea.totalRegistos},data-taxa=${ea.taxaValidade}">
                                 <td>
                                     <span class="entity-name"
                                           th:text="${nomesEntidades != null and nomesEntidades.containsKey(ea.autoridadeId) ? nomesEntidades.get(ea.autoridadeId) : ea.autoridadeId}">Braga (TUB)</span>
@@ -1187,19 +1187,30 @@
                                     <div class="mini-rate">
                                         <div class="mini-track">
                                             <div class="mini-fill"
+                                                 th:classappend="${ea.taxaValidade >= 95 ? 'fill-ok' : (ea.taxaValidade >= 85 ? 'fill-warn' : 'fill-crit')}"
                                                  th:style="${'width: ' + (ea.taxaValidade > 100 ? 100 : (ea.taxaValidade < 0 ? 0 : ea.taxaValidade)) + '%'}"></div>
                                         </div>
                                         <span class="mini-pct" th:text="${ea.taxaValidade} + '%'">100%</span>
                                     </div>
                                 </td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${ea.taxaValidade >= 95 ? 'badge-ok' : (ea.taxaValidade >= 85 ? 'badge-sin' : 'badge-sem')}"
+                                          th:text="${ea.taxaValidade >= 95 ? 'Conforme' : (ea.taxaValidade >= 85 ? 'Atenção' : 'Crítico')}">Conforme</span>
+                                </td>
                             </tr>
+                            </tbody>
 
-                            <tr class="group-row"
-                                data-ent-group="simulacao"
-                                th:if="${resumoAutoridadesSimulacao != null and !#lists.isEmpty(resumoAutoridadesSimulacao)}">
-                                <td colspan="5">Simulação e Testes</td>
+                            <tbody id="tbody-entidades-sim"
+                                   th:style="${ambitoAtivo == 'reais' ? 'display:none;' : ''}"
+                                   th:if="${resumoAutoridadesSimulacao != null and !#lists.isEmpty(resumoAutoridadesSimulacao)}">
+                            <tr class="group-row" data-ent-group="simulacao">
+                                <td colspan="6">Simulação e Testes</td>
                             </tr>
-                            <tr th:each="ea : ${resumoAutoridadesSimulacao}" data-ent-group="simulacao">
+                            <tr th:each="ea : ${resumoAutoridadesSimulacao}"
+                                class="ent-data-row"
+                                data-ent-group="simulacao"
+                                th:attr="data-nome=${nomesEntidades != null and nomesEntidades.containsKey(ea.autoridadeId) ? nomesEntidades.get(ea.autoridadeId) : ea.autoridadeId},data-aceites=${ea.totalAceites},data-rejeitados=${ea.totalRejeitados},data-total=${ea.totalRegistos},data-taxa=${ea.taxaValidade}">
                                 <td>
                                     <span class="entity-name"
                                           th:text="${nomesEntidades != null and nomesEntidades.containsKey(ea.autoridadeId) ? nomesEntidades.get(ea.autoridadeId) : ea.autoridadeId}">Simulador</span>
@@ -1212,17 +1223,23 @@
                                     <div class="mini-rate">
                                         <div class="mini-track">
                                             <div class="mini-fill"
+                                                 th:classappend="${ea.taxaValidade >= 95 ? 'fill-ok' : (ea.taxaValidade >= 85 ? 'fill-warn' : 'fill-crit')}"
                                                  th:style="${'width: ' + (ea.taxaValidade > 100 ? 100 : (ea.taxaValidade < 0 ? 0 : ea.taxaValidade)) + '%'}"></div>
                                         </div>
                                         <span class="mini-pct" th:text="${ea.taxaValidade} + '%'">100%</span>
                                     </div>
+                                </td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${ea.taxaValidade >= 95 ? 'badge-ok' : (ea.taxaValidade >= 85 ? 'badge-sin' : 'badge-sem')}"
+                                          th:text="${ea.taxaValidade >= 95 ? 'Conforme' : (ea.taxaValidade >= 85 ? 'Atenção' : 'Crítico')}">Conforme</span>
                                 </td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
                     <p class="table-note" th:if="${resumoAutoridades != null and !#lists.isEmpty(resumoAutoridades)}">
-                        Os volumes diferem entre Braga (inclui histórico de carga e testes) e as amostras GTFS reais carregadas para as restantes entidades do Minho.
+                        Ordenado por defeito pela menor taxa de validade (clique nos cabeçalhos para reordenar). Os volumes diferem entre Braga (inclui histórico de carga/testes) e as amostras GTFS reais das restantes entidades.
                     </p>
                 </section>
             </div>
@@ -1247,7 +1264,7 @@
                     <!-- Barra de filtros coerente com a vista ativa -->
                     <div class="filters-bar">
                         <form method="get"
-                              th:action="@{/painel}"
+                              th:action="${vistaAtiva == 'aceites' ? '/painel/aceites' : '/painel/rejeitados'}"
                               class="filters-form"
                               th:classappend="${vistaAtiva == 'aceites' ? 'filters-aceites' : ''}"
                               id="filtersForm">
@@ -1290,16 +1307,16 @@
                             <div class="filter-actions">
                                 <button type="submit" class="btn-primary">Aplicar</button>
                                 <a id="linkLimparFiltros"
-                                   th:href="@{/painel(vista=${vistaAtiva != 'resumo' ? vistaAtiva : 'rejeitados'})}"
+                                   th:href="${vistaAtiva == 'aceites' ? '/painel/aceites' : '/painel/rejeitados'}"
                                    class="link-clear">Limpar</a>
                             </div>
                         </form>
                     </div>
 
-                    <!-- Tabela: Registos Rejeitados -->
+                    <!-- Tabela: Registos Rejeitados (Agrupada por Causa-Raiz + Lista Detalhada) -->
                     <div id="panel-rejeitados"
                          class="table-panel"
-                         th:with="totalRejReal=${#lists.isEmpty(rejeicoes) ? 0 : resumo.totalRejeitados}"
+                         th:with="totalRejReal=${#lists.isEmpty(rejeicoes) ? 0 : resumoGlobal.totalRejeitados}"
                          th:classappend="${vistaAtiva == 'rejeitados' ? 'active' : ''}">
                         <div class="card-head">
                             <div class="card-head-left">
@@ -1308,6 +1325,11 @@
                                       th:text="${totalRejReal + (totalRejReal == 1 ? ' registo' : ' registos')}">0 registos</span>
                             </div>
                             <div class="card-head-right">
+                                <div class="scope-toggle" role="group" aria-label="Modo de visualização de rejeições"
+                                     th:if="${!#lists.isEmpty(rejeicoes)}">
+                                    <button type="button" class="scope-btn active" data-rej-mode="agrupada">Vista Agrupada (Problemas)</button>
+                                    <button type="button" class="scope-btn" data-rej-mode="detalhada">Lista Detalhada</button>
+                                </div>
                                 <a th:href="@{/painel/rejeicoes/exportar(autoridade=${filtroAutoridade},motivo=${filtroMotivo},dataInicio=${filtroDataInicio},dataFim=${filtroDataFim})}"
                                    class="btn-outline"
                                    title="Descarregar lista filtrada de rejeições em CSV">
@@ -1323,7 +1345,55 @@
 
                         <p class="empty-state" th:if="${#lists.isEmpty(rejeicoes)}">Não existem rejeições para os filtros selecionados.</p>
 
-                        <div th:if="${!#lists.isEmpty(rejeicoes)}">
+                        <!-- Subvista A: Agrupada por Causa-Raiz (Autoridade, Regra, Campo) -->
+                        <div id="subview-agrupada" class="rej-subview active" th:if="${!#lists.isEmpty(rejeicoes)}">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                    <tr>
+                                        <th>Entidade</th>
+                                        <th>Regra / Fase</th>
+                                        <th>Campo Afetado</th>
+                                        <th>Ocorrências</th>
+                                        <th>Exemplo de Lote</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="g : ${rejeicoesAgrupadas}">
+                                        <td>
+                                            <span class="entity-name"
+                                                  th:text="${nomesEntidades != null and nomesEntidades.containsKey(g.autoridadeId) ? nomesEntidades.get(g.autoridadeId) : g.autoridadeId}">Braga (TUB)</span>
+                                            <span class="entity-code" th:text="${g.autoridadeId}">AT-BRAGA</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge"
+                                                  th:classappend="${g.codigoRegra != null and #strings.startsWith(g.codigoRegra, 'VAL-SEM-') ? 'badge-sem' : (g.codigoRegra != null and #strings.startsWith(g.codigoRegra, 'VAL-SIN-') ? 'badge-sin' : (g.codigoRegra != null and #strings.startsWith(g.codigoRegra, 'REC-') ? 'badge-rec' : 'badge-other'))}"
+                                                  th:text="${g.codigoRegra}">VAL-SEM-001</span>
+                                            <span class="sub-meta" th:text="${g.motivoNaoTecnico}">Motivo</span>
+                                        </td>
+                                        <td class="mono" th:text="${g.campoAfetado}">horaChegada</td>
+                                        <td class="occ-num" th:text="${g.ocorrencias}">1</td>
+                                        <td>
+                                            <span class="mono" th:title="${g.exemploLote}" th:text="${ui.idCurto(g.exemploLote)}">LOTE</span>
+                                            <span class="sub-meta" th:text="${ui.dataPt(g.ultimaOcorrencia)}">10/12/2026</span>
+                                        </td>
+                                        <td>
+                                            <div class="row-actions">
+                                                <a th:href="@{/painel/rejeitados(autoridade=${g.autoridadeId},motivo=${g.codigoRegra},modo='detalhada')}"
+                                                   class="btn-outline">Filtrar</a>
+                                                <a th:href="@{/painel/rejeicoes/exportar(autoridade=${g.autoridadeId},motivo=${g.codigoRegra})}"
+                                                   class="btn-outline">CSV</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Subvista B: Lista Detalhada -->
+                        <div id="subview-detalhada" class="rej-subview" th:if="${!#lists.isEmpty(rejeicoes)}">
                             <div class="table-wrap">
                                 <table>
                                     <thead>
@@ -1338,8 +1408,7 @@
                                     </thead>
                                     <tbody id="tbody-rejeitados">
                                     <tr th:each="r : ${rejeicoes}">
-                                        <td class="mono"
-                                            th:text="${#strings.length(r.dataHoraRejeicao) >= 19 ? #strings.replace(#strings.substring(r.dataHoraRejeicao, 0, 19), 'T', ' ') : r.dataHoraRejeicao}">2026-12-07 15:00:00</td>
+                                        <td class="mono" th:text="${ui.dataPt(r.dataHoraRejeicao)}">10/12/2026 00:00:00</td>
                                         <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
                                         <td>
                                             <span class="badge"
@@ -1376,7 +1445,7 @@
                     <!-- Tabela: Registos Aceites -->
                     <div id="panel-aceites"
                          class="table-panel"
-                         th:with="totalAceitesReal=${#lists.isEmpty(aceites) ? 0 : resumo.totalAceites}"
+                         th:with="totalAceitesReal=${#lists.isEmpty(aceites) ? 0 : resumoGlobal.totalAceites}"
                          th:classappend="${vistaAtiva == 'aceites' ? 'active' : ''}">
                         <div class="card-head">
                             <div class="card-head-left">
@@ -1404,8 +1473,7 @@
                                     </thead>
                                     <tbody id="tbody-aceites">
                                     <tr th:each="a : ${aceites}">
-                                        <td class="mono"
-                                            th:text="${#strings.length(a.timestampValidacao) >= 19 ? #strings.replace(#strings.substring(a.timestampValidacao, 0, 19), 'T', ' ') : a.timestampValidacao}">2026-12-07 15:00:00</td>
+                                        <td class="mono" th:text="${ui.dataPt(a.timestampValidacao)}">10/12/2026 00:00:00</td>
                                         <td class="authority-cell" th:text="${a.autoridadeId}">AT-BRAGA</td>
                                         <td class="flux-text"
                                             th:text="${a.tipoFluxo == 'TEMPO_REAL' ? 'Tempo real' : 'Estático'}">Estático</td>
@@ -1486,9 +1554,9 @@
         initPager('tbody-rejeitados', 'pager-rejeitados');
         initPager('tbody-aceites', 'pager-aceites');
 
-        // Filtro rápido na tabela Resumo por Entidade do MAP (Todos vs Apenas Entidades Reais)
+        // Alternador na tabela Resumo por Entidade (Apenas Reais vs Todos)
         var scopeBtns = Array.prototype.slice.call(document.querySelectorAll('.scope-btn[data-ent-scope]'));
-        var simRows = Array.prototype.slice.call(document.querySelectorAll('#tbody-entidades tr[data-ent-group="simulacao"]'));
+        var simTbody = document.getElementById('tbody-entidades-sim');
         var entCountPill = document.getElementById('entidadesCountPill');
 
         scopeBtns.forEach(function (btn) {
@@ -1496,7 +1564,7 @@
                 var scope = btn.getAttribute('data-ent-scope');
                 scopeBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
                 var ocultarSim = scope === 'reais';
-                simRows.forEach(function (tr) { tr.style.display = ocultarSim ? 'none' : ''; });
+                if (simTbody) simTbody.style.display = ocultarSim ? 'none' : '';
                 if (entCountPill) {
                     var n = parseInt(entCountPill.getAttribute(ocultarSim ? 'data-total-reais' : 'data-total-todos'), 10) || 0;
                     entCountPill.textContent = n + (n === 1 ? ' entidade' : ' entidades');
@@ -1504,84 +1572,89 @@
             });
         });
 
-        var viewResumo = document.getElementById('view-resumo');
-        var viewTabelas = document.getElementById('view-tabelas');
-        var panelRejeitados = document.getElementById('panel-rejeitados');
-        var panelAceites = document.getElementById('panel-aceites');
-        var tableViewTitle = document.getElementById('tableViewTitle');
-        var tableViewSub = document.getElementById('tableViewSub');
-        var inputVista = document.getElementById('inputVista');
-        var linkLimpar = document.getElementById('linkLimparFiltros');
-        var filtersForm = document.getElementById('filtersForm');
-        var fieldEstado = document.getElementById('field-estado');
-        var fieldMotivo = document.getElementById('field-motivo');
-        var selectEstado = document.getElementById('estado');
-        var selectMotivo = document.getElementById('motivo');
-        var sideLinks = Array.prototype.slice.call(document.querySelectorAll('.sidebar-nav .nav-link'));
+        // Ordenação por clique nos cabeçalhos da tabela Resumo por Entidade
+        var entTable = document.getElementById('tabelaEntidades');
+        if (entTable) {
+            var sortHeaders = Array.prototype.slice.call(entTable.querySelectorAll('th.sortable'));
+            var currentSortKey = 'taxa';
+            var currentSortDir = 'asc';
 
-        function ativarVista(vista, updateHash) {
-            if (vista !== 'resumo' && vista !== 'rejeitados' && vista !== 'aceites') {
-                vista = 'resumo';
+            function ordenarTbody(tbodyId, key, type, dir) {
+                var tb = document.getElementById(tbodyId);
+                if (!tb) return;
+                var groupRow = tb.querySelector('tr.group-row');
+                var dataRows = Array.prototype.slice.call(tb.querySelectorAll('tr.ent-data-row'));
+                dataRows.sort(function (a, b) {
+                    var va = a.getAttribute('data-' + key) || '';
+                    var vb = b.getAttribute('data-' + key) || '';
+                    var cmp = type === 'num'
+                        ? (parseFloat(va) - parseFloat(vb))
+                        : va.localeCompare(vb, 'pt');
+                    return dir === 'asc' ? cmp : -cmp;
+                });
+                if (groupRow) tb.appendChild(groupRow);
+                dataRows.forEach(function (r) { tb.appendChild(r); });
             }
 
-            if (viewResumo) viewResumo.classList.toggle('active', vista === 'resumo');
-            if (viewTabelas) viewTabelas.classList.toggle('active', vista !== 'resumo');
+            sortHeaders.forEach(function (th) {
+                th.addEventListener('click', function () {
+                    var key = th.getAttribute('data-sort');
+                    var type = th.getAttribute('data-type');
+                    if (currentSortKey === key) {
+                        currentSortDir = currentSortDir === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        currentSortKey = key;
+                        currentSortDir = key === 'nome' ? 'asc' : 'desc';
+                    }
+                    sortHeaders.forEach(function (h) {
+                        h.classList.remove('sort-asc', 'sort-desc');
+                        var ind = h.querySelector('.sort-ind');
+                        if (ind) ind.textContent = '↕';
+                    });
+                    th.classList.add(currentSortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+                    var ind = th.querySelector('.sort-ind');
+                    if (ind) ind.textContent = currentSortDir === 'asc' ? '↑' : '↓';
 
-            if (panelRejeitados) panelRejeitados.classList.toggle('active', vista === 'rejeitados');
-            if (panelAceites) panelAceites.classList.toggle('active', vista === 'aceites');
-
-            if (fieldEstado) fieldEstado.classList.add('filter-hidden');
-            if (selectEstado) selectEstado.value = 'TODOS';
-
-            if (vista === 'rejeitados') {
-                if (tableViewTitle) tableViewTitle.textContent = 'Registos Rejeitados';
-                if (tableViewSub) tableViewSub.textContent = 'Registos retidos pela barreira de qualidade para diagnóstico e correção na origem';
-                if (inputVista) inputVista.value = 'rejeitados';
-                if (linkLimpar) linkLimpar.setAttribute('href', '/painel?vista=rejeitados');
-                if (filtersForm) filtersForm.classList.remove('filters-aceites');
-                if (fieldMotivo) fieldMotivo.classList.remove('filter-hidden');
-            } else if (vista === 'aceites') {
-                if (tableViewTitle) tableViewTitle.textContent = 'Registos Aceites';
-                if (tableViewSub) tableViewSub.textContent = 'Registos validados e conformes para exportação europeia (NAP)';
-                if (inputVista) inputVista.value = 'aceites';
-                if (linkLimpar) linkLimpar.setAttribute('href', '/painel?vista=aceites');
-                if (filtersForm) filtersForm.classList.add('filters-aceites');
-                if (fieldMotivo) fieldMotivo.classList.add('filter-hidden');
-                if (selectMotivo) selectMotivo.value = '';
-            }
-
-            sideLinks.forEach(function (a) {
-                var target = a.getAttribute('data-view');
-                if (target) {
-                    a.classList.toggle('active', target === vista);
-                }
+                    ordenarTbody('tbody-entidades-reais', key, type, currentSortDir);
+                    ordenarTbody('tbody-entidades-sim', key, type, currentSortDir);
+                });
             });
-
-            if (updateHash && window.history && window.history.replaceState) {
-                var novaUrl = window.location.pathname + window.location.search + '#' + vista;
-                window.history.replaceState(null, '', novaUrl);
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        document.querySelectorAll('.sidebar-nav .nav-link[data-view]').forEach(function (link) {
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                ativarVista(link.getAttribute('data-view'), true);
+        // Alternador Vista Agrupada vs Lista Detalhada em Registos Rejeitados
+        var rejModeBtns = Array.prototype.slice.call(document.querySelectorAll('.scope-btn[data-rej-mode]'));
+        var subAgrupada = document.getElementById('subview-agrupada');
+        var subDetalhada = document.getElementById('subview-detalhada');
+
+        function ativarModoRej(mode) {
+            if (!subAgrupada || !subDetalhada) return;
+            var isDet = mode === 'detalhada';
+            subAgrupada.classList.toggle('active', !isDet);
+            subDetalhada.classList.toggle('active', isDet);
+            rejModeBtns.forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-rej-mode') === (isDet ? 'detalhada' : 'agrupada'));
+            });
+        }
+
+        rejModeBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                ativarModoRej(btn.getAttribute('data-rej-mode'));
             });
         });
 
-        document.querySelectorAll('[data-switch-view]').forEach(function (link) {
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                ativarVista(link.getAttribute('data-switch-view'), true);
-            });
-        });
+        var urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('modo') === 'detalhada') {
+            ativarModoRej('detalhada');
+        }
 
+        // Compatibilidade com links legados /painel#rejeitados e /painel#aceites
         var hash = (window.location.hash || '').replace('#', '').toLowerCase();
-        var params = new URLSearchParams(window.location.search);
-        if (!params.get('vista') && (hash === 'resumo' || hash === 'rejeitados' || hash === 'aceites')) {
-            ativarVista(hash, false);
+        if (window.location.pathname === '/painel' && !urlParams.get('vista')) {
+            if (hash === 'rejeitados') {
+                window.location.replace('/painel/rejeitados');
+            } else if (hash === 'aceites') {
+                window.location.replace('/painel/aceites');
+            }
         }
     })();
 </script>

@@ -11,8 +11,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Consultas de leitura para o Painel de Qualidade (P4 - UC.4.0.2 e UC.4.0.3).
@@ -50,6 +52,28 @@ public class RepositorioPainel {
         );
     }
 
+    public ResumoQualidade obterResumoParaAutoridades(
+            Set<String> autoridadesIn,
+            String dataInicio,
+            String dataFim,
+            String motivo) {
+
+        long aceites = contarAceitesEmConjunto(autoridadesIn, dataInicio, dataFim);
+        long rejeitados = contarRejeitadosEmConjunto(autoridadesIn, dataInicio, dataFim, motivo);
+        long exportados = Math.min(contarExportadosNapEmConjunto(autoridadesIn), aceites);
+        long pendentesRetry = contarConjuntosRetry(null);
+        double taxa = ResumoQualidade.calcularTaxa(aceites, rejeitados);
+
+        return new ResumoQualidade(
+                "ENTIDADES_REAIS_MAP",
+                aceites,
+                rejeitados,
+                taxa,
+                exportados,
+                pendentesRetry
+        );
+    }
+
     public List<RegistoRejeicaoView> listarRejeicoes(
             String autoridadeFiltro,
             String dataInicio,
@@ -57,8 +81,20 @@ public class RepositorioPainel {
             String motivo,
             int limite) {
 
+        return listarRejeicoes(autoridadeFiltro, dataInicio, dataFim, motivo, limite, 0);
+    }
+
+    public List<RegistoRejeicaoView> listarRejeicoes(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim,
+            String motivo,
+            int limite,
+            int offset) {
+
         int lim = Math.max(1, Math.min(limite, 200));
-        return executarListarRejeicoes(autoridadeFiltro, dataInicio, dataFim, motivo, lim);
+        int off = Math.max(0, offset);
+        return executarListarRejeicoes(autoridadeFiltro, dataInicio, dataFim, motivo, lim, off);
     }
 
     public List<RegistoRejeicaoView> listarRejeicoesParaExportacao(
@@ -67,7 +103,7 @@ public class RepositorioPainel {
             String dataFim,
             String motivo) {
 
-        return executarListarRejeicoes(autoridadeFiltro, dataInicio, dataFim, motivo, 10000);
+        return executarListarRejeicoes(autoridadeFiltro, dataInicio, dataFim, motivo, 10000, 0);
     }
 
     private List<RegistoRejeicaoView> executarListarRejeicoes(
@@ -75,7 +111,8 @@ public class RepositorioPainel {
             String dataInicio,
             String dataFim,
             String motivo,
-            int lim) {
+            int lim,
+            int off) {
 
         StringBuilder sql = new StringBuilder(
                 """
@@ -89,10 +126,58 @@ public class RepositorioPainel {
         );
         List<Object> params = new ArrayList<>();
         aplicarFiltrosRejeicao(sql, params, autoridadeFiltro, dataInicio, dataFim, motivo);
-        sql.append(" ORDER BY data_hora_rejeicao DESC LIMIT ?");
+        sql.append(" ORDER BY data_hora_rejeicao DESC LIMIT ? OFFSET ?");
         params.add(lim);
+        params.add(off);
 
         return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> mapRejeicao(rs), params.toArray());
+    }
+
+    public List<RejeicaoAgrupadaView> listarRejeicoesAgrupadas(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim,
+            String motivo,
+            int limite) {
+
+        int lim = Math.max(1, Math.min(limite, 200));
+        StringBuilder sql = new StringBuilder(
+                """
+                SELECT autoridade_id,
+                       codigo_regra,
+                       MAX(fase_falha) AS fase_falha,
+                       COALESCE(campo_afetado, '—') AS campo_afetado,
+                       MAX(motivo_nao_tecnico) AS motivo_nao_tecnico,
+                       COUNT(*) AS ocorrencias,
+                       MAX(id_lote) AS exemplo_lote,
+                       MAX(id_registo) AS exemplo_registo,
+                       MAX(id_rejeicao) AS exemplo_rejeicao,
+                       MAX(data_hora_rejeicao) AS ultima_ocorrencia
+                FROM registos_rejeitados
+                WHERE 1=1
+                """
+        );
+        List<Object> params = new ArrayList<>();
+        aplicarFiltrosRejeicao(sql, params, autoridadeFiltro, dataInicio, dataFim, motivo);
+        sql.append(" GROUP BY autoridade_id, codigo_regra, COALESCE(campo_afetado, '—')");
+        sql.append(" ORDER BY ocorrencias DESC, ultima_ocorrencia DESC LIMIT ?");
+        params.add(lim);
+
+        return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> {
+            Timestamp ts = rs.getTimestamp("ultima_ocorrencia");
+            return new RejeicaoAgrupadaView(
+                    rs.getString("autoridade_id"),
+                    rs.getString("codigo_regra"),
+                    rs.getString("fase_falha"),
+                    rs.getString("campo_afetado"),
+                    normalizarMotivoPt(rs.getString("motivo_nao_tecnico")),
+                    rs.getLong("ocorrencias"),
+                    rs.getString("exemplo_lote"),
+                    rs.getString("exemplo_registo"),
+                    rs.getString("exemplo_rejeicao"),
+                    ts != null ? ts.toInstant().toString() : ""
+            );
+        }, params.toArray());
     }
 
     public Optional<Instant> obterUltimaAtualizacao(String autoridadeFiltro) {
@@ -210,7 +295,18 @@ public class RepositorioPainel {
             String dataFim,
             int limite) {
 
+        return listarAceites(autoridadeFiltro, dataInicio, dataFim, limite, 0);
+    }
+
+    public List<RegistoAceiteView> listarAceites(
+            String autoridadeFiltro,
+            String dataInicio,
+            String dataFim,
+            int limite,
+            int offset) {
+
         int lim = Math.max(1, Math.min(limite, 200));
+        int off = Math.max(0, offset);
         StringBuilder sql = new StringBuilder(
                 """
                 SELECT id_registo, id_lote, autoridade_id, tipo_fluxo, linha_id,
@@ -222,8 +318,9 @@ public class RepositorioPainel {
         );
         List<Object> params = new ArrayList<>();
         aplicarFiltrosAceite(sql, params, autoridadeFiltro, dataInicio, dataFim);
-        sql.append(" ORDER BY timestamp_validacao DESC LIMIT ?");
+        sql.append(" ORDER BY timestamp_validacao DESC LIMIT ? OFFSET ?");
         params.add(lim);
+        params.add(off);
 
         return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> {
             Timestamp ts = rs.getTimestamp("timestamp_validacao");
@@ -278,6 +375,17 @@ public class RepositorioPainel {
             String motivo,
             int limite) {
 
+        return listarTopMotivosRejeicao(autoridadeFiltro, null, dataInicio, dataFim, motivo, limite);
+    }
+
+    public List<ResumoMotivoView> listarTopMotivosRejeicao(
+            String autoridadeFiltro,
+            Set<String> autoridadesIn,
+            String dataInicio,
+            String dataFim,
+            String motivo,
+            int limite) {
+
         int lim = Math.max(1, Math.min(limite, 10));
         StringBuilder sql = new StringBuilder(
                 """
@@ -288,6 +396,7 @@ public class RepositorioPainel {
         );
         List<Object> params = new ArrayList<>();
         aplicarFiltrosRejeicao(sql, params, autoridadeFiltro, dataInicio, dataFim, motivo);
+        aplicarFiltroConjuntoAutoridades(sql, params, "autoridade_id", autoridadesIn);
         sql.append(" GROUP BY codigo_regra ORDER BY total DESC, codigo_regra ASC LIMIT ?");
         params.add(lim);
 
@@ -315,6 +424,146 @@ public class RepositorioPainel {
             ));
         }
         return resultado;
+    }
+
+    public Iso19157Scorecard obterScorecardIso19157(
+            String autoridadeFiltro,
+            Set<String> autoridadesIn,
+            String dataInicio,
+            String dataFim) {
+
+        long aceites = (autoridadesIn != null && !autoridadesIn.isEmpty() && (autoridadeFiltro == null || autoridadeFiltro.isBlank()))
+                ? contarAceitesEmConjunto(autoridadesIn, dataInicio, dataFim)
+                : contarAceites(autoridadeFiltro, dataInicio, dataFim);
+
+        long rejeitadosTotal = (autoridadesIn != null && !autoridadesIn.isEmpty() && (autoridadeFiltro == null || autoridadeFiltro.isBlank()))
+                ? contarRejeitadosEmConjunto(autoridadesIn, dataInicio, dataFim, null)
+                : contarRejeitados(autoridadeFiltro, dataInicio, dataFim, null);
+
+        long totalAvaliados = aceites + rejeitadosTotal;
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT codigo_regra, COUNT(*) AS total FROM registos_rejeitados WHERE 1=1"
+        );
+        List<Object> params = new ArrayList<>();
+        aplicarFiltrosRejeicao(sql, params, autoridadeFiltro, dataInicio, dataFim, null);
+        if (autoridadeFiltro == null || autoridadeFiltro.isBlank()) {
+            aplicarFiltroConjuntoAutoridades(sql, params, "autoridade_id", autoridadesIn);
+        }
+        sql.append(" GROUP BY codigo_regra");
+
+        Map<String, Long> porRegra = new LinkedHashMap<>();
+        jdbcTemplate.query(sql.toString(), rs -> {
+            porRegra.put(rs.getString("codigo_regra"), rs.getLong("total"));
+        }, params.toArray());
+
+        long falhasCompletude = porRegra.getOrDefault("VAL-SIN-001", 0L) + porRegra.getOrDefault("VAL-SIN-004", 0L);
+        long falhasFormato = porRegra.getOrDefault("VAL-SIN-003", 0L);
+        long falhasLogica = porRegra.getOrDefault("VAL-SEM-001", 0L);
+        long falhasPosicional = porRegra.getOrDefault("VAL-SEM-002", 0L);
+
+        return new Iso19157Scorecard(
+                Iso19157Scorecard.calcularTaxaDimensao(totalAvaliados, falhasCompletude),
+                falhasCompletude,
+                Iso19157Scorecard.calcularTaxaDimensao(totalAvaliados, falhasFormato),
+                falhasFormato,
+                Iso19157Scorecard.calcularTaxaDimensao(totalAvaliados, falhasLogica),
+                falhasLogica,
+                Iso19157Scorecard.calcularTaxaDimensao(totalAvaliados, falhasPosicional),
+                falhasPosicional,
+                totalAvaliados
+        );
+    }
+
+    public ConjuntosNapResumo obterConjuntosNapResumo(String autoridadeFiltro, Set<String> autoridadesIn) {
+        long netex = contarConjuntosPorFormato("NETEX", autoridadeFiltro, autoridadesIn);
+        long siri = contarConjuntosPorFormato("SIRI", autoridadeFiltro, autoridadesIn);
+        long pendentes = contarConjuntosRetry(autoridadeFiltro);
+        return new ConjuntosNapResumo(netex + siri, netex, siri, pendentes);
+    }
+
+    private long contarConjuntosPorFormato(String formato, String autoridadeFiltro, Set<String> autoridadesIn) {
+        if ((autoridadeFiltro == null || autoridadeFiltro.isBlank()) && (autoridadesIn == null || autoridadesIn.isEmpty())) {
+            Long res = jdbcTemplate.queryForObject(
+                    "SELECT COUNT(*) FROM conjuntos_exportacao WHERE estado_envio = 'CONFIRMADO' AND UPPER(formato) = UPPER(?)",
+                    Long.class,
+                    formato
+            );
+            return res != null ? res : 0L;
+        }
+        StringBuilder sql = new StringBuilder(
+                """
+                SELECT COUNT(DISTINCT c.conjunto_id)
+                FROM conjuntos_exportacao c
+                JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
+                JOIN registos_validos v ON v.id_registo = elem.id_reg
+                WHERE c.estado_envio = 'CONFIRMADO'
+                  AND UPPER(c.formato) = UPPER(?)
+                  AND v.estado_validacao = 'VALIDO'
+                """
+        );
+        List<Object> params = new ArrayList<>();
+        params.add(formato);
+        if (autoridadeFiltro != null && !autoridadeFiltro.isBlank()) {
+            sql.append(" AND UPPER(v.autoridade_id) = UPPER(?)");
+            params.add(autoridadeFiltro.trim());
+        } else {
+            aplicarFiltroConjuntoAutoridades(sql, params, "v.autoridade_id", autoridadesIn);
+        }
+        Long res = jdbcTemplate.queryForObject(sql.toString(), Long.class, params.toArray());
+        return res != null ? res : 0L;
+    }
+
+    private long contarAceitesEmConjunto(Set<String> autoridadesIn, String dataInicio, String dataFim) {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM registos_validos WHERE estado_validacao = 'VALIDO'");
+        List<Object> params = new ArrayList<>();
+        aplicarFiltrosAceite(sql, params, null, dataInicio, dataFim);
+        aplicarFiltroConjuntoAutoridades(sql, params, "autoridade_id", autoridadesIn);
+        Long res = jdbcTemplate.queryForObject(sql.toString(), Long.class, params.toArray());
+        return res != null ? res : 0L;
+    }
+
+    private long contarRejeitadosEmConjunto(Set<String> autoridadesIn, String dataInicio, String dataFim, String motivo) {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM registos_rejeitados WHERE 1=1");
+        List<Object> params = new ArrayList<>();
+        aplicarFiltrosRejeicao(sql, params, null, dataInicio, dataFim, motivo);
+        aplicarFiltroConjuntoAutoridades(sql, params, "autoridade_id", autoridadesIn);
+        Long res = jdbcTemplate.queryForObject(sql.toString(), Long.class, params.toArray());
+        return res != null ? res : 0L;
+    }
+
+    private long contarExportadosNapEmConjunto(Set<String> autoridadesIn) {
+        StringBuilder sql = new StringBuilder(
+                """
+                SELECT COUNT(DISTINCT v.id_registo)
+                FROM conjuntos_exportacao c
+                JOIN LATERAL jsonb_array_elements_text(c.ids_registos) AS elem(id_reg) ON TRUE
+                JOIN registos_validos v ON v.id_registo = elem.id_reg
+                WHERE c.estado_envio = 'CONFIRMADO'
+                  AND v.estado_validacao = 'VALIDO'
+                """
+        );
+        List<Object> params = new ArrayList<>();
+        aplicarFiltroConjuntoAutoridades(sql, params, "v.autoridade_id", autoridadesIn);
+        Long res = jdbcTemplate.queryForObject(sql.toString(), Long.class, params.toArray());
+        return res != null ? res : 0L;
+    }
+
+    private void aplicarFiltroConjuntoAutoridades(StringBuilder sql, List<Object> params, String coluna, Set<String> autoridadesIn) {
+        if (autoridadesIn == null || autoridadesIn.isEmpty()) {
+            return;
+        }
+        sql.append(" AND UPPER(").append(coluna).append(") IN (");
+        boolean first = true;
+        for (String aut : autoridadesIn) {
+            if (!first) {
+                sql.append(", ");
+            }
+            sql.append("?");
+            params.add(aut.trim().toUpperCase(Locale.ROOT));
+            first = false;
+        }
+        sql.append(")");
     }
 
     public List<ResumoAutoridadeView> listarResumoPorAutoridade(
@@ -359,7 +608,9 @@ public class RepositorioPainel {
             lista.add(new ResumoAutoridadeView(entry.getKey(), aceites, rejeitados, total, taxa));
         }
 
-        lista.sort(Comparator.comparingLong(ResumoAutoridadeView::totalRegistos).reversed()
+        // Ordenar por defeito pela pior taxa de validade primeiro (destaca entidades que precisam de ação)
+        lista.sort(Comparator.comparingDouble(ResumoAutoridadeView::taxaValidade)
+                .thenComparing(Comparator.comparingLong(ResumoAutoridadeView::totalRejeitados).reversed())
                 .thenComparing(ResumoAutoridadeView::autoridadeId));
         return lista;
     }

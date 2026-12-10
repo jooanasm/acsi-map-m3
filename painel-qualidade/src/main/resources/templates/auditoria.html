@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minho Access Point — Auditoria</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #F2F2F2;
+            color: #0F172A;
+            margin: 0;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        .app-shell { display: flex; min-height: 100vh; }
+        .sidebar {
+            position: fixed; top: 0; left: 0; bottom: 0; width: 240px;
+            background: #0B4F5C; color: #F8FAFC; display: flex; flex-direction: column; z-index: 20;
+        }
+        .sidebar-brand {
+            display: flex; align-items: center; gap: 12px; padding: 20px 20px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); text-decoration: none; color: inherit;
+        }
+        .brand-mark {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 36px; height: 36px; border-radius: 8px; background: #C5DF16; color: #0B4F5C;
+            font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; flex-shrink: 0;
+        }
+        .brand-text { display: flex; flex-direction: column; min-width: 0; }
+        .brand-title { font-size: 0.98rem; font-weight: 700; color: #FFFFFF; line-height: 1.2; }
+        .brand-subtitle { font-size: 0.73rem; color: #CBD5E1; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sidebar-nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+        .nav-section-label { font-size: 0.67rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(203, 213, 225, 0.65); padding: 4px 12px 8px; }
+        .nav-section-label.nav-gap { margin-top: 12px; }
+        .nav-link {
+            display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px;
+            border-left: 3px solid transparent; color: #E2E8F0; text-decoration: none; font-size: 0.86rem; font-weight: 500;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .nav-link svg { width: 17px; height: 17px; color: #94A3B8; flex-shrink: 0; }
+        .nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+        .nav-link:hover svg { color: #53D1EC; }
+        .nav-link.active { background: rgba(83, 209, 236, 0.14); border-left-color: #C5DF16; color: #FFFFFF; font-weight: 600; }
+        .nav-link.active svg { color: #C5DF16; }
+        .sidebar-footer { padding: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .user-card { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .user-avatar {
+            width: 36px; height: 36px; border-radius: 999px; background: #078CA9; color: #FFFFFF;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+        }
+        .user-meta { min-width: 0; flex: 1; }
+        .user-name { display: block; font-size: 13px; font-weight: 600; color: #FFFFFF; white-space: normal; word-break: break-word; line-height: 1.3; }
+        .scope-badge { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: rgba(83, 209, 236, 0.18); color: #53D1EC; font-size: 0.7rem; font-weight: 600; }
+        .logout-form { margin: 0; }
+        .btn-logout {
+            width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18);
+            background: transparent; color: #CBD5E1; font-family: inherit; font-size: 0.79rem; font-weight: 500; cursor: pointer;
+        }
+        .btn-logout svg { width: 14px; height: 14px; }
+        .btn-logout:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+
+        .main-content { margin-left: 240px; flex: 1; min-width: 0; padding: 28px 32px 40px; }
+        .container { max-width: 1240px; margin: 0 auto; }
+        .page-header { margin-bottom: 18px; }
+        .page-header h1 { margin: 0; font-size: 1.48rem; font-weight: 700; letter-spacing: -0.025em; color: #0B4F5C; line-height: 1.25; }
+        .page-header p { margin: 4px 0 0; font-size: 0.85rem; color: #475569; }
+
+        .card {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); overflow: hidden;
+        }
+        .card-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 16px 22px; border-bottom: 1px solid #E2E8F0; flex-wrap: wrap;
+        }
+        .card-head-left { display: flex; align-items: center; gap: 10px; }
+        .card-head h2 { margin: 0; font-size: 0.98rem; font-weight: 700; color: #0B4F5C; }
+        .count-pill {
+            display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px;
+            background: #F1F5F9; color: #0B4F5C; font-size: 0.75rem; font-weight: 700;
+        }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th {
+            text-align: left; padding: 10px 14px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0;
+            color: #475569; font-size: 0.71rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+        }
+        th:first-child, td:first-child { padding-left: 22px; }
+        th:last-child, td:last-child { padding-right: 22px; }
+        td { padding: 12px 14px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; color: #1E293B; }
+        tbody tr:hover { background: #F8FAFC; }
+        tbody tr:last-child td { border-bottom: 0; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.79rem; color: #475569; white-space: nowrap; }
+        .entity-cell { font-weight: 600; color: #0B4F5C; white-space: nowrap; }
+        .badge {
+            display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+            font-size: 0.72rem; font-weight: 600; border: 1px solid transparent; white-space: nowrap;
+        }
+        .b-ok { background: #DCFCE7; border-color: #BBF7D0; color: #15803D; }
+        .b-sin { background: #FEF3C7; border-color: #FDE68A; color: #B45309; }
+        .b-rec { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
+        .empty-state { padding: 24px 22px; margin: 0; color: #475569; font-size: 0.86rem; }
+
+        @media (max-width: 900px) {
+            .app-shell { flex-direction: column; }
+            .sidebar { position: static; width: 100%; }
+            .sidebar-nav { flex-direction: row; flex-wrap: wrap; padding: 10px 16px; gap: 6px; }
+            .nav-section-label { display: none; }
+            .nav-link { border-left: 0; border-bottom: 2px solid transparent; }
+            .nav-link.active { border-bottom-color: #C5DF16; }
+            .sidebar-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; }
+            .user-card { margin-bottom: 0; }
+            .btn-logout { width: auto; }
+            .main-content { margin-left: 0; padding: 20px 16px 36px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a th:href="@{/painel}" class="sidebar-brand">
+            <span class="brand-mark">MAP</span>
+            <span class="brand-text">
+                <span class="brand-title">MAP</span>
+                <span class="brand-subtitle">Minho Access Point</span>
+            </span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Navegação principal">
+            <span class="nav-section-label">Monitorização</span>
+            <a th:href="@{/painel}" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span>Resumo de Qualidade</span>
+            </a>
+            <a th:href="@{/painel/transformacao}" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+                <span>Transformação &amp; Pipeline</span>
+            </a>
+            <a th:href="@{/painel/rejeitados}" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span>Registos Rejeitados</span>
+            </a>
+            <a th:href="@{/painel/aceites}" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <span>Registos Aceites</span>
+            </a>
+
+            <span class="nav-section-label nav-gap">Governação</span>
+            <a th:href="@{/painel/auditoria}" class="nav-link active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+                </svg>
+                <span>Auditoria</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer" th:with="nomeLimpo=${sessao.nome != null ? #strings.trim(sessao.nome) : ''}">
+            <div class="user-card">
+                <span class="user-avatar"
+                      th:text="${!#strings.isEmpty(nomeLimpo) ? #strings.toUpperCase(#strings.substring(nomeLimpo, 0, 1)) + (#strings.contains(nomeLimpo, ' ') ? #strings.toUpperCase(#strings.substring(#strings.trim(#strings.substringAfter(nomeLimpo, ' ')), 0, 1)) : '') : 'U'}">U</span>
+                <div class="user-meta">
+                    <span class="user-name" th:text="${sessao.nome}">Utilizador</span>
+                    <span class="scope-badge"
+                          th:text="${sessao.autoridadeId == 'GLOBAL' ? 'Global' : sessao.autoridadeId}">Global</span>
+                </div>
+            </div>
+            <form method="post" th:action="@{/logout}" class="logout-form">
+                <button type="submit" class="btn-logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>Terminar sessão</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h1>Registo de Auditoria</h1>
+                <p>Histórico de autenticações, ingestões, exportações CSV e consultas de detalhe no Painel de Qualidade</p>
+            </header>
+
+            <section class="card" aria-label="Eventos de auditoria">
+                <div class="card-head">
+                    <div class="card-head-left">
+                        <h2>Eventos Recentes</h2>
+                        <span class="count-pill"
+                              th:text="${#lists.size(eventos) + (#lists.size(eventos) == 1 ? ' evento' : ' eventos')}">0 eventos</span>
+                    </div>
+                </div>
+
+                <p class="empty-state" th:if="${#lists.isEmpty(eventos)}">
+                    Ainda não existem eventos de auditoria registados para este âmbito.
+                </p>
+
+                <div class="table-wrap" th:if="${!#lists.isEmpty(eventos)}">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Data / Hora (UTC)</th>
+                            <th>Utilizador</th>
+                            <th>Ação</th>
+                            <th>Entidade / Âmbito</th>
+                            <th>Detalhe</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="ev : ${eventos}">
+                            <td class="mono" th:text="${ui.dataPt(ev.timestampUtc)}">10/12/2026 00:00:00</td>
+                            <td class="mono" th:text="${ev.utilizador}">pentagono@map.pt</td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${ev.acao == 'INGESTAO_MAP' ? 'b-ok' : (ev.acao == 'EXPORTACAO_CSV' ? 'b-sin' : 'b-rec')}"
+                                      th:text="${ev.acao}">LOGIN</span>
+                            </td>
+                            <td class="entity-cell" th:text="${ev.entidade}">GLOBAL</td>
+                            <td th:text="${ev.detalhe}">Detalhe do evento</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

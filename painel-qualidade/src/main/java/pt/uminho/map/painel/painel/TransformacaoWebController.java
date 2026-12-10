@@ -28,6 +28,7 @@ public class TransformacaoWebController {
     private final ControladorPainel controladorPainel;
     private final RepositorioPainel repositorioPainel;
     private final TransformacaoService transformacaoService;
+    private final RepositorioAuditoria repositorioAuditoria;
     private final ObjectMapper objectMapper;
 
     public TransformacaoWebController(
@@ -35,11 +36,13 @@ public class TransformacaoWebController {
             ControladorPainel controladorPainel,
             RepositorioPainel repositorioPainel,
             TransformacaoService transformacaoService,
+            RepositorioAuditoria repositorioAuditoria,
             ObjectMapper objectMapper) {
         this.controladorAcessos = controladorAcessos;
         this.controladorPainel = controladorPainel;
         this.repositorioPainel = repositorioPainel;
         this.transformacaoService = transformacaoService;
+        this.repositorioAuditoria = repositorioAuditoria;
         this.objectMapper = objectMapper;
     }
 
@@ -47,6 +50,7 @@ public class TransformacaoWebController {
     public String mostrarTransformacao(
             @RequestParam(name = "autoridade", required = false) String autoridade,
             @RequestParam(name = "registoId", required = false) String registoId,
+            @RequestParam(name = "aba", required = false) Integer aba,
             HttpSession httpSession,
             Model model) {
 
@@ -107,6 +111,8 @@ public class TransformacaoWebController {
         } catch (Exception ignored) {
         }
 
+        int autoOpenPhase = (aba != null) ? Math.max(0, Math.min(3, aba - 1)) : 0;
+
         model.addAttribute("sessao", sessao);
         model.addAttribute("isGlobal", isGlobal);
         model.addAttribute("metricas", metricas);
@@ -114,6 +120,7 @@ public class TransformacaoWebController {
         model.addAttribute("registosJson", registosJson);
         model.addAttribute("selecionado", selecionado);
         model.addAttribute("autoOpenIndex", autoOpenIndex);
+        model.addAttribute("autoOpenPhase", autoOpenPhase);
         model.addAttribute("amostras", amostras);
         model.addAttribute("autoridades", isGlobal ? repositorioPainel.listarAutoridadesDisponiveis() : List.of(sessao.autoridadeId()));
         model.addAttribute("filtroAutoridade", autoridadeFiltro != null ? autoridadeFiltro : "");
@@ -138,6 +145,14 @@ public class TransformacaoWebController {
 
         TransformacaoService.ResultadoIngestaoDemo res = transformacaoService.ingerirAmostrasReais(
                 autoridadeDemo, isGlobal, sessao.autoridadeId()
+        );
+
+        String entidadeAlvo = (autoridadeDemo != null && !autoridadeDemo.isBlank()) ? autoridadeDemo : (isGlobal ? "TODAS" : sessao.autoridadeId());
+        repositorioAuditoria.registar(
+                sessao.nome(),
+                "INGESTAO_MAP",
+                entidadeAlvo,
+                res.mensagem()
         );
 
         redirectAttributes.addFlashAttribute("demoSucesso", res.sucesso());

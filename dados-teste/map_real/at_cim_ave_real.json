@@ -3,130 +3,130 @@
   "loteId": "LOTE-AT-CIM-AVE-REAL-01",
   "registos": [
     {
+      "codigoLinha": "8802",
+      "codigoViagem": "AVE8802_B_0_2_0800",
+      "codigoParagem": "CAVviz_131",
+      "partida": "08:00:00",
+      "chegada": "08:05:11",
+      "lat": 41.381386,
+      "lon": -8.293844
+    },
+    {
+      "codigoLinha": "9901",
+      "codigoViagem": "AVE9901_B_0_2_1830",
+      "codigoParagem": "CAVbrg_043",
+      "partida": "18:30:00",
+      "chegada": "18:34:00",
+      "lat": 41.548996,
+      "lon": -8.433888
+    },
+    {
       "codigoLinha": "1101",
-      "codigoViagem": "1101_B_0_2_1145",
-      "codigoParagem": "cbc_003",
+      "codigoViagem": "AVE1101_B_0_2_1145",
+      "codigoParagem": "CAVcbc_006",
       "partida": "11:45:00",
       "chegada": "11:45:31",
-      "lat": 41.544564,
-      "lon": -7.994204
+      "lat": 41.542477,
+      "lon": -7.992686
     },
     {
       "codigoLinha": "1102",
-      "codigoViagem": "1102_B_0_12_1730",
-      "codigoParagem": "cbc_328",
-      "partida": "17:30:00",
-      "chegada": "17:31:41",
-      "lat": 41.513696,
-      "lon": -7.98734
+      "codigoViagem": "AVE1102_B_0_2_1110",
+      "codigoParagem": "CAVcbc_332",
+      "partida": "11:10:00",
+      "chegada": "11:11:41",
+      "lat": 41.511318,
+      "lon": -7.990972
     },
     {
       "codigoLinha": "1103",
-      "codigoViagem": "1103_B_0_6_1735",
-      "codigoParagem": "cbc_328",
-      "partida": "17:35:00",
-      "chegada": "17:38:29",
-      "lat": 41.513696,
-      "lon": -7.98734
+      "codigoViagem": "AVE1103_V5_0_2_1130",
+      "codigoParagem": "CAVcbc_307",
+      "partida": "11:30:00",
+      "chegada": "11:33:29",
+      "lat": 41.506812,
+      "lon": -7.983053
     },
     {
       "codigoLinha": "1104",
-      "codigoViagem": "1104_B_0_2_1245",
-      "codigoParagem": "cbc_328",
-      "partida": "12:45:00",
-      "chegada": "12:46:00",
-      "lat": 41.513696,
-      "lon": -7.98734
+      "codigoViagem": "AVE1104_B_0_2_1245",
+      "codigoParagem": "CAVcbc_330",
+      "partida": "12:46:00",
+      "chegada": "12:46:30",
+      "lat": 41.512881,
+      "lon": -7.992115
     },
     {
       "codigoLinha": "1105",
-      "codigoViagem": "1105_P1_0_10_1735",
-      "codigoParagem": "cbc_328",
-      "partida": "17:35:00",
-      "chegada": "17:38:59",
-      "lat": 41.513696,
-      "lon": -7.98734
-    },
-    {
-      "codigoLinha": "1106",
-      "codigoViagem": "1106_B_0_8_0820",
-      "codigoParagem": "cbc_328",
-      "partida": "08:20:00",
-      "chegada": "08:20:51",
-      "lat": 41.513696,
-      "lon": -7.98734
-    },
-    {
-      "codigoLinha": "1107",
-      "codigoViagem": "1107_B_0_10_0635",
-      "codigoParagem": "cbc_328",
-      "partida": "06:35:00",
-      "chegada": "06:36:00",
-      "lat": 41.513696,
-      "lon": -7.98734
+      "codigoViagem": "AVE1105_V1_0_2_1240",
+      "codigoParagem": "CAVcbc_001",
+      "partida": "12:40:00",
+      "chegada": "12:43:00",
+      "lat": 41.526179,
+      "lon": -7.980376
     },
     {
       "codigoLinha": "1241",
-      "codigoViagem": "1241_B_0_4_0905",
-      "codigoParagem": "cbc_328",
-      "partida": "09:05:00",
-      "chegada": "09:06:00",
-      "lat": 41.513696,
-      "lon": -7.98734
+      "codigoViagem": "AVE1241_P1_0_2_1145",
+      "codigoParagem": "CAVcbc_327",
+      "partida": "11:46:45",
+      "chegada": "11:47:51",
+      "lat": 41.514575,
+      "lon": -7.995025
     },
     {
-      "codigoLinha": "1241",
-      "codigoViagem": "1241_B_0_6_1315",
-      "codigoParagem": "cbc_328",
-      "partida": "13:15:00",
-      "chegada": "13:16:00",
-      "lat": 41.513696,
-      "lon": -7.98734
+      "codigoLinha": "9106",
+      "codigoViagem": "AVE9106_P3_0_2_1025",
+      "codigoParagem": "CAVcbc_323",
+      "partida": "10:25:49",
+      "chegada": "10:26:15",
+      "lat": 41.510857,
+      "lon": -7.995889
     },
     {
-      "codigoLinha": "1241",
-      "codigoViagem": "1241_B_0_8_1735",
-      "codigoParagem": "cbc_328",
-      "partida": "17:35:00",
-      "chegada": "17:36:00",
-      "lat": 41.513696,
-      "lon": -7.98734
+      "codigoLinha": "4402",
+      "codigoViagem": "AVE4402_B_0_2_1815",
+      "codigoParagem": "CAVmdb_181",
+      "partida": "18:15:00",
+      "chegada": "18:15:46",
+      "lat": 41.32502,
+      "lon": -7.928412
     },
     {
-      "codigoLinha": "1241",
-      "codigoViagem": "1241_B_1_4_0725",
-      "codigoParagem": "faf_315",
+      "codigoLinha": "4403",
+      "codigoViagem": "AVE4403_V5_0_2_0725",
+      "codigoParagem": "CAVmdb_096",
       "partida": "07:25:00",
-      "chegada": "07:25:47",
-      "lat": 41.449341,
-      "lon": -8.176047
+      "chegada": "07:27:46",
+      "lat": 41.365768,
+      "lon": -7.894096
     },
     {
-      "codigoLinha": "1241",
-      "codigoViagem": "1241_B_1_6_1130",
-      "codigoParagem": "faf_315",
-      "partida": "11:30:00",
-      "chegada": "11:30:47",
-      "lat": 41.449341,
-      "lon": -8.176047
+      "codigoLinha": "9105",
+      "codigoViagem": "AVE9105_B_0_2_1240",
+      "codigoParagem": "AVEcbc_349",
+      "partida": "12:43:07",
+      "chegada": "12:43:55",
+      "lat": 41.50626,
+      "lon": -7.995403
     },
     {
-      "codigoLinha": "1101",
-      "codigoViagem": "1101_B_0_2_1145-ERR1",
-      "codigoParagem": "cbc_003",
+      "codigoLinha": "8802",
+      "codigoViagem": "AVE8802_B_0_2_0800-ERR1",
+      "codigoParagem": "CAVviz_131",
       "partida": "14:40:00",
       "chegada": "14:15:00",
-      "lat": 41.544564,
-      "lon": -7.994204
+      "lat": 41.381386,
+      "lon": -8.293844
     },
     {
-      "codigoLinha": "1102",
-      "codigoViagem": "1102_B_0_12_1730-ERR2",
-      "codigoParagem": "cbc_328",
+      "codigoLinha": "9901",
+      "codigoViagem": "AVE9901_B_0_2_1830-ERR2",
+      "codigoParagem": "CAVbrg_043",
       "partida": "25:99:00",
-      "chegada": "17:31:41",
-      "lat": 41.513696,
-      "lon": -7.98734
+      "chegada": "18:34:00",
+      "lat": 41.548996,
+      "lon": -8.433888
     }
   ]
 }

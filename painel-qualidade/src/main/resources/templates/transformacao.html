@@ -82,6 +82,7 @@
             color: rgba(203, 213, 225, 0.65);
             padding: 4px 12px 8px;
         }
+        .nav-section-label.nav-gap { margin-top: 12px; }
         .nav-link {
             display: flex;
             align-items: center;
@@ -243,14 +244,38 @@
         .step-arrow { color: #94A3B8; display: inline-flex; align-items: center; justify-content: center; }
         .step-arrow svg { width: 18px; height: 18px; }
 
-        /* 2. Dark Petrol Real Sample Ingestion Bar */
+        /* 2. Collapsible Demo Tools Bar */
+        details.demo-details {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        details.demo-details summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 13px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #0B4F5C;
+            user-select: none;
+        }
+        details.demo-details summary::-webkit-details-marker { display: none; }
+        details.demo-details summary:hover { background: #F8FAFC; }
+        .demo-summary-left { display: inline-flex; align-items: center; gap: 9px; }
+        .demo-summary-left svg { width: 16px; height: 16px; color: #078CA9; flex-shrink: 0; }
+        .demo-summary-hint { font-size: 0.76rem; font-weight: 500; color: #475569; }
+        details.demo-details[open] summary { border-bottom: 1px solid #E2E8F0; background: #F8FAFC; }
         .demo-hero {
             background: #0B4F5C;
             color: #FFFFFF;
-            border-radius: 8px;
-            padding: 18px 22px;
-            box-shadow: 0 2px 6px rgba(11, 79, 92, 0.14);
-            margin-bottom: 18px;
+            padding: 16px 20px;
         }
         .demo-row {
             display: flex;
@@ -336,17 +361,12 @@
             padding: 15px 22px;
             flex-wrap: wrap;
         }
-        .section-title-group { display: flex; align-items: center; gap: 9px; }
+        .section-title-group { display: flex; flex-direction: column; gap: 2px; }
         .section-head h2 { margin: 0; font-size: 0.98rem; font-weight: 700; color: #0B4F5C; }
-        .count-pill {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px 9px;
-            border-radius: 999px;
-            background: #E6F8FC;
-            color: #0B4F5C;
-            font-size: 0.74rem;
-            font-weight: 700;
+        .section-subtitle {
+            font-size: 0.78rem;
+            color: #475569;
+            font-variant-numeric: tabular-nums;
         }
         .table-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .tab-chip {
@@ -398,7 +418,8 @@
             color: #1E293B;
         }
         tbody tr.rec-row { cursor: pointer; transition: background-color 0.12s ease; }
-        tbody tr.rec-row:hover { background: #F8FAFC; }
+        tbody tr.rec-row:hover, tbody tr.rec-row:focus { background: #F8FAFC; outline: none; }
+        tbody tr.rec-row:focus-visible { box-shadow: inset 3px 0 0 #078CA9; background: #F0FAFC; }
         tbody tr.rec-row.selected { background: #E6F8FC; }
         tbody tr.rec-row.selected td:first-child { box-shadow: inset 3px 0 0 #078CA9; }
 
@@ -410,7 +431,7 @@
         }
         .authority-cell { font-weight: 600; color: #0B4F5C; white-space: nowrap; }
 
-        /* Badges (apenas estado/regra) */
+        /* Paleta única de pílulas (apenas estado/regra) */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -421,9 +442,9 @@
             border: 1px solid transparent;
             white-space: nowrap;
         }
-        .b-ok { background: #E6F8FC; border-color: #A5E8F7; color: #0B4F5C; }
+        .b-ok { background: #DCFCE7; border-color: #BBF7D0; color: #15803D; }
         .b-err { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
-        .b-sin { background: #FFFBEB; border-color: #FDE68A; color: #B45309; }
+        .b-sin { background: #FEF3C7; border-color: #FDE68A; color: #B45309; }
         .b-rec { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
         .nap-text-ok { font-size: 0.82rem; font-weight: 500; color: #0B4F5C; white-space: nowrap; }
         .nap-text-muted { font-size: 0.82rem; color: #475569; white-space: nowrap; }
@@ -619,7 +640,7 @@
             display: inline-block;
             flex-shrink: 0;
         }
-        .td-ok { background: #078CA9; }
+        .td-ok { background: #15803D; }
         .td-err { background: #DC2626; }
         .td-skip { background: #CBD5E1; }
 
@@ -778,7 +799,7 @@
             font-size: 0.75rem;
             font-weight: 700;
         }
-        .vc-pass .val-status-pill { background: #078CA9; color: #FFFFFF; }
+        .vc-pass .val-status-pill { background: #15803D; color: #FFFFFF; }
         .vc-fail .val-status-pill { background: #DC2626; color: #FFFFFF; }
         .vc-skip .val-status-pill { background: #CBD5E1; color: #475569; }
         .val-card-desc {
@@ -1000,7 +1021,7 @@
         }
     </style>
 </head>
-<body th:attr="data-auto-open-index=${autoOpenIndex}">
+<body th:attr="data-auto-open-index=${autoOpenIndex},data-auto-open-phase=${autoOpenPhase},data-total-pipeline=${metricas.totalRecebidosP1}">
 <div class="app-shell">
     <aside class="sidebar">
         <a th:href="@{/painel}" class="sidebar-brand">
@@ -1013,7 +1034,7 @@
 
         <nav class="sidebar-nav" aria-label="Navegação principal">
             <span class="nav-section-label">Monitorização</span>
-            <a th:href="@{/painel#resumo}" class="nav-link">
+            <a th:href="@{/painel}" class="nav-link">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="3" width="7" height="7" rx="1.5"/>
                     <rect x="14" y="3" width="7" height="7" rx="1.5"/>
@@ -1032,7 +1053,7 @@
                 </svg>
                 <span>Transformação &amp; Pipeline</span>
             </a>
-            <a th:href="@{/painel#rejeitados}" class="nav-link">
+            <a th:href="@{/painel/rejeitados}" class="nav-link">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="9"/>
                     <line x1="12" y1="8" x2="12" y2="12"/>
@@ -1040,12 +1061,23 @@
                 </svg>
                 <span>Registos Rejeitados</span>
             </a>
-            <a th:href="@{/painel#aceites}" class="nav-link">
+            <a th:href="@{/painel/aceites}" class="nav-link">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
                     <polyline points="22 4 12 14.01 9 11.01"/>
                 </svg>
                 <span>Registos Aceites</span>
+            </a>
+
+            <span class="nav-section-label nav-gap">Governação</span>
+            <a th:href="@{/painel/auditoria}" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="13" y2="17"/>
+                </svg>
+                <span>Auditoria</span>
             </a>
         </nav>
 
@@ -1139,55 +1171,67 @@
                         </svg>
                     </span>
 
-                    <div class="step-item">
+                    <div class="step-item" title="Agrupamento automático por autoridade/lote em conjuntos NeTEx (estático) e SIRI (tempo real)">
                         <span class="step-num">P3</span>
                         <div class="step-body">
                             <div class="step-name">Exportação NAP</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalExportadosP3}">0</span>
                                 <span class="step-sub"
-                                      th:text="${'registos (' + metricas.conjuntosConfirmadosP3 + (metricas.conjuntosConfirmadosP3 == 1 ? ' lote NeTEx/SIRI)' : ' lotes NeTEx/SIRI)')}">registos (0 lotes NeTEx/SIRI)</span>
+                                      th:text="${'registos · ' + metricas.conjuntosNetexP3 + ' NeTEx + ' + metricas.conjuntosSiriP3 + ' SIRI'}">registos · 0 NeTEx + 0 SIRI</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 2. Submissão de amostras reais do MAP -->
-            <section class="demo-hero" aria-label="Submissão de amostras reais do MAP">
-                <div class="demo-row">
-                    <div class="demo-copy">
-                        <h2>Submissão de amostras reais do MAP</h2>
-                        <p>Envia amostras GTFS reais do Minho (CSV e JSON) diretamente para <code>n1-ingestao</code>.</p>
+            <!-- 2. Ferramentas de demonstração recolhíveis -->
+            <details class="demo-details" th:open="${demoMensagem != null}">
+                <summary>
+                    <span class="demo-summary-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        <span>Ferramentas de demonstração — Submeter amostras reais do MAP</span>
+                    </span>
+                    <span class="demo-summary-hint">Expandir / recolher ▾</span>
+                </summary>
+                <div class="demo-hero" aria-label="Submissão de amostras reais do MAP">
+                    <div class="demo-row">
+                        <div class="demo-copy">
+                            <h2>Submissão de amostras reais do MAP</h2>
+                            <p>Envia amostras GTFS reais do Minho (CSV e JSON) diretamente para <code>n1-ingestao</code>.</p>
+                        </div>
+                        <form method="post" th:action="@{/painel/transformacao/ingerir}" class="demo-form" id="formDemoReal">
+                            <select id="autoridadeDemo" name="autoridadeDemo" class="demo-select" aria-label="Selecionar entidade do MAP">
+                                <option value="TODAS" th:if="${isGlobal}">Todas as entidades do MAP (6 fontes reais)</option>
+                                <option th:each="a : ${amostras}"
+                                        th:value="${a.autoridadeId}"
+                                        th:text="${a.nomeExibicao}"
+                                        th:selected="${filtroAutoridade == a.autoridadeId}"></option>
+                            </select>
+                            <button type="submit" class="btn-demo" id="btnIngerirDemo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                                <span>Submeter amostras reais do MAP</span>
+                            </button>
+                        </form>
                     </div>
-                    <form method="post" th:action="@{/painel/transformacao/ingerir}" class="demo-form" id="formDemoReal">
-                        <select id="autoridadeDemo" name="autoridadeDemo" class="demo-select" aria-label="Selecionar entidade do MAP">
-                            <option value="TODAS" th:if="${isGlobal}">Todas as entidades do MAP (6 fontes reais)</option>
-                            <option th:each="a : ${amostras}"
-                                    th:value="${a.autoridadeId}"
-                                    th:text="${a.nomeExibicao}"
-                                    th:selected="${filtroAutoridade == a.autoridadeId}"></option>
-                        </select>
-                        <button type="submit" class="btn-demo" id="btnIngerirDemo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polygon points="5 3 19 12 5 21 5 3"/>
-                            </svg>
-                            <span>Submeter amostras reais do MAP</span>
-                        </button>
-                    </form>
-                </div>
 
-                <div th:if="${demoMensagem != null}"
-                     th:class="${demoSucesso ? 'flash-banner flash-ok' : 'flash-banner flash-err'}"
-                     th:text="${demoMensagem}">Resultado da ingestão</div>
-            </section>
+                    <div th:if="${demoMensagem != null}"
+                         th:class="${demoSucesso ? 'flash-banner flash-ok' : 'flash-banner flash-err'}"
+                         th:text="${demoMensagem}">Resultado da ingestão</div>
+                </div>
+            </details>
 
             <!-- 3. Tabela Registos Processados -->
             <section class="card" aria-label="Registos processados no pipeline">
                 <div class="section-head">
                     <div class="section-title-group">
                         <h2>Registos Processados</h2>
-                        <span class="count-pill" id="badgeTotalVisivel" th:text="${#lists.size(registos)}">0</span>
+                        <span class="section-subtitle" id="subtituloTotalVisivel"
+                              th:text="${'A mostrar os ' + #lists.size(registos) + ' mais recentes de ' + metricas.totalRecebidosP1 + ' registos'}">A mostrar os 0 mais recentes de 0 registos</span>
                     </div>
                     <div class="table-controls">
                         <button type="button" class="tab-chip active" data-filter="ALL">Todos</button>
@@ -1228,9 +1272,9 @@
                             <tbody id="tabelaTransformacao">
                             <tr th:each="r, stat : ${registos}"
                                 class="rec-row"
+                                tabindex="0"
                                 th:attr="data-index=${stat.index},data-estado=${r.estado},data-formato=${r.formatoEntrada}">
-                                <td class="mono"
-                                    th:text="${#strings.length(r.timestamp) >= 19 ? #strings.replace(#strings.substring(r.timestamp, 0, 19), 'T', ' ') : r.timestamp}">2026-12-09 21:00:00</td>
+                                <td class="mono" th:text="${ui.dataPt(r.timestamp)}">10/12/2026 00:00:00</td>
                                 <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
                                 <td class="mono" th:text="${r.formatoEntrada}">CSV</td>
                                 <td class="mono" th:text="${r.linhaId != null ? r.linhaId : '—'}">995</td>
@@ -1466,7 +1510,8 @@
         }
 
         var allRows = Array.prototype.slice.call(document.querySelectorAll('#tabelaTransformacao tr.rec-row'));
-        var badgeTotal = document.getElementById('badgeTotalVisivel');
+        var subtituloTotal = document.getElementById('subtituloTotalVisivel');
+        var totalPipelineGlobal = parseInt(document.body.getAttribute('data-total-pipeline'), 10) || allRows.length;
         var pager = document.getElementById('pagerTransformacao');
         var infoEl = pager ? pager.querySelector('.pager-info') : null;
         var numEl = pager ? pager.querySelector('.pager-num') : null;
@@ -1475,6 +1520,8 @@
 
         // Modal refs
         var modal = document.getElementById('modalInspecao');
+        var modalDialog = modal ? modal.querySelector('.modal-dialog') : null;
+        var lastFocusedEl = null;
         var btnFechar = document.getElementById('btnFecharModal');
         var modalTitulo = document.getElementById('modalTitulo');
         var modalEstadoBadge = document.getElementById('modalEstadoBadge');
@@ -1494,7 +1541,14 @@
 
         function formatTs(ts) {
             if (!ts) return '—';
-            return ts.length >= 19 ? ts.substring(0, 19).replace('T', ' ') + ' UTC' : ts;
+            if (ts.length >= 19 && ts.charAt(4) === '-' && ts.charAt(7) === '-') {
+                var ano = ts.substring(0, 4);
+                var mes = ts.substring(5, 7);
+                var dia = ts.substring(8, 10);
+                var hora = ts.substring(11, 19);
+                return dia + '/' + mes + '/' + ano + ' ' + hora + ' UTC';
+            }
+            return ts;
         }
 
         function extrairCamposOrigem(item) {
@@ -1656,9 +1710,10 @@
             }
         }
 
-        function abrirModal(idx) {
+        function abrirModal(idx, initialPhase) {
             var item = registosData[idx];
             if (!item || !modal) return;
+            lastFocusedEl = document.activeElement;
 
             allRows.forEach(function (r) {
                 var rIdx = parseInt(r.getAttribute('data-index'), 10);
@@ -1823,17 +1878,22 @@
             }
             if (codeNap) codeNap.textContent = item.payloadNap || '';
 
-            // Reset <details> closed & start on Phase 1
+            // Reset <details> closed & start on requested phase (default 0)
             modal.querySelectorAll('details.code-drawer').forEach(function (d) { d.open = false; });
-            setTabPhase(0);
+            var faseInicial = typeof initialPhase === 'number' && !isNaN(initialPhase) ? initialPhase : 0;
+            setTabPhase(faseInicial);
             modal.classList.add('open');
             document.body.classList.add('modal-open');
+            if (btnFechar) btnFechar.focus();
         }
 
         function fecharModal() {
             if (!modal) return;
             modal.classList.remove('open');
             document.body.classList.remove('modal-open');
+            if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                lastFocusedEl.focus();
+            }
         }
 
         if (btnFechar) btnFechar.addEventListener('click', fecharModal);
@@ -1843,8 +1903,25 @@
             });
         }
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+            if (!modal || !modal.classList.contains('open')) return;
+            if (e.key === 'Escape') {
                 fecharModal();
+                return;
+            }
+            if (e.key === 'Tab' && modalDialog) {
+                var focusables = Array.prototype.slice.call(
+                    modalDialog.querySelectorAll('button:not([disabled]), [href], summary, [tabindex]:not([tabindex="-1"])')
+                ).filter(function (el) { return el.offsetParent !== null; });
+                if (focusables.length === 0) return;
+                var first = focusables[0];
+                var last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
             }
         });
 
@@ -1890,7 +1967,13 @@
                 filtered[i].style.display = '';
             }
 
-            if (badgeTotal) badgeTotal.textContent = String(total);
+            if (subtituloTotal) {
+                if (currentFilter === 'ALL') {
+                    subtituloTotal.textContent = 'A mostrar os ' + total + ' mais recentes de ' + totalPipelineGlobal + ' registos';
+                } else {
+                    subtituloTotal.textContent = 'A mostrar ' + total + ' registo(s) filtrados da amostra recente (' + totalPipelineGlobal + ' no total)';
+                }
+            }
             if (infoEl) {
                 infoEl.textContent = total === 0
                     ? '0 registos'
@@ -1904,14 +1987,21 @@
         allRows.forEach(function (tr) {
             tr.addEventListener('click', function () {
                 var idx = parseInt(tr.getAttribute('data-index'), 10);
-                if (!isNaN(idx)) abrirModal(idx);
+                if (!isNaN(idx)) abrirModal(idx, 0);
+            });
+            tr.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    var idx = parseInt(tr.getAttribute('data-index'), 10);
+                    if (!isNaN(idx)) abrirModal(idx, 0);
+                }
             });
             var btn = tr.querySelector('.btn-inspect');
             if (btn) {
                 btn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     var idx = parseInt(btn.getAttribute('data-index'), 10);
-                    if (!isNaN(idx)) abrirModal(idx);
+                    if (!isNaN(idx)) abrirModal(idx, 0);
                 });
             }
         });
@@ -1940,10 +2030,12 @@
         }
 
         var autoOpenRaw = document.body.getAttribute('data-auto-open-index');
+        var autoPhaseRaw = document.body.getAttribute('data-auto-open-phase');
+        var autoPhase = autoPhaseRaw !== null && autoPhaseRaw !== '' ? parseInt(autoPhaseRaw, 10) : 0;
         if (autoOpenRaw !== null && autoOpenRaw !== '') {
             var autoIdx = parseInt(autoOpenRaw, 10);
             if (!isNaN(autoIdx) && registosData[autoIdx]) {
-                abrirModal(autoIdx);
+                abrirModal(autoIdx, isNaN(autoPhase) ? 0 : autoPhase);
             }
         }
     })();

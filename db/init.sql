@@ -89,6 +89,12 @@ CREATE TABLE IF NOT EXISTS registos_validos (
 CREATE INDEX IF NOT EXISTS idx_validos_autoridade_data
     ON registos_validos (autoridade_id, timestamp_validacao DESC);
 
+CREATE INDEX IF NOT EXISTS idx_validos_estado_data
+    ON registos_validos (estado_validacao, timestamp_validacao DESC);
+
+CREATE INDEX IF NOT EXISTS idx_validos_lote
+    ON registos_validos (id_lote);
+
 CREATE INDEX IF NOT EXISTS idx_validos_fluxo_evento
     ON registos_validos (tipo_fluxo, timestamp_evento DESC);
 
@@ -117,6 +123,12 @@ CREATE INDEX IF NOT EXISTS idx_rejeitados_autoridade_data
 
 CREATE INDEX IF NOT EXISTS idx_rejeitados_regra
     ON registos_rejeitados (codigo_regra);
+
+CREATE INDEX IF NOT EXISTS idx_rejeitados_autoridade_regra_campo
+    ON registos_rejeitados (autoridade_id, codigo_regra, campo_afetado);
+
+CREATE INDEX IF NOT EXISTS idx_rejeitados_lote
+    ON registos_rejeitados (id_lote);
 
 -- -----------------------------------------------------------------------------
 -- 5. P3 - Fila Persistente e Historico de Exportacao NAP ({O.3.0.4.d})
@@ -188,6 +200,21 @@ CREATE TABLE IF NOT EXISTS auditoria_config (
     valor_novo             JSONB        NOT NULL,
     data_hora              TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS audit_log (
+    id                     BIGSERIAL    PRIMARY KEY,
+    timestamp_utc          TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    utilizador             VARCHAR(160) NOT NULL,
+    acao                   VARCHAR(48)  NOT NULL,
+    entidade               VARCHAR(128) NOT NULL,
+    detalhe                TEXT         NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_audit_log_timestamp
+    ON audit_log (timestamp_utc DESC);
+
+CREATE INDEX IF NOT EXISTS idx_audit_log_entidade_ts
+    ON audit_log (entidade, timestamp_utc DESC);
 
 -- =============================================================================
 -- SEED INICIAL (Codigos oficiais: AT-BRAGA, AT-B, SIMULADOR)

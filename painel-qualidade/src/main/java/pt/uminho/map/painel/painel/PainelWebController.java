@@ -15,8 +15,9 @@ import pt.uminho.map.painel.acessos.ControladorAcessos;
 import pt.uminho.map.painel.acessos.SessaoUtilizador;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
-import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -62,7 +63,7 @@ public class PainelWebController {
             Map.entry("DESCONHECIDA", "Entidade Não Registada")
     );
 
-    private static final Set<String> ENTIDADES_REAIS_MAP = Set.of(
+    public static final Set<String> ENTIDADES_REAIS_MAP = Set.of(
             "AT-BRAGA",
             "AT-BARCELOS",
             "AT-FAMALICAO",
@@ -71,21 +72,23 @@ public class PainelWebController {
             "AT-CIM-CAVADO"
     );
 
-    private static final ZoneId ZONA_LISBOA = ZoneId.of("Europe/Lisbon");
-    private static final DateTimeFormatter FMT_HORA = DateTimeFormatter.ofPattern("HH:mm").withZone(ZONA_LISBOA);
-    private static final DateTimeFormatter FMT_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZONA_LISBOA);
+    private static final DateTimeFormatter FMT_PT_MIN = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneOffset.UTC);
+    private static final DateTimeFormatter FMT_PT_SEG = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss").withZone(ZoneOffset.UTC);
 
     private final ControladorAcessos controladorAcessos;
     private final ControladorPainel controladorPainel;
     private final RepositorioPainel repositorioPainel;
+    private final RepositorioAuditoria repositorioAuditoria;
 
     public PainelWebController(
             ControladorAcessos controladorAcessos,
             ControladorPainel controladorPainel,
-            RepositorioPainel repositorioPainel) {
+            RepositorioPainel repositorioPainel,
+            RepositorioAuditoria repositorioAuditoria) {
         this.controladorAcessos = controladorAcessos;
         this.controladorPainel = controladorPainel;
         this.repositorioPainel = repositorioPainel;
+        this.repositorioAuditoria = repositorioAuditoria;
     }
 
     @GetMapping("/")
@@ -110,6 +113,12 @@ public class PainelWebController {
             return "redirect:/login?erro=1";
         }
         httpSession.setAttribute(SESSION_TOKEN_KEY, sessao.get().token());
+        repositorioAuditoria.registar(
+                sessao.get().nome(),
+                "LOGIN",
+                sessao.get().autoridadeId(),
+                "Sessão iniciada no Painel de Qualidade (" + sessao.get().perfil() + ")."
+        );
         return "redirect:/painel";
     }
 
@@ -129,6 +138,47 @@ public class PainelWebController {
             @RequestParam(name = "dataInicio", required = false) String dataInicio,
             @RequestParam(name = "dataFim", required = false) String dataFim,
             @RequestParam(name = "vista", required = false) String vista,
+            @RequestParam(name = "ambito", required = false) String ambito,
+            HttpSession httpSession,
+            Model model) {
+
+        return renderizarPainel(autoridade, estado, motivo, dataInicio, dataFim, vista, ambito, httpSession, model);
+    }
+
+    @GetMapping("/painel/rejeitados")
+    public String mostrarRejeitados(
+            @RequestParam(name = "autoridade", required = false) String autoridade,
+            @RequestParam(name = "estado", defaultValue = "TODOS") String estado,
+            @RequestParam(name = "motivo", required = false) String motivo,
+            @RequestParam(name = "dataInicio", required = false) String dataInicio,
+            @RequestParam(name = "dataFim", required = false) String dataFim,
+            HttpSession httpSession,
+            Model model) {
+
+        return renderizarPainel(autoridade, estado, motivo, dataInicio, dataFim, "rejeitados", null, httpSession, model);
+    }
+
+    @GetMapping("/painel/aceites")
+    public String mostrarAceites(
+            @RequestParam(name = "autoridade", required = false) String autoridade,
+            @RequestParam(name = "estado", defaultValue = "TODOS") String estado,
+            @RequestParam(name = "motivo", required = false) String motivo,
+            @RequestParam(name = "dataInicio", required = false) String dataInicio,
+            @RequestParam(name = "dataFim", required = false) String dataFim,
+            HttpSession httpSession,
+            Model model) {
+
+        return renderizarPainel(autoridade, estado, motivo, dataInicio, dataFim, "aceites", null, httpSession, model);
+    }
+
+    private String renderizarPainel(
+            String autoridade,
+            String estado,
+            String motivo,
+            String dataInicio,
+            String dataFim,
+            String vista,
+            String ambito,
             HttpSession httpSession,
             Model model) {
 
@@ -141,41 +191,6 @@ public class PainelWebController {
         SessaoUtilizador sessao = sessaoOpt.get();
         boolean isGlobal = "GLOBAL".equalsIgnoreCase(sessao.autoridadeId());
         String autoridadeEfetiva = controladorPainel.resolverAutoridadeEfetiva(sessao, autoridade);
-
-        ResumoQualidade resumo = repositorioPainel.obterResumo(autoridadeEfetiva, dataInicio, dataFim, motivo);
-        List<RegistoRejeicaoView> rejeicoes = "ACEITES".equalsIgnoreCase(estado)
-                ? List.of()
-                : repositorioPainel.listarRejeicoes(autoridadeEfetiva, dataInicio, dataFim, motivo, 100);
-        List<RegistoAceiteView> aceites = "REJEITADOS".equalsIgnoreCase(estado)
-                ? List.of()
-                : repositorioPainel.listarAceites(autoridadeEfetiva, dataInicio, dataFim, 100);
-
-        List<String> codigosRegra = repositorioPainel.listarCodigosRegraDisponiveis();
-        Map<String, String> rotulosRegras = new LinkedHashMap<>();
-        for (String cod : codigosRegra) {
-            rotulosRegras.put(cod, formatarRotuloRegra(cod));
-        }
-        List<ResumoMotivoView> topMotivos = repositorioPainel.listarTopMotivosRejeicao(
-                autoridadeEfetiva, dataInicio, dataFim, motivo, 6
-        );
-        List<ResumoAutoridadeView> resumoAutoridades = repositorioPainel.listarResumoPorAutoridade(
-                autoridadeEfetiva, dataInicio, dataFim
-        );
-        List<ResumoAutoridadeView> resumoAutoridadesReais = new ArrayList<>();
-        List<ResumoAutoridadeView> resumoAutoridadesSimulacao = new ArrayList<>();
-        for (ResumoAutoridadeView item : resumoAutoridades) {
-            String cod = item.autoridadeId() != null ? item.autoridadeId().trim().toUpperCase(Locale.ROOT) : "";
-            if (ENTIDADES_REAIS_MAP.contains(cod)) {
-                resumoAutoridadesReais.add(item);
-            } else {
-                resumoAutoridadesSimulacao.add(item);
-            }
-        }
-
-        Instant ultimaAtualizacao = repositorioPainel.obterUltimaAtualizacao(autoridadeEfetiva)
-                .orElseGet(Instant::now);
-        String horaAtualizacao = FMT_HORA.format(ultimaAtualizacao);
-        String dataHoraAtualizacao = FMT_DATA_HORA.format(ultimaAtualizacao);
 
         boolean temFiltrosAtivos = (autoridade != null && !autoridade.isBlank())
                 || (motivo != null && !motivo.isBlank())
@@ -196,17 +211,79 @@ public class PainelWebController {
             vistaAtiva = "resumo";
         }
 
+        // Âmbito por defeito no Resumo de Qualidade para utilizadores globais: "reais" (Entidades Reais do MAP)
+        String ambitoAtivo = (!isGlobal || autoridadeEfetiva != null)
+                ? "todos"
+                : ("todos".equalsIgnoreCase(ambito) ? "todos" : "reais");
+        Set<String> filtroConjuntoDashboard = ("reais".equals(ambitoAtivo) && isGlobal && autoridadeEfetiva == null)
+                ? ENTIDADES_REAIS_MAP
+                : null;
+
+        ResumoQualidade resumoGlobal = repositorioPainel.obterResumo(autoridadeEfetiva, dataInicio, dataFim, motivo);
+        ResumoQualidade resumoReais = (isGlobal && autoridadeEfetiva == null)
+                ? repositorioPainel.obterResumoParaAutoridades(ENTIDADES_REAIS_MAP, dataInicio, dataFim, motivo)
+                : resumoGlobal;
+        ResumoQualidade resumoDashboard = (filtroConjuntoDashboard != null) ? resumoReais : resumoGlobal;
+
+        ConjuntosNapResumo conjuntosNap = repositorioPainel.obterConjuntosNapResumo(autoridadeEfetiva, filtroConjuntoDashboard);
+        Iso19157Scorecard scorecard = repositorioPainel.obterScorecardIso19157(
+                autoridadeEfetiva, filtroConjuntoDashboard, dataInicio, dataFim
+        );
+
+        List<RegistoRejeicaoView> rejeicoes = "ACEITES".equalsIgnoreCase(estado)
+                ? List.of()
+                : repositorioPainel.listarRejeicoes(autoridadeEfetiva, dataInicio, dataFim, motivo, 100, 0);
+        List<RejeicaoAgrupadaView> rejeicoesAgrupadas = "ACEITES".equalsIgnoreCase(estado)
+                ? List.of()
+                : repositorioPainel.listarRejeicoesAgrupadas(autoridadeEfetiva, dataInicio, dataFim, motivo, 100);
+        List<RegistoAceiteView> aceites = "REJEITADOS".equalsIgnoreCase(estado)
+                ? List.of()
+                : repositorioPainel.listarAceites(autoridadeEfetiva, dataInicio, dataFim, 100, 0);
+
+        List<String> codigosRegra = repositorioPainel.listarCodigosRegraDisponiveis();
+        Map<String, String> rotulosRegras = new LinkedHashMap<>();
+        for (String cod : codigosRegra) {
+            rotulosRegras.put(cod, formatarRotuloRegra(cod));
+        }
+        List<ResumoMotivoView> topMotivos = repositorioPainel.listarTopMotivosRejeicao(
+                autoridadeEfetiva, filtroConjuntoDashboard, dataInicio, dataFim, motivo, 6
+        );
+        List<ResumoAutoridadeView> resumoAutoridades = repositorioPainel.listarResumoPorAutoridade(
+                autoridadeEfetiva, dataInicio, dataFim
+        );
+        List<ResumoAutoridadeView> resumoAutoridadesReais = new ArrayList<>();
+        List<ResumoAutoridadeView> resumoAutoridadesSimulacao = new ArrayList<>();
+        for (ResumoAutoridadeView item : resumoAutoridades) {
+            String cod = item.autoridadeId() != null ? item.autoridadeId().trim().toUpperCase(Locale.ROOT) : "";
+            if (ENTIDADES_REAIS_MAP.contains(cod)) {
+                resumoAutoridadesReais.add(item);
+            } else {
+                resumoAutoridadesSimulacao.add(item);
+            }
+        }
+
+        Instant ultimaIngestao = repositorioPainel.obterUltimaAtualizacao(autoridadeEfetiva)
+                .orElseGet(Instant::now);
+        String ultimaIngestaoUtc = FMT_PT_MIN.format(ultimaIngestao) + " UTC";
+        String tempoRelativo = formatarTempoRelativo(ultimaIngestao, Instant.now());
+
         model.addAttribute("sessao", sessao);
         model.addAttribute("isGlobal", isGlobal);
-        model.addAttribute("resumo", resumo);
+        model.addAttribute("resumo", resumoDashboard);
+        model.addAttribute("resumoGlobal", resumoGlobal);
+        model.addAttribute("resumoReais", resumoReais);
+        model.addAttribute("ambitoAtivo", ambitoAtivo);
+        model.addAttribute("conjuntosNap", conjuntosNap);
+        model.addAttribute("scorecard", scorecard);
         model.addAttribute("rejeicoes", rejeicoes);
+        model.addAttribute("rejeicoesAgrupadas", rejeicoesAgrupadas);
         model.addAttribute("aceites", aceites);
         model.addAttribute("topMotivos", topMotivos);
         model.addAttribute("resumoAutoridades", resumoAutoridades);
         model.addAttribute("resumoAutoridadesReais", resumoAutoridadesReais);
         model.addAttribute("resumoAutoridadesSimulacao", resumoAutoridadesSimulacao);
-        model.addAttribute("horaAtualizacao", horaAtualizacao);
-        model.addAttribute("dataHoraAtualizacao", dataHoraAtualizacao);
+        model.addAttribute("ultimaIngestaoUtc", ultimaIngestaoUtc);
+        model.addAttribute("tempoRelativo", tempoRelativo);
         model.addAttribute("nomesEntidades", NOMES_ENTIDADES);
         model.addAttribute("vistaAtiva", vistaAtiva);
         model.addAttribute("autoridades", isGlobal ? repositorioPainel.listarAutoridadesDisponiveis() : List.of(sessao.autoridadeId()));
@@ -220,6 +297,27 @@ public class PainelWebController {
         model.addAttribute("filtroDataFim", dataFim != null ? dataFim : "");
 
         return "painel";
+    }
+
+    @GetMapping("/painel/auditoria")
+    public String mostrarAuditoria(HttpSession httpSession, Model model) {
+        String token = (String) httpSession.getAttribute(SESSION_TOKEN_KEY);
+        Optional<SessaoUtilizador> sessaoOpt = controladorAcessos.obterSessao(token);
+        if (sessaoOpt.isEmpty()) {
+            return "redirect:/login";
+        }
+        SessaoUtilizador sessao = sessaoOpt.get();
+        boolean isGlobal = "GLOBAL".equalsIgnoreCase(sessao.autoridadeId());
+        List<AuditLogEntry> eventos = repositorioAuditoria.listarRecentes(
+                isGlobal ? null : sessao.autoridadeId(),
+                sessao.nome(),
+                100
+        );
+
+        model.addAttribute("sessao", sessao);
+        model.addAttribute("isGlobal", isGlobal);
+        model.addAttribute("eventos", eventos);
+        return "auditoria";
     }
 
     @GetMapping("/painel/rejeicoes/exportar")
@@ -244,6 +342,13 @@ public class PainelWebController {
                 autoridadeEfetiva, dataInicio, dataFim, motivo
         );
 
+        repositorioAuditoria.registar(
+                sessao.nome(),
+                "EXPORTACAO_CSV",
+                autoridadeEfetiva != null ? autoridadeEfetiva : "GLOBAL",
+                "Exportação de " + lista.size() + " registo(s) rejeitado(s) para rejeicoes-map.csv."
+        );
+
         StringBuilder csv = new StringBuilder();
         csv.append("data_hora,autoridade,lote,id_registo,codigo_regra,fase,campo_afetado,motivo\n");
         for (RegistoRejeicaoView r : lista) {
@@ -265,18 +370,6 @@ public class PainelWebController {
                 .body(bytes);
     }
 
-    private static String escaparCsv(String valor) {
-        if (valor == null) {
-            return "";
-        }
-        boolean precisaAspas = valor.contains(",") || valor.contains("\"")
-                || valor.contains("\n") || valor.contains("\r");
-        if (!precisaAspas) {
-            return valor;
-        }
-        return "\"" + valor.replace("\"", "\"\"") + "\"";
-    }
-
     @GetMapping("/painel/rejeicoes/{idRejeicao}")
     public String detalheRejeicaoWeb(
             @PathVariable String idRejeicao,
@@ -291,11 +384,21 @@ public class PainelWebController {
 
         Optional<RegistoRejeicaoView> rejOpt = repositorioPainel.procurarRejeicaoPorId(idRejeicao);
         if (rejOpt.isEmpty() || !controladorAcessos.podeAcederAutoridade(token, rejOpt.get().autoridadeId())) {
-            return "redirect:/painel";
+            return "redirect:/painel/rejeitados";
         }
 
+        RegistoRejeicaoView rej = rejOpt.get();
+        repositorioAuditoria.registar(
+                sessaoOpt.get().nome(),
+                "CONSULTA_DETALHE",
+                rej.autoridadeId(),
+                "Consulta do detalhe da rejeição " + encurtarId(rej.idRejeicao()) + " (" + rej.codigoRegra() + ")."
+        );
+
         model.addAttribute("sessao", sessaoOpt.get());
-        model.addAttribute("rejeicao", rejOpt.get());
+        model.addAttribute("rejeicao", rej);
+        model.addAttribute("nomesEntidades", NOMES_ENTIDADES);
+        model.addAttribute("entidadeFormatada", formatarEntidadeFonte(rej.autoridadeId(), rej.idFonte()));
         return "rejeicao-detalhe";
     }
 
@@ -313,12 +416,21 @@ public class PainelWebController {
 
         Optional<RegistoAceiteDetalheView> aceiteOpt = repositorioPainel.procurarAceitePorId(idRegisto);
         if (aceiteOpt.isEmpty() || !controladorAcessos.podeAcederAutoridade(token, aceiteOpt.get().autoridadeId())) {
-            return "redirect:/painel#aceites";
+            return "redirect:/painel/aceites";
         }
 
+        RegistoAceiteDetalheView aceite = aceiteOpt.get();
+        repositorioAuditoria.registar(
+                sessaoOpt.get().nome(),
+                "CONSULTA_DETALHE",
+                aceite.autoridadeId(),
+                "Consulta do detalhe do registo aceite " + encurtarId(aceite.idRegisto()) + " (linha " + aceite.linhaId() + ")."
+        );
+
         model.addAttribute("sessao", sessaoOpt.get());
-        model.addAttribute("aceite", aceiteOpt.get());
+        model.addAttribute("aceite", aceite);
         model.addAttribute("nomesEntidades", NOMES_ENTIDADES);
+        model.addAttribute("entidadeFormatada", formatarEntidadeFonte(aceite.autoridadeId(), aceite.idFonte()));
         return "aceite-detalhe";
     }
 
@@ -328,5 +440,74 @@ public class PainelWebController {
         }
         String descricao = DESCRICOES_REGRAS.get(codigoRegra);
         return descricao != null ? descricao + " (" + codigoRegra + ")" : codigoRegra;
+    }
+
+    public static String formatarEntidadeFonte(String autoridadeId, String idFonte) {
+        String aut = autoridadeId != null ? autoridadeId.trim() : "";
+        String nome = NOMES_ENTIDADES.get(aut);
+        String base = (nome != null) ? (nome + " · " + aut) : aut;
+        if (idFonte != null && !idFonte.isBlank() && !idFonte.trim().equalsIgnoreCase(aut)) {
+            return base + " (" + idFonte.trim() + ")";
+        }
+        return base;
+    }
+
+    public static String formatarDataPt(String iso) {
+        if (iso == null || iso.isBlank()) {
+            return "—";
+        }
+        try {
+            return FMT_PT_SEG.format(Instant.parse(iso.trim()));
+        } catch (Exception e) {
+            if (iso.length() >= 19 && iso.charAt(4) == '-' && iso.charAt(7) == '-') {
+                String ano = iso.substring(0, 4);
+                String mes = iso.substring(5, 7);
+                String dia = iso.substring(8, 10);
+                String hora = iso.substring(11, 19);
+                return dia + "/" + mes + "/" + ano + " " + hora;
+            }
+            return iso;
+        }
+    }
+
+    public static String encurtarId(String id) {
+        if (id == null || id.isBlank()) {
+            return "—";
+        }
+        String t = id.trim();
+        return t.length() > 12 ? t.substring(0, 8) + "…" : t;
+    }
+
+    public static String formatarTempoRelativo(Instant evento, Instant agora) {
+        if (evento == null || agora == null) {
+            return "";
+        }
+        long segs = Math.max(0L, Duration.between(evento, agora).getSeconds());
+        if (segs < 60) {
+            return "agora mesmo";
+        }
+        long mins = segs / 60;
+        if (mins < 60) {
+            return "há " + mins + " min";
+        }
+        long horas = mins / 60;
+        long remMins = mins % 60;
+        if (horas < 24) {
+            return remMins > 0 ? String.format("há %dh%02d", horas, remMins) : ("há " + horas + "h");
+        }
+        long dias = horas / 24;
+        return dias == 1 ? "há 1 dia" : ("há " + dias + " dias");
+    }
+
+    private static String escaparCsv(String valor) {
+        if (valor == null) {
+            return "";
+        }
+        boolean precisaAspas = valor.contains(",") || valor.contains("\"")
+                || valor.contains("\n") || valor.contains("\r");
+        if (!precisaAspas) {
+            return valor;
+        }
+        return "\"" + valor.replace("\"", "\"\"") + "\"";
     }
 }
