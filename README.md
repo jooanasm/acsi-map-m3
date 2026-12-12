@@ -22,6 +22,7 @@ Protótipo funcional do Momento 3 (ACSI — MEGSI 26/27, Grupo 4), implementado 
 - **Plano de Testes e RNF:** [`docs/plano_de_testes.md`](docs/plano_de_testes.md)
 - **Registo de Mudanças (M2 → M3):** [`docs/mudancas.md`](docs/mudancas.md)
 - **Registo de Riscos:** [`docs/riscos.md`](docs/riscos.md)
+- **Guia de Demonstração ao Vivo (`T36`):** [`docs/guia_demo.md`](docs/guia_demo.md)
 
 ## Como Executar (Docker Compose)
 
@@ -39,6 +40,7 @@ Protótipo funcional do Momento 3 (ACSI — MEGSI 26/27, Grupo 4), implementado 
 
 Os scripts PowerShell em `scripts/` executam validações reproduzíveis sobre a pilha Docker ativa:
 
+- [`scripts/demo_transformacao.ps1`](scripts/demo_transformacao.ps1) — Demonstração dedicada da uniformização canónica `{O.2.0.1.c}` (comparação `ANTES` bruto original → conversor `Registry` + latência ms → `DEPOIS` `RegistoCanonico` para CSV, JSON heterogéneo e Tempo Real, além de falhas `NORM-001` e `NORM-002` encaminhadas para `{O.2.1.1.c}`).
 - [`scripts/testar_integracao_e2e.ps1`](scripts/testar_integracao_e2e.ps1) — Validação ponta a ponta da Fase 1 (ingestão CSV/JSON, validação, rejeições, simulador em tempo real, exportação NeTEx/SIRI para NAP, retry após `503` e consumo `INT-04`; 28 verificações).
 - [`scripts/testar_fase2_p4_p5.ps1`](scripts/testar_fase2_p4_p5.ps1) — Validação funcional da Fase 2 (autenticação, vistas do Painel de Qualidade `P4`, isolamento territorial `RES-O02`, API REST Admin `P5`, auditoria e propagação `map.config.updated`; 10 verificações).
 - [`scripts/medir_rnf.ps1`](scripts/medir_rnf.ps1) — Medições formais dos requisitos não funcionais `RNF01–RNF08` (tempos de resposta p95, latência E2E, lote misto, recuperação NAP, elasticidade com `--scale n2-validacao=2`, tolerância a falhas e propagação de regras), guardando os resultados em [`scripts/resultados_rnf_latest.json`](scripts/resultados_rnf_latest.json).

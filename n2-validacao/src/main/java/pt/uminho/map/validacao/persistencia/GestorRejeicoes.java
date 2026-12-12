@@ -63,8 +63,15 @@ public class GestorRejeicoes {
     }
 
     public void processarEGuardar(RegistoRejeitado entrada) {
+        processarEGuardar(entrada, null, null);
+    }
+
+    public void processarEGuardar(RegistoRejeitado entrada, String formatoOrigem, String conversorUsado) {
         RegistoRejeitado r = enriquecer(entrada);
         Timestamp ts = Timestamp.from(Instant.parse(r.dataHoraRejeicao()));
+        String formatoEfetivo = (formatoOrigem != null && !formatoOrigem.isBlank())
+                ? formatoOrigem
+                : cacheConfiguracao.obterConversorPorFonte(r.idFonte()).orElse(null);
 
         jdbcTemplate.update(
                 """
@@ -72,16 +79,18 @@ public class GestorRejeicoes {
                     id_rejeicao, id_registo, id_lote, id_fonte, autoridade_id,
                     fase_falha, codigo_regra, campo_afetado,
                     motivo_tecnico, motivo_nao_tecnico,
-                    origem_desconhecida, payload_original, data_hora_rejeicao
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    origem_desconhecida, payload_original,
+                    formato_origem, conversor_usado, data_hora_rejeicao
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT (id_rejeicao) DO NOTHING
                 """,
                 r.idRejeicao(), r.idRegisto(), r.idLote(), r.idFonte(), r.autoridadeId(),
                 r.faseFalha(), r.codigoRegra(), r.campoAfetado(),
                 r.motivoTecnico(), r.motivoNaoTecnico(),
-                r.origemDesconhecida(), r.payloadOriginal(), ts
+                r.origemDesconhecida(), r.payloadOriginal(),
+                formatoEfetivo, conversorUsado, ts
         );
-        log.info("[N2-REJEICOES] Rejeicao {} guardada ({} / {} / autoridade={})",
-                r.idRejeicao(), r.faseFalha(), r.codigoRegra(), r.autoridadeId());
+        log.info("[N2-REJEICOES] {O.2.1.1.c} Rejeicao {} guardada ({} / {} / autoridade={} / formato={})",
+                r.idRejeicao(), r.faseFalha(), r.codigoRegra(), r.autoridadeId(), formatoEfetivo);
     }
 }

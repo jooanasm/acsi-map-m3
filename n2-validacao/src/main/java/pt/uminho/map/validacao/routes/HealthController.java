@@ -6,7 +6,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pt.uminho.map.validacao.config.CacheConfiguracao;
+import pt.uminho.map.validacao.config.MetricasPipelineN2;
+import pt.uminho.map.validacao.conversores.RegistryConversores;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestController
@@ -14,18 +17,33 @@ import java.util.Map;
 public class HealthController {
 
     private final CacheConfiguracao cacheConfiguracao;
+    private final RegistryConversores registryConversores;
+    private final MetricasPipelineN2 metricasPipeline;
 
-    public HealthController(CacheConfiguracao cacheConfiguracao) {
+    public HealthController(
+            CacheConfiguracao cacheConfiguracao,
+            RegistryConversores registryConversores,
+            MetricasPipelineN2 metricasPipeline) {
         this.cacheConfiguracao = cacheConfiguracao;
+        this.registryConversores = registryConversores;
+        this.metricasPipeline = metricasPipeline;
     }
 
     @GetMapping("/estado")
     public ResponseEntity<Map<String, Object>> estado() {
-        return ResponseEntity.ok(Map.of(
-                "servico", "n2-validacao",
-                "regrasCarregadas", cacheConfiguracao.listarRegras().size(),
-                "regras", cacheConfiguracao.listarRegras()
-        ));
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("servico", "n2-validacao");
+        body.put("conversoresRegistados", registryConversores.listarFormatosSuportados());
+        body.put("fontesConfiguradas", cacheConfiguracao.listarConversoresPorFonte());
+        body.put("regrasCarregadas", cacheConfiguracao.listarRegras().size());
+        body.put("metricasPipeline", metricasPipeline.snapshot());
+        body.put("regras", cacheConfiguracao.listarRegras());
+        return ResponseEntity.ok(body);
+    }
+
+    @GetMapping("/metricas")
+    public ResponseEntity<Map<String, Object>> metricas() {
+        return ResponseEntity.ok(metricasPipeline.snapshot());
     }
 
     @PostMapping("/recarregar-config")
@@ -33,7 +51,8 @@ public class HealthController {
         cacheConfiguracao.recarregar();
         return ResponseEntity.ok(Map.of(
                 "status", "RECARREGADO",
-                "regrasCarregadas", cacheConfiguracao.listarRegras().size()
+                "regrasCarregadas", cacheConfiguracao.listarRegras().size(),
+                "fontesConfiguradas", cacheConfiguracao.listarConversoresPorFonte().size()
         ));
     }
 }

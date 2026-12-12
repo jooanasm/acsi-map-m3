@@ -7,7 +7,9 @@ import org.apache.camel.component.kafka.KafkaConstants;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import pt.uminho.map.validacao.config.CacheConfiguracao;
+import pt.uminho.map.validacao.config.MetricasPipelineN2;
 import pt.uminho.map.validacao.conversores.MotorNormalizacao;
+import pt.uminho.map.validacao.conversores.ResultadoNormalizacao;
 import pt.uminho.map.validacao.model.RegistoBruto;
 import pt.uminho.map.validacao.model.RegistoCanonico;
 import pt.uminho.map.validacao.model.RegistoRejeitado;
@@ -40,6 +42,10 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
 
     private static final String PROP_BRUTO = "mapRegistoBruto";
     private static final String PROP_RAW_BODY = "mapRawBody";
+    private static final String PROP_RASTREIO_NORM = "mapResultadoNormalizacao";
+    private static final String PROP_T0_PIPELINE_NS = "mapT0PipelineNs";
+    private static final String HDR_FORMATO_ORIGEM = "X-Formato-Origem";
+    private static final String HDR_CONVERSOR_USADO = "X-Conversor-Usado";
 
     private final ObjectMapper objectMapper;
     private final MotorNormalizacao motorNormalizacao;
@@ -48,6 +54,7 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
     private final RepositorioRegistosValidos repositorioValidos;
     private final GestorRejeicoes gestorRejeicoes;
     private final CacheConfiguracao cacheConfiguracao;
+    private final MetricasPipelineN2 metricas;
 
     @Value("${map.topics.ingest-raw:map.ingest.raw}")
     private String topicoRaw;
@@ -71,7 +78,8 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
             MotorValidacaoSemantica motorValidacaoSemantica,
             RepositorioRegistosValidos repositorioValidos,
             GestorRejeicoes gestorRejeicoes,
-            CacheConfiguracao cacheConfiguracao) {
+            CacheConfiguracao cacheConfiguracao,
+            MetricasPipelineN2 metricas) {
         this.objectMapper = objectMapper;
         this.motorNormalizacao = motorNormalizacao;
         this.motorValidacaoSintatica = motorValidacaoSintatica;
@@ -79,6 +87,7 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
         this.repositorioValidos = repositorioValidos;
         this.gestorRejeicoes = gestorRejeicoes;
         this.cacheConfiguracao = cacheConfiguracao;
+        this.metricas = metricas;
     }
 
     @Override
@@ -104,6 +113,8 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
         from("direct:processar-bruto")
                 .routeId("n2-pipeline-orquestracao")
                 .process(exchange -> {
+                    exchange.setProperty(PROP_T0_PIPELINE_NS, System.nanoTime());
+                    metricas.registarRecebidoCh1();
                     String rawJson = exchange.getIn().getBody(String.class);
                     exchange.setProperty(PROP_RAW_BODY, rawJson);
                     RegistoBruto bruto = objectMapper.readValue(rawJson, RegistoBruto.class);
@@ -120,8 +131,10 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
                 .routeId("n2-filter1-normalizar")
                 .process(exchange -> {
                     RegistoBruto bruto = exchange.getIn().getBody(RegistoBruto.class);
-                    RegistoCanonico canonico = motorNormalizacao.normalizar(bruto);
-                    exchange.getIn().setBody(canonico);
+                    ResultadoNormalizacao res = motorNormalizacao.normalizarComRastreio(bruto);
+                    exchange.setProperty(PROP_RASTREIO_NORM, res);
+                    metricas.registarNormalizacaoOk(res.conversorUsado(), res.duracaoMs());
+                    exchange.getIn().setBody(res.registoCanonico());
                 });
 
         // Filter 2 ({O.2.0.2.c}) - Validacao Sintatica
@@ -129,7 +142,9 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
                 .routeId("n2-filter2-validacao-sintatica")
                 .process(exchange -> {
                     RegistoCanonico canonico = exchange.getIn().getBody(RegistoCanonico.class);
-                    exchange.getIn().setBody(motorValidacaoSintatica.validar(canonico));
+                    RegistoCanonico ok = motorValidacaoSintatica.validar(canonico);
+                    metricas.registarValidacaoSintaticaOk();
+                    exchange.getIn().setBody(ok);
                 });
 
         // Filter 3 ({O.2.0.3.c}) - Validacao Semantica
@@ -137,7 +152,9 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
                 .routeId("n2-filter3-validacao-semantica")
                 .process(exchange -> {
                     RegistoCanonico canonico = exchange.getIn().getBody(RegistoCanonico.class);
-                    exchange.getIn().setBody(motorValidacaoSemantica.validar(canonico));
+                    RegistoCanonico ok = motorValidacaoSemantica.validar(canonico);
+                    metricas.registarValidacaoSemanticaOk();
+                    exchange.getIn().setBody(ok);
                 });
 
         // Data Sink ({O.2.0.4.d}) + Pipe 4 (CH2: map.validated.canonical)
@@ -145,7 +162,23 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
                 .routeId("n2-sink-validos-ch2")
                 .process(exchange -> {
                     RegistoCanonico valido = exchange.getIn().getBody(RegistoCanonico.class);
-                    repositorioValidos.guardarIdempotente(valido);
+                    RegistoBruto bruto = exchange.getProperty(PROP_BRUTO, RegistoBruto.class);
+                    ResultadoNormalizacao norm = exchange.getProperty(PROP_RASTREIO_NORM, ResultadoNormalizacao.class);
+                    Long t0Ns = exchange.getProperty(PROP_T0_PIPELINE_NS, Long.class);
+                    double durPipelineMs = t0Ns != null
+                            ? Math.round(((System.nanoTime() - t0Ns) / 1_000_000.0) * 1000.0) / 1000.0
+                            : 0.0;
+
+                    String payloadOrig = bruto != null ? bruto.payloadBruto() : null;
+                    String formatoOrig = norm != null ? norm.formatoOrigem() : (bruto != null ? bruto.formato() : null);
+                    String conversor = norm != null ? norm.conversorUsado() : null;
+                    Double durNormMs = norm != null ? norm.duracaoMs() : null;
+
+                    repositorioValidos.guardarIdempotente(
+                            valido, payloadOrig, formatoOrig, conversor, durNormMs, durPipelineMs
+                    );
+                    metricas.registarPublicadoCh2(durPipelineMs);
+
                     exchange.getIn().setHeader(KafkaConstants.KEY, valido.autoridadeId());
                     exchange.getIn().setBody(objectMapper.writeValueAsString(valido));
                 })
@@ -179,21 +212,28 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
                 .routeId("n2-gestor-rejeicoes-persistir")
                 .process(exchange -> {
                     String json = exchange.getIn().getBody(String.class);
+                    String formatoOrig = exchange.getIn().getHeader(HDR_FORMATO_ORIGEM, String.class);
+                    String conversor = exchange.getIn().getHeader(HDR_CONVERSOR_USADO, String.class);
                     RegistoRejeitado rej = objectMapper.readValue(json, RegistoRejeitado.class);
-                    gestorRejeicoes.processarEGuardar(rej);
+                    gestorRejeicoes.processarEGuardar(rej, formatoOrig, conversor);
                 });
     }
 
     private void construirMensagemRejeicao(Exchange exchange) throws Exception {
         ValidacaoException ve = exchange.getProperty(Exchange.EXCEPTION_CAUGHT, ValidacaoException.class);
         RegistoBruto bruto = exchange.getProperty(PROP_BRUTO, RegistoBruto.class);
+        ResultadoNormalizacao norm = exchange.getProperty(PROP_RASTREIO_NORM, ResultadoNormalizacao.class);
         String rawBody = exchange.getProperty(PROP_RAW_BODY, String.class);
+
+        metricas.registarFalhaFase(ve.getFaseFalha());
 
         String autoridade = bruto != null ? bruto.autoridadeEfetiva() : "DESCONHECIDA";
         String idRegisto = bruto != null ? bruto.idRegisto() : null;
         String idLote = bruto != null && bruto.idLote() != null ? bruto.idLote() : "LOTE-DESCONHECIDO";
         String idFonte = bruto != null && bruto.idFonte() != null ? bruto.idFonte() : "DESCONHECIDA";
         String payloadOrig = bruto != null ? bruto.payloadBruto() : rawBody;
+        String formatoOrig = norm != null ? norm.formatoOrigem() : (bruto != null ? bruto.formato() : null);
+        String conversor = norm != null ? norm.conversorUsado() : null;
 
         String idRejeicao = gerarIdRejeicaoDeterministico(idRegisto, idLote, ve.getCodigoRegra());
         String motivoClaro = cacheConfiguracao.traduzirMotivoNaoTecnico(ve.getCodigoRegra(), ve.getMessage());
@@ -215,6 +255,12 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
         );
 
         exchange.getIn().setHeader(KafkaConstants.KEY, autoridade);
+        if (formatoOrig != null) {
+            exchange.getIn().setHeader(HDR_FORMATO_ORIGEM, formatoOrig);
+        }
+        if (conversor != null) {
+            exchange.getIn().setHeader(HDR_CONVERSOR_USADO, conversor);
+        }
         exchange.getIn().setBody(objectMapper.writeValueAsString(rejeitado));
     }
 
@@ -223,10 +269,13 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
         RegistoBruto bruto = exchange.getProperty(PROP_BRUTO, RegistoBruto.class);
         String rawBody = exchange.getProperty(PROP_RAW_BODY, String.class);
 
+        metricas.registarFalhaFase("NORMALIZACAO");
+
         String autoridade = bruto != null ? bruto.autoridadeEfetiva() : "DESCONHECIDA";
         String idRegisto = bruto != null ? bruto.idRegisto() : null;
         String idLote = bruto != null && bruto.idLote() != null ? bruto.idLote() : "LOTE-DESCONHECIDO";
         String idFonte = bruto != null && bruto.idFonte() != null ? bruto.idFonte() : "DESCONHECIDA";
+        String formatoOrig = bruto != null ? bruto.formato() : null;
 
         String motivoTec = ex != null ? ex.getMessage() : "Erro inesperado no processamento";
         String motivoClaro = cacheConfiguracao.traduzirMotivoNaoTecnico("NORM-002", null);
@@ -248,6 +297,9 @@ public class PipelineValidacaoRoutes extends RouteBuilder {
         );
 
         exchange.getIn().setHeader(KafkaConstants.KEY, autoridade);
+        if (formatoOrig != null) {
+            exchange.getIn().setHeader(HDR_FORMATO_ORIGEM, formatoOrig);
+        }
         exchange.getIn().setBody(objectMapper.writeValueAsString(rejeitado));
     }
 

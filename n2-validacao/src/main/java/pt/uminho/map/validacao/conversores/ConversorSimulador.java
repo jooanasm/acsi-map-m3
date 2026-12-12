@@ -72,14 +72,32 @@ public class ConversorSimulador implements ConversorFormato {
     }
 
     private Double doubleOuNull(JsonNode node, String campo) {
-        return node.hasNonNull(campo) && node.get(campo).isNumber()
-                ? node.get(campo).asDouble()
-                : null;
+        if (!node.hasNonNull(campo)) {
+            return null;
+        }
+        JsonNode val = node.get(campo);
+        if (val.isNumber()) {
+            return val.asDouble();
+        }
+        if (val.isTextual()) {
+            String txt = val.asText().trim();
+            return txt.isEmpty() ? null : Double.parseDouble(txt);
+        }
+        throw new IllegalArgumentException("Tipo invalido no campo numerico '" + campo + "'");
     }
 
     private Integer intOuNull(JsonNode node, String campo) {
-        return node.hasNonNull(campo) && node.get(campo).isNumber()
-                ? node.get(campo).asInt()
-                : null;
+        if (!node.hasNonNull(campo)) {
+            return null;
+        }
+        JsonNode val = node.get(campo);
+        if (val.isNumber()) {
+            return val.asInt();
+        }
+        if (val.isTextual()) {
+            String txt = val.asText().trim();
+            return txt.isEmpty() ? null : Integer.parseInt(txt);
+        }
+        throw new IllegalArgumentException("Tipo invalido no campo inteiro '" + campo + "'");
     }
 }

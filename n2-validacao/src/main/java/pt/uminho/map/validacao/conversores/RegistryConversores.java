@@ -46,4 +46,8 @@ public class RegistryConversores {
         }
         return conversor;
     }
+
+    public List<String> listarFormatosSuportados() {
+        return conversores.keySet().stream().sorted().toList();
+    }
 }

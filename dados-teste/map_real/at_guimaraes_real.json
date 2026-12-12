@@ -127,6 +127,15 @@
       "chegada": "07:13:00",
       "lat": 55.1234,
       "lon": 12.5678
+    },
+    {
+      "codigoLinha": "051",
+      "codigoViagem": "GUI835-ERR-NORM",
+      "codigoParagem": "GUI695",
+      "partida": "07:15:00",
+      "chegada": "07:20:00",
+      "lat": "COORD_ILEGIVEL",
+      "lon": -8.288227
     }
   ]
 }

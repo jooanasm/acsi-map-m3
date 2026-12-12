@@ -144,6 +144,19 @@ public class CacheConfiguracao {
         return Optional.ofNullable(conversorPorFonte.get(idFonte.trim().toUpperCase(Locale.ROOT)));
     }
 
+    public void registarFonteConversorEmMemoria(String idFonte, String conversorCodigo) {
+        if (idFonte != null && !idFonte.isBlank() && conversorCodigo != null && !conversorCodigo.isBlank()) {
+            conversorPorFonte.put(
+                    idFonte.trim().toUpperCase(Locale.ROOT),
+                    conversorCodigo.trim().toUpperCase(Locale.ROOT)
+            );
+        }
+    }
+
+    public Map<String, String> listarConversoresPorFonte() {
+        return Collections.unmodifiableMap(conversorPorFonte);
+    }
+
     public String traduzirMotivoNaoTecnico(String codigoRegra, String fallback) {
         if (codigoRegra != null) {
             RegraConfig cfg = regras.get(codigoRegra.toUpperCase(Locale.ROOT));

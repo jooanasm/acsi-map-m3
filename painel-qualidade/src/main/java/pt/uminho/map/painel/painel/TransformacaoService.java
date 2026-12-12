@@ -242,6 +242,30 @@ public class TransformacaoService {
                         : "SELECT COUNT(*) FROM registos_rejeitados WHERE fase_falha IN ('VALIDACAO_SINTATICA', 'VALIDACAO_SEMANTICA') AND UPPER(autoridade_id) = UPPER(?)",
                 autoridadeFiltro
         );
+        long rejeitadosNormalizacaoP2 = queryLong(
+                autoridadeFiltro == null
+                        ? "SELECT COUNT(*) FROM registos_rejeitados WHERE fase_falha = 'NORMALIZACAO'"
+                        : "SELECT COUNT(*) FROM registos_rejeitados WHERE fase_falha = 'NORMALIZACAO' AND UPPER(autoridade_id) = UPPER(?)",
+                autoridadeFiltro
+        );
+        long rejeitadosIngestaoP1 = queryLong(
+                autoridadeFiltro == null
+                        ? "SELECT COUNT(*) FROM registos_rejeitados WHERE fase_falha = 'INGESTAO'"
+                        : "SELECT COUNT(*) FROM registos_rejeitados WHERE fase_falha = 'INGESTAO' AND UPPER(autoridade_id) = UPPER(?)",
+                autoridadeFiltro
+        );
+        double latMediaNormMs = queryDouble(
+                autoridadeFiltro == null
+                        ? "SELECT COALESCE(AVG(duracao_normalizacao_ms), 0) FROM registos_validos WHERE duracao_normalizacao_ms IS NOT NULL"
+                        : "SELECT COALESCE(AVG(duracao_normalizacao_ms), 0) FROM registos_validos WHERE duracao_normalizacao_ms IS NOT NULL AND UPPER(autoridade_id) = UPPER(?)",
+                autoridadeFiltro
+        );
+        double latMediaPipeMs = queryDouble(
+                autoridadeFiltro == null
+                        ? "SELECT COALESCE(AVG(duracao_pipeline_ms), 0) FROM registos_validos WHERE duracao_pipeline_ms IS NOT NULL"
+                        : "SELECT COALESCE(AVG(duracao_pipeline_ms), 0) FROM registos_validos WHERE duracao_pipeline_ms IS NOT NULL AND UPPER(autoridade_id) = UPPER(?)",
+                autoridadeFiltro
+        );
         long normalizadosP2 = validosP2 + rejeitadosValidacaoP2;
         long retidosAntesNormalizacao = Math.max(0L, rejeitadosP2 - rejeitadosValidacaoP2);
 
@@ -347,8 +371,12 @@ public class TransformacaoService {
         return new PipelineMetricas(
                 totalProcessadosP1,
                 lotesP1,
+                rejeitadosIngestaoP1,
                 normalizadosP2,
+                rejeitadosNormalizacaoP2,
                 retidosAntesNormalizacao,
+                latMediaNormMs,
+                latMediaPipeMs,
                 validosP2,
                 rejeitadosValidacaoP2,
                 rejeitadosP2,
@@ -371,8 +399,9 @@ public class TransformacaoService {
         StringBuilder sqlValidos = new StringBuilder(
                 """
                 SELECT v.id_registo, v.id_lote, v.autoridade_id, v.tipo_fluxo,
-                       COALESCE(l.formato_recebido, f.formato_origem,
+                       COALESCE(v.formato_origem, l.formato_recebido, f.formato_origem,
                                 CASE WHEN v.tipo_fluxo = 'TEMPO_REAL' THEN 'SIMULADOR' ELSE 'CSV' END) AS formato_entrada,
+                       v.conversor_usado, v.duracao_normalizacao_ms, v.duracao_pipeline_ms, v.payload_original,
                        v.linha_id, v.viagem_id, v.paragem_id, v.hora_partida, v.hora_chegada,
                        v.id_veiculo, v.velocidade_kmh, v.atraso_segundos,
                        v.latitude, v.longitude, v.timestamp_evento, v.timestamp_validacao,
@@ -402,7 +431,8 @@ public class TransformacaoService {
         StringBuilder sqlRej = new StringBuilder(
                 """
                 SELECT r.id_rejeicao, r.id_lote, r.autoridade_id,
-                       COALESCE(l.formato_recebido, f.formato_origem, 'DESCONHECIDO') AS formato_entrada,
+                       COALESCE(r.formato_origem, l.formato_recebido, f.formato_origem, 'DESCONHECIDO') AS formato_entrada,
+                       r.conversor_usado,
                        r.fase_falha, r.codigo_regra, r.campo_afetado,
                        r.motivo_tecnico, r.motivo_nao_tecnico,
                        r.payload_original, r.data_hora_rejeicao
@@ -444,8 +474,9 @@ public class TransformacaoService {
         StringBuilder sqlVal = new StringBuilder(
                 """
                 SELECT v.id_registo, v.id_lote, v.autoridade_id, v.tipo_fluxo,
-                       COALESCE(l.formato_recebido, f.formato_origem,
+                       COALESCE(v.formato_origem, l.formato_recebido, f.formato_origem,
                                 CASE WHEN v.tipo_fluxo = 'TEMPO_REAL' THEN 'SIMULADOR' ELSE 'CSV' END) AS formato_entrada,
+                       v.conversor_usado, v.duracao_normalizacao_ms, v.duracao_pipeline_ms, v.payload_original,
                        v.linha_id, v.viagem_id, v.paragem_id, v.hora_partida, v.hora_chegada,
                        v.id_veiculo, v.velocidade_kmh, v.atraso_segundos,
                        v.latitude, v.longitude, v.timestamp_evento, v.timestamp_validacao,
@@ -476,7 +507,8 @@ public class TransformacaoService {
         StringBuilder sqlRej = new StringBuilder(
                 """
                 SELECT r.id_rejeicao, r.id_lote, r.autoridade_id,
-                       COALESCE(l.formato_recebido, f.formato_origem, 'DESCONHECIDO') AS formato_entrada,
+                       COALESCE(r.formato_origem, l.formato_recebido, f.formato_origem, 'DESCONHECIDO') AS formato_entrada,
+                       r.conversor_usado,
                        r.fase_falha, r.codigo_regra, r.campo_afetado,
                        r.motivo_tecnico, r.motivo_nao_tecnico,
                        r.payload_original, r.data_hora_rejeicao
@@ -511,6 +543,13 @@ public class TransformacaoService {
         String aut = rs.getString("autoridade_id");
         String tipoFluxo = rs.getString("tipo_fluxo");
         String formatoEntrada = rs.getString("formato_entrada");
+        String conversorCol = rs.getString("conversor_usado");
+        String conversorUsado = (conversorCol != null && !conversorCol.isBlank())
+                ? conversorCol
+                : resolverConversorPadrao(formatoEntrada);
+        Double durNormMs = rs.getObject("duracao_normalizacao_ms") != null ? rs.getDouble("duracao_normalizacao_ms") : null;
+        Double durPipeMs = rs.getObject("duracao_pipeline_ms") != null ? rs.getDouble("duracao_pipeline_ms") : null;
+        String payloadOrig = rs.getString("payload_original");
         String linhaId = rs.getString("linha_id");
         String viagemId = rs.getString("viagem_id");
         String paragemId = rs.getString("paragem_id");
@@ -526,10 +565,13 @@ public class TransformacaoService {
         String tsEvStr = tsEv != null ? tsEv.toInstant().toString() : "";
         String tsValStr = tsVal != null ? tsVal.toInstant().toString() : "";
 
-        String bruto = reconstruirPayloadBruto(
-                formatoEntrada, tipoFluxo, aut, linhaId, viagemId, paragemId,
-                horaPartida, horaChegada, idVeiculo, vel, atraso, lat, lon, tsEvStr
-        );
+        boolean temBrutoReal = payloadOrig != null && !payloadOrig.isBlank();
+        String bruto = temBrutoReal
+                ? formatarPayloadBrutoOriginal(formatoEntrada, payloadOrig)
+                : reconstruirPayloadBruto(
+                        formatoEntrada, tipoFluxo, aut, linhaId, viagemId, paragemId,
+                        horaPartida, horaChegada, idVeiculo, vel, atraso, lat, lon, tsEvStr
+                );
         String canonicoPretty = formatarJsonBonito(rs.getString("payload_canonico"));
 
         String[] napInfo = estadoNapPorRegisto.get(idReg);
@@ -542,7 +584,9 @@ public class TransformacaoService {
                 : gerarNetexXml(conjuntoId, aut, linhaId, viagemId, paragemId, horaPartida, horaChegada, lat, lon);
 
         return new RegistoTransformacaoView(
-                idReg, idLote, aut, tipoFluxo, formatoEntrada, "VALIDO",
+                idReg, idLote, aut, tipoFluxo, formatoEntrada,
+                conversorUsado, durNormMs, durPipeMs, temBrutoReal,
+                "VALIDO",
                 linhaId, null, null, null, tsValStr,
                 bruto, canonicoPretty,
                 true, true, true,
@@ -555,7 +599,11 @@ public class TransformacaoService {
         String idLote = rs.getString("id_lote");
         String aut = rs.getString("autoridade_id");
         String formatoEntrada = rs.getString("formato_entrada");
+        String conversorCol = rs.getString("conversor_usado");
         String fase = rs.getString("fase_falha");
+        String conversorUsado = (conversorCol != null && !conversorCol.isBlank())
+                ? conversorCol
+                : ("INGESTAO".equalsIgnoreCase(fase) ? "—" : resolverConversorPadrao(formatoEntrada));
         String codRegra = rs.getString("codigo_regra");
         String campo = rs.getString("campo_afetado");
         String motivoTec = rs.getString("motivo_tecnico");
@@ -568,14 +616,16 @@ public class TransformacaoService {
         boolean f2Ok = f1Ok && !"VALIDACAO_SINTATICA".equals(fase);
         boolean f3Ok = false;
 
-        String bruto = (payloadOrig != null && !payloadOrig.isBlank())
-                ? formatarJsonSePossivel(payloadOrig)
+        boolean temBrutoReal = payloadOrig != null && !payloadOrig.isBlank();
+        String bruto = temBrutoReal
+                ? formatarPayloadBrutoOriginal(formatoEntrada, payloadOrig)
                 : "// Payload original indisponível (rejeição ao nível do lote)";
 
         Map<String, Object> diag = new LinkedHashMap<>();
         diag.put("estadoValidacao", "REJEITADO");
         diag.put("faseFalha", fase);
         diag.put("codigoRegra", codRegra);
+        diag.put("conversorAplicado", conversorUsado);
         diag.put("campoAfetado", campo != null ? campo : "—");
         diag.put("motivoNaoTecnico", motivoClaro);
         diag.put("motivoTecnico", motivoTec);
@@ -587,8 +637,11 @@ public class TransformacaoService {
                 <!-- Regra violada: %s (%s) -->
                 <!-- Explicação: %s -->""".formatted(codRegra, fase, motivoClaro);
 
+        String tipoFluxoRej = "SIMULADOR".equalsIgnoreCase(formatoEntrada) ? "TEMPO_REAL" : "ESTATICO";
         return new RegistoTransformacaoView(
-                idRej, idLote, aut, "ESTATICO", formatoEntrada, "REJEITADO",
+                idRej, idLote, aut, tipoFluxoRej, formatoEntrada,
+                conversorUsado, null, null, temBrutoReal,
+                "REJEITADO",
                 campo != null ? campo : "—", codRegra, fase, motivoClaro, tsStr,
                 bruto, diagJson,
                 f1Ok, f2Ok, f3Ok,
@@ -751,6 +804,38 @@ public class TransformacaoService {
         } catch (Exception e) {
             log.debug("[N7-TRANSFORMACAO] Aviso ao publicar FONTE_ATUALIZADA para {}: {}", info.autoridadeId(), e.getMessage());
         }
+    }
+
+    private double queryDouble(String sql, String autoridadeFiltro) {
+        try {
+            Double res = autoridadeFiltro == null
+                    ? jdbcTemplate.queryForObject(sql, Double.class)
+                    : jdbcTemplate.queryForObject(sql, Double.class, autoridadeFiltro.trim());
+            return res != null ? Math.round(res * 1000.0) / 1000.0 : 0.0;
+        } catch (Exception e) {
+            return 0.0;
+        }
+    }
+
+    private String resolverConversorPadrao(String formatoEntrada) {
+        if (formatoEntrada == null) return "RegistryConversores";
+        return switch (formatoEntrada.trim().toUpperCase(Locale.ROOT)) {
+            case "CSV" -> "ConversorCsv";
+            case "JSON" -> "ConversorJson";
+            case "SIMULADOR" -> "ConversorSimulador";
+            default -> "RegistryConversores (" + formatoEntrada + ")";
+        };
+    }
+
+    private String formatarPayloadBrutoOriginal(String formatoEntrada, String payloadOrig) {
+        String trimmed = payloadOrig.trim();
+        if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+            return formatarJsonBonito(trimmed);
+        }
+        if ("CSV".equalsIgnoreCase(formatoEntrada) && !trimmed.toLowerCase(Locale.ROOT).startsWith("autoridadeid,")) {
+            return "autoridadeId,linhaId,viagemId,paragemId,horaPartida,horaChegada,latitude,longitude\n" + trimmed;
+        }
+        return trimmed;
     }
 
     private long queryLong(String sql, String autoridadeFiltro) {

@@ -1114,14 +1114,14 @@
             <!-- 1. Stepper horizontal compacto (contagens reconciliadas) -->
             <section class="stepper-card" aria-label="Etapas do pipeline">
                 <div class="stepper">
-                    <div class="step-item">
+                    <div class="step-item" title="Objeto 4SRS {O.1.0.1.c} Controlador de Receção / Splitter -> CH1 (map.ingest.raw)">
                         <span class="step-num">P1</span>
                         <div class="step-body">
-                            <div class="step-name">Ingestão</div>
+                            <div class="step-name">Ingestão · {O.1.0.1.c}</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalRecebidosP1}">0</span>
                                 <span class="step-sub"
-                                      th:text="${'registos (' + metricas.totalLotesP1 + (metricas.totalLotesP1 == 1 ? ' lote)' : ' lotes)')}">registos (0 lotes)</span>
+                                      th:text="${'registos (' + metricas.totalLotesP1 + (metricas.totalLotesP1 == 1 ? ' lote)' : ' lotes)') + (metricas.rejeitadosIngestaoP1 > 0 ? ' · ' + metricas.rejeitadosIngestaoP1 + ' recusa(s)' : '')}">registos (0 lotes)</span>
                             </div>
                         </div>
                     </div>
@@ -1133,14 +1133,14 @@
                         </svg>
                     </span>
 
-                    <div class="step-item">
+                    <div class="step-item" title="Filtro 1 ({O.2.0.1.c} Motor de Normalização + RegistryConversores) -> Esquema Canónico Único (DC4/DC5)">
                         <span class="step-num">P2</span>
                         <div class="step-body">
-                            <div class="step-name">Normalização</div>
+                            <div class="step-name">Normalização · {O.2.0.1.c}</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalNormalizadosP2}">0</span>
                                 <span class="step-sub"
-                                      th:text="${metricas.retidosAntesNormalizacao > 0 ? ('canónicos · ' + metricas.retidosAntesNormalizacao + ' na receção') : 'canónicos'}">canónicos</span>
+                                      th:text="${'canónicos' + (metricas.rejeitadosNormalizacaoP2 > 0 ? (' · ' + metricas.rejeitadosNormalizacaoP2 + ' NORM rej.') : '') + (metricas.latenciaMediaNormalizacaoMs > 0 ? (' · ' + #numbers.formatDecimal(metricas.latenciaMediaNormalizacaoMs, 1, 2) + ' ms') : '')}">canónicos</span>
                             </div>
                         </div>
                     </div>
@@ -1152,14 +1152,14 @@
                         </svg>
                     </span>
 
-                    <div class="step-item">
+                    <div class="step-item" title="Filtro 2 ({O.2.0.2.c} Sintática) + Filtro 3 ({O.2.0.3.c} Semântica) · Dead-Letter -> {O.2.1.1.c}/{O.2.1.2.d}">
                         <span class="step-num">P2</span>
                         <div class="step-body">
-                            <div class="step-name">Validação</div>
+                            <div class="step-name">Validação · {O.2.0.2/3.c}</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalValidosP2}">0</span>
                                 <span class="step-sub"
-                                      th:text="${'válidos · ' + metricas.rejeitadosValidacaoP2 + ' rej.'}">válidos · 0 rej.</span>
+                                      th:text="${'válidos · ' + metricas.rejeitadosValidacaoP2 + ' rej.' + (metricas.latenciaMediaPipelineMs > 0 ? (' · ' + #numbers.formatDecimal(metricas.latenciaMediaPipelineMs, 1, 2) + ' ms N2') : '')}">válidos · 0 rej.</span>
                             </div>
                         </div>
                     </div>
@@ -1171,10 +1171,10 @@
                         </svg>
                     </span>
 
-                    <div class="step-item" title="Agrupamento automático por autoridade/lote em conjuntos NeTEx (estático) e SIRI (tempo real)">
+                    <div class="step-item" title="Objeto 4SRS {O.3.0.1.c} Exportador NAP (Aggregator + Adapter NeTEx/SIRI) + Fila {O.3.0.4.d}">
                         <span class="step-num">P3</span>
                         <div class="step-body">
-                            <div class="step-name">Exportação NAP</div>
+                            <div class="step-name">Exportação NAP · {O.3.0.1.c}</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalExportadosP3}">0</span>
                                 <span class="step-sub"
@@ -1237,6 +1237,7 @@
                         <button type="button" class="tab-chip active" data-filter="ALL">Todos</button>
                         <button type="button" class="tab-chip" data-filter="VALIDO">Válidos</button>
                         <button type="button" class="tab-chip" data-filter="REJEITADO">Rejeitados</button>
+                        <button type="button" class="tab-chip" data-filter="NORM" title="Filtrar falhas do Motor de Normalização {O.2.0.1.c} (NORM-001 / NORM-002)">Falhas NORM</button>
                         <button type="button" class="tab-chip" data-filter="CSV">CSV</button>
                         <button type="button" class="tab-chip" data-filter="JSON">JSON</button>
                         <form method="get" th:action="@{/painel/transformacao}" class="filter-inline" th:if="${isGlobal}">
@@ -1273,7 +1274,7 @@
                             <tr th:each="r, stat : ${registos}"
                                 class="rec-row"
                                 tabindex="0"
-                                th:attr="data-index=${stat.index},data-estado=${r.estado},data-formato=${r.formatoEntrada}">
+                                th:attr="data-index=${stat.index},data-estado=${r.estado},data-formato=${r.formatoEntrada},data-fase=${r.faseFalha != null ? r.faseFalha : ''}">
                                 <td class="mono" th:text="${ui.dataPt(r.timestamp)}">10/12/2026 00:00:00</td>
                                 <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
                                 <td class="mono" th:text="${r.formatoEntrada}">CSV</td>
@@ -1348,17 +1349,17 @@
         <div class="modal-body">
             <!-- ABA 1: ENTRADA (P1) -->
             <div class="modal-pane active" data-pane="0">
-                <p class="pane-intro">Dados recebidos por <strong>n1-ingestao</strong> antes da normalização.</p>
+                <p class="pane-intro" id="modalIntroBruto">Dados recebidos por <strong>n1-ingestao</strong> ({O.1.0.1.c}) e publicados em <code>CH1 (map.ingest.raw)</code> antes da normalização.</p>
                 <div class="kv-grid" id="modalKvGrid"></div>
                 <details class="code-drawer">
-                    <summary>Ver payload bruto original</summary>
+                    <summary id="modalSummaryBruto">Ver payload bruto original (persistido em BD)</summary>
                     <pre class="drawer-pre" id="modalCodeBruto"></pre>
                 </details>
             </div>
 
             <!-- ABA 2: NORMALIZAÇÃO (P2) -->
             <div class="modal-pane" data-pane="1">
-                <p class="pane-intro">Mapeamento dos campos de origem para o <strong>Modelo Canónico Comum</strong> (Filtro 1).</p>
+                <p class="pane-intro">Uniformização pelo <strong>Motor de Normalização {O.2.0.1.c}</strong> (<code>RegistryConversores</code> &rarr; <code>RegistoCanonico</code> único, DC4/DC5).</p>
                 <div class="norm-banner norm-ok" id="modalNormBanner"></div>
                 <div class="norm-list" id="modalNormList"></div>
                 <details class="code-drawer">
@@ -1568,7 +1569,7 @@
                 isTempoReal: item.tipoFluxo === 'TEMPO_REAL' || item.formatoEntrada === 'SIMULADOR'
             };
 
-            if (item.estado === 'VALIDO' && canon) {
+            if (!item.payloadBrutoOriginal && item.estado === 'VALIDO' && canon) {
                 info.linha = canon.linhaId || item.linhaId;
                 info.paragem = canon.paragemId || null;
                 info.partida = canon.horaPartida || null;
@@ -1776,16 +1777,31 @@
                     kvGrid.appendChild(criarKvBox('Paragem', origem.paragem, true, !ehValido && campoAfetado === 'paragemId'));
                 }
             }
+            var summaryBruto = document.getElementById('modalSummaryBruto');
+            if (summaryBruto) {
+                summaryBruto.textContent = item.payloadBrutoOriginal
+                    ? 'Ver payload bruto original (capturado em CH1 map.ingest.raw e persistido em BD)'
+                    : 'Ver payload bruto (reconstruído a partir do registo)';
+            }
             var codeBruto = document.getElementById('modalCodeBruto');
             if (codeBruto) codeBruto.textContent = item.payloadBruto || '';
 
-            // ABA 2: Normalização (P2)
+            // ABA 2: Normalização (P2 - {O.2.0.1.c})
+            var convInfo = item.conversorUsado && item.conversorUsado !== '—'
+                ? (' · Conversor: ' + item.conversorUsado)
+                : '';
+            var durInfo = item.duracaoNormalizacaoMs != null
+                ? (' · Filtro 1: ' + Number(item.duracaoNormalizacaoMs).toFixed(3) + ' ms')
+                : '';
+            var pipeInfo = item.duracaoPipelineMs != null
+                ? (' (Pipeline N2: ' + Number(item.duracaoPipelineMs).toFixed(3) + ' ms ≤ 500 ms RNF02)')
+                : '';
             var normBanner = document.getElementById('modalNormBanner');
             if (normBanner) {
                 normBanner.className = 'norm-banner ' + (f1 ? 'norm-ok' : 'norm-err');
                 normBanner.textContent = f1
-                    ? ('✓ Formato ' + formato + ' uniformizado com sucesso para o Modelo Canónico Comum.')
-                    : ('✕ Falha na normalização (' + (item.codigoRegra || 'NORM') + '): ' + motivoClaro);
+                    ? ('✓ Formato ' + formato + ' uniformizado para RegistoCanonico' + convInfo + durInfo + pipeInfo)
+                    : ('✕ Retido em {O.2.0.1.c} → {O.2.1.1.c} (' + (item.codigoRegra || 'NORM') + convInfo + '): ' + motivoClaro);
             }
             var normList = document.getElementById('modalNormList');
             if (normList) {
@@ -1945,9 +1961,11 @@
             return allRows.filter(function (tr) {
                 var est = tr.getAttribute('data-estado');
                 var fmt = tr.getAttribute('data-formato');
+                var fase = tr.getAttribute('data-fase');
                 return currentFilter === 'ALL'
                     || (currentFilter === 'VALIDO' && est === 'VALIDO')
                     || (currentFilter === 'REJEITADO' && est === 'REJEITADO')
+                    || (currentFilter === 'NORM' && fase === 'NORMALIZACAO')
                     || (currentFilter === 'CSV' && fmt === 'CSV')
                     || (currentFilter === 'JSON' && fmt === 'JSON');
             });

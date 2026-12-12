@@ -77,8 +77,20 @@ public class ConversorJson implements ConversorFormato {
     }
 
     private Double doubleOuNull(JsonNode node, String campo) {
-        return node.hasNonNull(campo) && node.get(campo).isNumber()
-                ? node.get(campo).asDouble()
-                : null;
+        if (!node.hasNonNull(campo)) {
+            return null;
+        }
+        JsonNode val = node.get(campo);
+        if (val.isNumber()) {
+            return val.asDouble();
+        }
+        if (val.isTextual()) {
+            String txt = val.asText().trim();
+            if (txt.isEmpty()) {
+                return null;
+            }
+            return Double.parseDouble(txt);
+        }
+        throw new IllegalArgumentException("Tipo invalido no campo numerico '" + campo + "'");
     }
 }

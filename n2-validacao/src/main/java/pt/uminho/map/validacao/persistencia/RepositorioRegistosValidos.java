@@ -25,6 +25,16 @@ public class RepositorioRegistosValidos {
     }
 
     public void guardarIdempotente(RegistoCanonico r) throws Exception {
+        guardarIdempotente(r, null, null, null, null, null);
+    }
+
+    public void guardarIdempotente(
+            RegistoCanonico r,
+            String payloadOriginal,
+            String formatoOrigem,
+            String conversorUsado,
+            Double duracaoNormalizacaoMs,
+            Double duracaoPipelineMs) throws Exception {
         String payloadJson = objectMapper.writeValueAsString(r);
         Timestamp tsEvento = Timestamp.from(Instant.parse(r.timestampEvento()));
         Timestamp tsNorm = Timestamp.from(Instant.parse(r.timestampNormalizacao()));
@@ -40,32 +50,41 @@ public class RepositorioRegistosValidos {
                     id_veiculo, velocidade_kmh, atraso_segundos,
                     latitude, longitude,
                     timestamp_evento, timestamp_normalizacao, timestamp_validacao,
-                    estado_validacao, payload_canonico
+                    estado_validacao, payload_canonico,
+                    payload_original, formato_origem, conversor_usado,
+                    duracao_normalizacao_ms, duracao_pipeline_ms
                 ) VALUES (
                     ?, ?, ?, ?, ?,
                     ?, ?, ?, ?, ?,
                     ?, ?, ?,
                     ?, ?,
                     ?, ?, ?,
-                    ?, CAST(? AS jsonb)
+                    ?, CAST(? AS jsonb),
+                    ?, ?, ?,
+                    ?, ?
                 )
                 ON CONFLICT (id_registo) DO UPDATE SET
-                    id_lote                = EXCLUDED.id_lote,
-                    linha_id               = EXCLUDED.linha_id,
-                    viagem_id              = EXCLUDED.viagem_id,
-                    paragem_id             = EXCLUDED.paragem_id,
-                    hora_partida           = EXCLUDED.hora_partida,
-                    hora_chegada           = EXCLUDED.hora_chegada,
-                    id_veiculo             = EXCLUDED.id_veiculo,
-                    velocidade_kmh         = EXCLUDED.velocidade_kmh,
-                    atraso_segundos        = EXCLUDED.atraso_segundos,
-                    latitude               = EXCLUDED.latitude,
-                    longitude              = EXCLUDED.longitude,
-                    timestamp_evento       = EXCLUDED.timestamp_evento,
-                    timestamp_normalizacao = EXCLUDED.timestamp_normalizacao,
-                    timestamp_validacao    = EXCLUDED.timestamp_validacao,
-                    estado_validacao       = EXCLUDED.estado_validacao,
-                    payload_canonico       = EXCLUDED.payload_canonico
+                    id_lote                 = EXCLUDED.id_lote,
+                    linha_id                = EXCLUDED.linha_id,
+                    viagem_id               = EXCLUDED.viagem_id,
+                    paragem_id              = EXCLUDED.paragem_id,
+                    hora_partida            = EXCLUDED.hora_partida,
+                    hora_chegada            = EXCLUDED.hora_chegada,
+                    id_veiculo              = EXCLUDED.id_veiculo,
+                    velocidade_kmh          = EXCLUDED.velocidade_kmh,
+                    atraso_segundos         = EXCLUDED.atraso_segundos,
+                    latitude                = EXCLUDED.latitude,
+                    longitude               = EXCLUDED.longitude,
+                    timestamp_evento        = EXCLUDED.timestamp_evento,
+                    timestamp_normalizacao  = EXCLUDED.timestamp_normalizacao,
+                    timestamp_validacao     = EXCLUDED.timestamp_validacao,
+                    estado_validacao        = EXCLUDED.estado_validacao,
+                    payload_canonico        = EXCLUDED.payload_canonico,
+                    payload_original        = COALESCE(EXCLUDED.payload_original, registos_validos.payload_original),
+                    formato_origem          = COALESCE(EXCLUDED.formato_origem, registos_validos.formato_origem),
+                    conversor_usado         = COALESCE(EXCLUDED.conversor_usado, registos_validos.conversor_usado),
+                    duracao_normalizacao_ms = COALESCE(EXCLUDED.duracao_normalizacao_ms, registos_validos.duracao_normalizacao_ms),
+                    duracao_pipeline_ms     = COALESCE(EXCLUDED.duracao_pipeline_ms, registos_validos.duracao_pipeline_ms)
                 WHERE EXCLUDED.timestamp_evento >= registos_validos.timestamp_evento
                 """,
                 r.idRegisto(), r.idLote(), r.idFonte(), r.autoridadeId(), r.tipoFluxo(),
@@ -73,7 +92,9 @@ public class RepositorioRegistosValidos {
                 r.idVeiculo(), r.velocidadeKmh(), r.atrasoSegundos(),
                 r.latitude(), r.longitude(),
                 tsEvento, tsNorm, tsVal,
-                r.estadoValidacao(), payloadJson
+                r.estadoValidacao(), payloadJson,
+                payloadOriginal, formatoOrigem, conversorUsado,
+                duracaoNormalizacaoMs, duracaoPipelineMs
         );
     }
 }

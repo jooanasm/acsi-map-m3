@@ -81,9 +81,14 @@ CREATE TABLE IF NOT EXISTS registos_validos (
     longitude              DOUBLE PRECISION NOT NULL,
     timestamp_evento       TIMESTAMPTZ  NOT NULL,
     timestamp_normalizacao TIMESTAMPTZ  NOT NULL,
-    timestamp_validacao    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    estado_validacao       VARCHAR(24)  NOT NULL DEFAULT 'VALIDO',
-    payload_canonico       JSONB        NOT NULL
+    timestamp_validacao      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    estado_validacao         VARCHAR(24)  NOT NULL DEFAULT 'VALIDO',
+    payload_canonico         JSONB        NOT NULL,
+    payload_original         TEXT,
+    formato_origem           VARCHAR(32),
+    conversor_usado          VARCHAR(64),
+    duracao_normalizacao_ms  DOUBLE PRECISION,
+    duracao_pipeline_ms      DOUBLE PRECISION
 );
 
 CREATE INDEX IF NOT EXISTS idx_validos_autoridade_data
@@ -115,6 +120,8 @@ CREATE TABLE IF NOT EXISTS registos_rejeitados (
     motivo_nao_tecnico     TEXT         NOT NULL,
     origem_desconhecida    BOOLEAN      NOT NULL DEFAULT FALSE,
     payload_original       TEXT,
+    formato_origem         VARCHAR(32),
+    conversor_usado        VARCHAR(64),
     data_hora_rejeicao     TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 

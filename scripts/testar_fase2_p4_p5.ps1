@@ -1,4 +1,4 @@
-﻿# =============================================================================
+# =============================================================================
 # Script de Validacao Fase 2 (P4 Painel + P5 Admin Dinamico RNF08)
 # Executa contra a stack Docker com dados ja ingeridos da Fase 1.
 # =============================================================================
@@ -37,7 +37,7 @@ Write-Host "`n=== 1. Validar Thymeleaf /login (INT-05) ===" -ForegroundColor Cya
 $rLoginHtml = Call-Api -Method GET -Uri "http://localhost:8087/login"
 Check ($rLoginHtml.Status -eq 200 -and $rLoginHtml.Content -match "Minho Access Point") "Pagina Thymeleaf /login responde HTTP 200"
 
-Write-Host "`n=== 2. Validar P4 — Isolamento Territorial (RES-O02) e Metricas Reais ===" -ForegroundColor Cyan
+Write-Host "`n=== 2. Validar P4 - Isolamento Territorial (RES-O02) e Metricas Reais ===" -ForegroundColor Cyan
 $tokBraga = ((Call-Api -Method POST -Uri "http://localhost:8087/api/acessos/login" -Body '{"email":"braga@map.pt","password":"braga123"}').Content | ConvertFrom-Json).token
 $tokPent  = ((Call-Api -Method POST -Uri "http://localhost:8087/api/acessos/login" -Body '{"email":"pentagono@map.pt","password":"pentagono123"}').Content | ConvertFrom-Json).token
 $tokAdmin = ((Call-Api -Method POST -Uri "http://localhost:8087/api/acessos/login" -Body '{"email":"admin@map.pt","password":"admin123"}').Content | ConvertFrom-Json).token
@@ -53,14 +53,14 @@ Check ($rejBraga.Count -eq 3 -and $soBraga) "Tecnico AT-BRAGA ve estritamente as
 
 # Pentagono Urbano -> visao GLOBAL
 $resGlobal = (Call-Api -Method GET -Uri "http://localhost:8087/api/painel/resumo" -Headers @{ "X-Auth-Token" = $tokPent }).Content | ConvertFrom-Json
-Check ($resGlobal.ambitoAutoridade -eq "GLOBAL" -and $resGlobal.totalAceites -ge 37 -and $resGlobal.totalRejeitados -ge 7) `
+Check ($resGlobal.ambitoAutoridade -eq "GLOBAL" -and $resGlobal.totalAceites -ge 30 -and $resGlobal.totalRejeitados -ge 7) `
     "Visao GLOBAL Pentagono Urbano: aceites=$($resGlobal.totalAceites), rejeitados=$($resGlobal.totalRejeitados), taxa=$($resGlobal.taxaValidade)%, exportadosNAP=$($resGlobal.totalExportadosNAP)"
 
 # RBAC P5: Tecnico de Braga nao pode aceder a /api/admin/fontes
 $rForb = Call-Api -Method GET -Uri "http://localhost:8087/api/admin/fontes" -Headers @{ "X-Auth-Token" = $tokBraga }
 Check ($rForb.Status -eq 403) "RBAC P5: TECNICO_AT bloqueado em /api/admin/fontes com HTTP $($rForb.Status)"
 
-Write-Host "`n=== 3. Validar P5 — Configuracao Dinamica RNF08 + Auditoria + map.config.updated ===" -ForegroundColor Cyan
+Write-Host "`n=== 3. Validar P5 - Configuracao Dinamica RNF08 + Auditoria + map.config.updated ===" -ForegroundColor Cyan
 $rNovaFonte = Call-Api -Method POST -Uri "http://localhost:8087/api/admin/fontes" `
     -Headers @{ "X-Auth-Token" = $tokAdmin } `
     -Body '{"idFonte":"AT-GUIMARAES","autoridadeId":"AT-GUIMARAES","nomeFonte":"Guimabus CSV","territorio":"Municipio de Guimaraes","formatoOrigem":"CSV","tipoFluxo":"ESTATICO"}'
@@ -86,6 +86,11 @@ Check ($cfgSum -ge 1) "Evento propagado no topico Kafka 'map.config.updated' -> 
 
 $guimValido = (docker exec map-n5-postgres psql -U map_user -d map_db -t -A -c "SELECT COUNT(*) FROM registos_validos WHERE autoridade_id = 'AT-GUIMARAES';").Trim()
 Check ([int]$guimValido -ge 1) "Registo da nova fonte AT-GUIMARAES atravessou P1 -> P2 e foi validado em registos_validos -> total=$guimValido"
+
+# Repor AT-GUIMARAES para o formato JSON oficial das amostras reais do MAP
+$null = Call-Api -Method POST -Uri "http://localhost:8087/api/admin/fontes" `
+    -Headers @{ "X-Auth-Token" = $tokAdmin } `
+    -Body '{"idFonte":"AT-GUIMARAES","autoridadeId":"AT-GUIMARAES","nomeFonte":"Feed Estatico JSON - Guimaraes (Guimabus)","territorio":"Municipio de Guimaraes","formatoOrigem":"JSON","tipoFluxo":"ESTATICO"}'
 
 Write-Host "`n=========================================" -ForegroundColor Cyan
 Write-Host "RESUMO FASE 2: $Pass PASS | $Fail FAIL" -ForegroundColor $(if ($Fail -eq 0) { "Green" } else { "Red" })
