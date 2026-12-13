@@ -14,6 +14,7 @@ Protótipo funcional do Momento 3 (ACSI — MEGSI 26/27, Grupo 4), implementado 
 | **NAP** | `nap-simulado` | `8089` | Recetor NAP/IMT simulado com idempotência por `conjuntoId` e falha `503` |
 | **N4** | `kafka` + `kafka-ui` | `9092` / `8090` | Broker Kafka KRaft (6 tópicos × 3 partições) e UI de inspeção |
 | **N5** | `postgres` | `5432` | Base de dados `map_db` inicializada automaticamente por `db/init.sql` |
+| **Ref. P2/P3** | `n2-normalizacao` / `n3-exportador` | `8092` / `8093` *(standalone)* | Módulos das tarefas `T12`, `T19`, `T20` e `T22` (Inês Pedroso), integrados na `main` com portas sem colisão, contrato NAP alinhado e testes unitários |
 
 ## Documentação Chave
 
