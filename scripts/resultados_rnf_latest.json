@@ -1,75 +1,69 @@
 {
-  "dataExecucaoUtc": "2026-12-07T16:44:30Z",
-  "ambiente": "Docker Compose local (Kafka 3.8.0 KRaft 3 particoes, PostgreSQL 16, Java 17, Spring Boot 3.4.0, Apache Camel 4.8.1)",
-  "RNF01": {
-    "submissoesTotal": 1000,
-    "submissoes202": 1000,
-    "ingestAvgMs": 8.22,
-    "ingestP95Ms": 9.73,
-    "ingestMaxMs": 28.74,
-    "consultasTotal": 100,
-    "consultas200": 100,
-    "painelAvgMs": 7.83,
-    "painelP95Ms": 10.27,
-    "passou": true
-  },
-  "RNF02": {
-    "internoN2P95Ms": 0.15,
-    "internoN2AvgMs": 0.11,
-    "e2eP95Ms": 1514.5,
-    "e2eAvgMs": 785.24,
-    "passou": true
-  },
-  "RNF03": {
-    "loteId": "LOTE-RNF03-1796661714",
-    "httpStatus": 202,
-    "validos": 372,
-    "rejeitados": 8,
-    "tempoTotalMs": 2019.2,
-    "passou": true
-  },
-  "RNF04": {
-    "conjuntoId": "NAP-NETEX-BAB964C097F0",
-    "janelaFalhaSimuladaSeg": 15,
-    "tentativasDuranteFalha": 3,
-    "estadoAposRecuperacao": "CONFIRMADO",
-    "tempoRecuperacaoSeg": 2.09,
-    "testeDuplicadoEstado": "DUPLICADO_IGNORADO",
-    "duplicadosDetetadosNap": 4,
-    "passou": true
-  },
-  "RNF05": {
-    "execucaoId": "SIM-4845F15A",
-    "eventosEmitidos": 114,
-    "eventosValidados": 114,
-    "perdas": 0,
-    "tempoDrenagemRebalanceSeg": 38.28,
-    "passou": true
-  },
-  "RNF06": {
-    "replicasN2": 2,
-    "taxaAlvoEvSeg": 50,
-    "eventosEmitidos": 605,
-    "eventosValidados": 605,
-    "internoN2P95Ms": 0.54,
-    "e2eP95Ms": 24.59,
-    "passou": true
-  },
-  "RNF07": {
-    "loteId": "LOTE-RNF07-1796661818",
-    "conjuntoId": "NAP-NETEX-71CB634FDA8D",
-    "httpStatusProdutorComConsumidorParado": 202,
-    "validadoEnquantoN3Parado": 1,
-    "exportadoAposRetomaN3": 1,
-    "passou": true
-  },
-  "RNF08": {
-    "loteId": "LOTE-RNF08-1796661867",
-    "conjuntoId": "NAP-NETEX-27BD0240D78C",
-    "httpRegistoFonte": 201,
-    "httpIngestao": 202,
-    "validadoEmBd": 1,
-    "auditoriaRegistada": 1,
-    "passou": true
-  }
+    "RNF01":  {
+                  "submissoesTotal":  1000,
+                  "submissoes202":  1000,
+                  "ingestAvgMs":  11.83,
+                  "ingestP95Ms":  18.62,
+                  "ingestMaxMs":  34.21,
+                  "consultasTotal":  100,
+                  "consultas200":  100,
+                  "painelAvgMs":  26.05,
+                  "painelP95Ms":  34.47,
+                  "passou":  true
+              },
+    "RNF03":  {
+                  "loteId":  "LOTE-RNF03-1797149484",
+                  "httpStatus":  202,
+                  "validos":  372,
+                  "rejeitados":  8,
+                  "tempoTotalMs":  3199.1,
+                  "passou":  true
+              },
+    "RNF02":  {
+                  "internoN2P95Ms":  0.66,
+                  "internoN2AvgMs":  0.36,
+                  "e2eP95Ms":  2648.55,
+                  "e2eAvgMs":  1415.38,
+                  "passou":  true
+              },
+    "RNF04":  {
+                  "conjuntoId":  "NAP-NETEX-4DA1D5BBCAFB",
+                  "janelaFalhaSimuladaSeg":  15,
+                  "tentativasDuranteFalha":  3,
+                  "estadoAposRecuperacao":  "CONFIRMADO",
+                  "tempoRecuperacaoSeg":  3.86,
+                  "testeDuplicadoEstado":  "DUPLICADO_IGNORADO",
+                  "duplicadosDetetadosNap":  2,
+                  "passou":  true
+              },
+    "RNF06":  {
+                  "replicasN2":  2,
+                  "taxaAlvoEvSeg":  50,
+                  "eventosEmitidos":  620,
+                  "eventosValidados":  620,
+                  "internoN2P95Ms":  1.89,
+                  "e2eP95Ms":  32.2,
+                  "passou":  true
+              },
+    "RNF05":  {
+                  "execucaoId":  "SIM-E35ACF3F",
+                  "eventosEmitidos":  189,
+                  "eventosValidados":  189,
+                  "perdas":  0,
+                  "tempoDrenagemRebalanceSeg":  40.61,
+                  "passou":  true
+              },
+    "RNF07":  {
+                  "httpStatusProdutorComConsumidorParado":  202,
+                  "validadoEnquantoN3Parado":  1,
+                  "exportadoAposRetomaN3":  1,
+                  "passou":  true
+              },
+    "RNF08":  {
+                  "httpRegistoFonte":  200,
+                  "httpIngestao":  202,
+                  "validadoEmBd":  1,
+                  "auditoriaRegistada":  2,
+                  "passou":  true
+              }
 }
