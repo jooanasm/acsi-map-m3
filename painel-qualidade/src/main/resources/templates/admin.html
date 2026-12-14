@@ -283,8 +283,8 @@
                         <div class="card-head-left">
                             <h2>Simulador Tempo Real ({O.5.1.1.c})</h2>
                             <span class="badge"
-                                  th:classappend="${Boolean.TRUE.equals(simulador['em_execucao']) ? 'b-ok' : 'b-rec'}"
-                                  th:text="${Boolean.TRUE.equals(simulador['em_execucao']) ? 'Em execução' : 'Parado'}">Parado</span>
+                                  th:classappend="${simulador['em_execucao'] == true ? 'b-ok' : 'b-rec'}"
+                                  th:text="${simulador['em_execucao'] == true ? 'Em execução' : 'Parado'}">Parado</span>
                         </div>
                     </div>
                     <div class="card-body">
@@ -420,14 +420,14 @@
                             </td>
                             <td>
                                 <span class="badge"
-                                      th:classappend="${Boolean.TRUE.equals(reg['ativa']) ? 'b-ok' : 'b-rec'}"
-                                      th:text="${Boolean.TRUE.equals(reg['ativa']) ? 'Ativa' : 'Inativa'}">Ativa</span>
+                                      th:classappend="${reg['ativa'] == true ? 'b-ok' : 'b-rec'}"
+                                      th:text="${reg['ativa'] == true ? 'Ativa' : 'Inativa'}">Ativa</span>
                             </td>
                             <td>
                                 <form method="post" th:action="@{/painel/admin/regras/{c}(c=${reg['codigo_regra']})}" style="margin:0;">
-                                    <input type="hidden" name="ativa" th:value="${!Boolean.TRUE.equals(reg['ativa'])}">
+                                    <input type="hidden" name="ativa" th:value="${!(reg['ativa'] == true)}">
                                     <button type="submit" class="btn-outline btn-sm"
-                                            th:text="${Boolean.TRUE.equals(reg['ativa']) ? 'Desativar' : 'Ativar'}">Desativar</button>
+                                            th:text="${reg['ativa'] == true ? 'Desativar' : 'Ativar'}">Desativar</button>
                                 </form>
                             </td>
                         </tr>
@@ -464,8 +464,8 @@
                                 <td class="mono" th:text="${f['tipo_fluxo']}">ESTATICO</td>
                                 <td>
                                     <span class="badge"
-                                          th:classappend="${Boolean.TRUE.equals(f['ativa']) ? 'b-ok' : 'b-rec'}"
-                                          th:text="${Boolean.TRUE.equals(f['ativa']) ? 'Ativa' : 'Inativa'}">Ativa</span>
+                                          th:classappend="${f['ativa'] == true ? 'b-ok' : 'b-rec'}"
+                                          th:text="${f['ativa'] == true ? 'Ativa' : 'Inativa'}">Ativa</span>
                                 </td>
                             </tr>
                             </tbody>
