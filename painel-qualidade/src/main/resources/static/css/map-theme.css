@@ -11,32 +11,32 @@
     --map-border: rgba(224, 225, 210, 0.09);
     --map-border-strong: rgba(224, 225, 210, 0.16);
 
-    /* Paleta exata Colormind */
-    --cm-ocean: #094E73;
-    --cm-teal: #479FB3;
-    --cm-teal-hover: #5BB2C5;
+    /* Paleta Colormind suavizada (tons mais soft e menos opacos) */
+    --cm-ocean: #144F6E;
+    --cm-teal: #62A8B8;
+    --cm-teal-hover: #76B8C7;
     --cm-sand: #E0E1D2;
-    --cm-amber: #F39F13;
-    --cm-orange: #F1880A;
+    --cm-amber: #DFA950;
+    --cm-orange: #D98A4E;
 
     /* Tipografia Dark Mode */
-    --map-ink: #F5F6EF;
-    --map-ink-secondary: rgba(224, 225, 210, 0.74);
+    --map-ink: #F2F3EC;
+    --map-ink-secondary: rgba(224, 225, 210, 0.72);
     --map-ink-muted: rgba(224, 225, 210, 0.48);
     --map-ink-soft: rgba(224, 225, 210, 0.32);
 
-    /* Estados semânticos harmonizados com a paleta */
-    --map-ok-bg: rgba(71, 159, 179, 0.16);
-    --map-ok-border: rgba(71, 159, 179, 0.36);
-    --map-ok-text: #79C7D8;
+    /* Estados semânticos suaves */
+    --map-ok-bg: rgba(98, 168, 184, 0.14);
+    --map-ok-border: rgba(98, 168, 184, 0.30);
+    --map-ok-text: #95CBD7;
 
-    --map-warn-bg: rgba(243, 159, 19, 0.15);
-    --map-warn-border: rgba(243, 159, 19, 0.36);
-    --map-warn-text: #F39F13;
+    --map-warn-bg: rgba(223, 169, 80, 0.13);
+    --map-warn-border: rgba(223, 169, 80, 0.30);
+    --map-warn-text: #E5B96D;
 
-    --map-err-bg: rgba(241, 136, 10, 0.16);
-    --map-err-border: rgba(241, 136, 10, 0.38);
-    --map-err-text: #FF9E2C;
+    --map-err-bg: rgba(217, 138, 78, 0.13);
+    --map-err-border: rgba(217, 138, 78, 0.30);
+    --map-err-text: #E4A06C;
 
     --map-radius-card: 20px;
     --map-radius-md: 14px;
@@ -276,8 +276,9 @@ body {
 }
 
 .scope-link.active, .scope-btn.active {
-    background: var(--cm-teal) !important;
-    color: #0B1920 !important;
+    background: rgba(98, 168, 184, 0.22) !important;
+    color: #BCE0E9 !important;
+    box-shadow: inset 0 0 0 1px rgba(98, 168, 184, 0.38);
 }
 
 /* ==========================================================================
@@ -308,36 +309,36 @@ details.demo-details {
     transform: translateY(-2px);
 }
 
-/* KPI 1 (Aceites) — Warm Sand (#E0E1D2) com tipografia Deep Ocean (#094E73) */
+/* KPI 1 (Aceites) — Tinta suave translúcida Warm Sand (#E0E1D2) */
 .kpis .kpi-card:nth-child(1) {
-    background: var(--cm-sand) !important;
-    border-color: transparent !important;
+    background: linear-gradient(145deg, rgba(224, 225, 210, 0.13) 0%, rgba(224, 225, 210, 0.05) 100%) !important;
+    border: 1px solid rgba(224, 225, 210, 0.22) !important;
 }
-.kpis .kpi-card:nth-child(1) .kpi-label { color: rgba(9, 78, 115, 0.82) !important; }
-.kpis .kpi-card:nth-child(1) .kpi-value { color: #094E73 !important; }
-.kpis .kpi-card:nth-child(1) .kpi-meta  { color: rgba(28, 28, 28, 0.65) !important; }
+.kpis .kpi-card:nth-child(1) .kpi-label { color: rgba(224, 225, 210, 0.84) !important; }
+.kpis .kpi-card:nth-child(1) .kpi-value { color: #F2F3EA !important; }
+.kpis .kpi-card:nth-child(1) .kpi-meta  { color: rgba(224, 225, 210, 0.58) !important; }
 .kpis .kpi-card:nth-child(1) .kpi-icon  {
-    background: rgba(9, 78, 115, 0.12) !important;
-    color: var(--cm-ocean) !important;
-}
-
-/* KPI 3 (Taxa de Validade) — Deep Ocean (#094E73) com barra Golden Amber (#F39F13) */
-.kpis .kpi-card:nth-child(3) {
-    background: var(--cm-ocean) !important;
-    border-color: rgba(71, 159, 179, 0.35) !important;
-}
-.kpis .kpi-card:nth-child(3) .kpi-label { color: rgba(224, 225, 210, 0.85) !important; }
-.kpis .kpi-card:nth-child(3) .kpi-value { color: #FFFFFF !important; }
-.kpis .kpi-card:nth-child(3) .kpi-meta  { color: rgba(224, 225, 210, 0.72) !important; }
-.kpis .kpi-card:nth-child(3) .kpi-icon  {
     background: rgba(224, 225, 210, 0.14) !important;
     color: var(--cm-sand) !important;
 }
+
+/* KPI 3 (Taxa de Validade) — Tinta suave translúcida Deep Ocean (#094E73 / #479FB3) */
+.kpis .kpi-card:nth-child(3) {
+    background: linear-gradient(145deg, rgba(9, 78, 115, 0.36) 0%, rgba(71, 159, 179, 0.14) 100%) !important;
+    border: 1px solid rgba(98, 168, 184, 0.28) !important;
+}
+.kpis .kpi-card:nth-child(3) .kpi-label { color: rgba(205, 232, 239, 0.86) !important; }
+.kpis .kpi-card:nth-child(3) .kpi-value { color: #EEF7FA !important; }
+.kpis .kpi-card:nth-child(3) .kpi-meta  { color: rgba(205, 232, 239, 0.62) !important; }
+.kpis .kpi-card:nth-child(3) .kpi-icon  {
+    background: rgba(98, 168, 184, 0.18) !important;
+    color: #9DD0DC !important;
+}
 .kpis .kpi-card:nth-child(3) .progress-track {
-    background: rgba(255, 255, 255, 0.16) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
 }
 .kpis .kpi-card:nth-child(3) .progress-fill {
-    background: linear-gradient(90deg, var(--cm-amber), var(--cm-sand)) !important;
+    background: linear-gradient(90deg, rgba(223, 169, 80, 0.85), rgba(224, 225, 210, 0.85)) !important;
 }
 
 /* KPIs 2 e 4 — Dark Elevated Cards (#252525) */
@@ -617,9 +618,9 @@ a.btn-secondary:hover,
 }
 
 .tab-chip.active {
-    background: var(--cm-teal) !important;
-    border-color: var(--cm-teal) !important;
-    color: #0B1920 !important;
+    background: rgba(98, 168, 184, 0.22) !important;
+    border-color: rgba(98, 168, 184, 0.44) !important;
+    color: #BCE0E9 !important;
 }
 
 .filters-bar,
@@ -1026,17 +1027,31 @@ details.demo-details[open] summary {
     color: #0B1920 !important;
 }
 
+.nap-ok .nap-icon { color: #7EBCC9 !important; }
+.nap-blocked .nap-icon { color: var(--cm-orange) !important; }
+
+.nap-specs {
+    border-top-color: rgba(224, 225, 210, 0.1) !important;
+}
+
+.nap-spec-item,
 .nap-spec-box {
-    background: rgba(0, 0, 0, 0.24) !important;
-    border-color: var(--map-border) !important;
+    background: rgba(24, 24, 24, 0.62) !important;
+    border: 1px solid rgba(224, 225, 210, 0.11) !important;
+    border-radius: 10px !important;
+    padding: 10px 13px !important;
 }
 
 .nap-spec-label {
-    color: var(--map-ink-muted) !important;
+    color: rgba(224, 225, 210, 0.56) !important;
 }
 
 .nap-spec-val {
-    color: var(--map-ink) !important;
+    color: #F2F3EC !important;
+}
+
+.nap-blocked .nap-spec-val {
+    color: #F2B57E !important;
 }
 
 details.code-drawer {
