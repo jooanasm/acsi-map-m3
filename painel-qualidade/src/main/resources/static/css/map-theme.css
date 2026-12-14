@@ -1,56 +1,53 @@
 /* ==========================================================================
-   MAP — Minho Access Point · Dark Mode (#1C1C1C) + Paleta Oficial MAP
-   Estilo inspirado no dashboard Dark Mode (#1C1C1C, radius 20-24px) com
-   cores oficiais Minho Access Point (#0B4F5C, #078CA9, #53D1EC, #C5DF16)
+   MAP — Minho Access Point · Dark Mode (#1C1C1C) · Paleta Figma (SnowUI)
+   Fundo #1C1C1C, cartões #252525, acentos suaves Ice Blue (#E3F5FF),
+   Periwinkle/Lavanda (#C6C7F8 / #E5ECF6), Steel Blue (#A8C5DA) e Mint (#A1E3CB)
    ========================================================================== */
 
 :root {
     --map-bg: #1C1C1C;
     --map-surface: #252525;
     --map-surface-2: #2C2C2C;
-    --map-surface-hover: rgba(255, 255, 255, 0.055);
     --map-border: rgba(255, 255, 255, 0.08);
-    --map-border-strong: rgba(255, 255, 255, 0.15);
+    --map-border-strong: rgba(255, 255, 255, 0.14);
 
-    /* Identidade Oficial Minho Access Point (map.mobility.ubiwhere.com) */
-    --map-petrol: #0B4F5C;
-    --map-teal: #078CA9;
-    --map-cyan: #53D1EC;
-    --map-lime: #C5DF16;
-
-    /* Tintas de destaque suave (KPI cards estilo Figma Dark) */
-    --map-kpi-cyan-bg: #DDF4FA;
-    --map-kpi-cyan-ink: #082F38;
-    --map-kpi-lime-bg: #ECF4BF;
-    --map-kpi-lime-ink: #1C2804;
+    /* Paleta fiel à referência Figma Dark Mode */
+    --fg-ice: #E3F5FF;
+    --fg-mist: #E5ECF6;
+    --fg-periwinkle: #C6C7F8;
+    --fg-periwinkle-hover: #D6D7FB;
+    --fg-steel: #A8C5DA;
+    --fg-mint: #A1E3CB;
+    --fg-mint-soft: #BAEDBD;
+    --fg-sky: #B1E3FF;
 
     /* Tipografia Dark Mode */
     --map-ink: #FFFFFF;
     --map-ink-secondary: rgba(255, 255, 255, 0.72);
-    --map-ink-muted: rgba(255, 255, 255, 0.48);
-    --map-ink-soft: rgba(255, 255, 255, 0.32);
+    --map-ink-muted: rgba(255, 255, 255, 0.46);
+    --map-ink-soft: rgba(255, 255, 255, 0.30);
 
-    /* Estados semânticos Dark Mode */
-    --map-ok-bg: rgba(197, 223, 22, 0.14);
-    --map-ok-border: rgba(197, 223, 22, 0.35);
-    --map-ok-text: #D7F22A;
+    /* Estados semânticos suaves Dark Mode */
+    --map-ok-bg: rgba(161, 227, 203, 0.14);
+    --map-ok-border: rgba(161, 227, 203, 0.32);
+    --map-ok-text: #A1E3CB;
 
-    --map-warn-bg: rgba(245, 158, 11, 0.15);
-    --map-warn-border: rgba(245, 158, 11, 0.35);
-    --map-warn-text: #FBBF24;
+    --map-warn-bg: rgba(253, 211, 77, 0.13);
+    --map-warn-border: rgba(253, 211, 77, 0.32);
+    --map-warn-text: #FCD34D;
 
-    --map-err-bg: rgba(239, 68, 68, 0.15);
-    --map-err-border: rgba(239, 68, 68, 0.35);
-    --map-err-text: #F87171;
+    --map-err-bg: rgba(252, 165, 165, 0.13);
+    --map-err-border: rgba(252, 165, 165, 0.32);
+    --map-err-text: #FCA5A5;
 
     --map-radius-card: 20px;
     --map-radius-md: 14px;
     --map-radius-sm: 10px;
-    --map-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.22);
-    --map-shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.65);
+    --map-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.18);
+    --map-shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.62);
 }
 
-/* Base & Scrollbar */
+/* Base */
 body {
     font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     background: var(--map-bg) !important;
@@ -58,7 +55,7 @@ body {
 }
 
 /* ==========================================================================
-   SIDEBAR (Seamless #1C1C1C + Hairline Border + MAP Cyan Active Indicator)
+   SIDEBAR (Seamless #1C1C1C + Periwinkle Active Indicator)
    ========================================================================== */
 .sidebar {
     width: 248px !important;
@@ -78,16 +75,16 @@ body {
     width: 36px !important;
     height: 36px !important;
     border-radius: 10px !important;
-    background: linear-gradient(135deg, var(--map-petrol) 0%, var(--map-teal) 100%) !important;
-    color: var(--map-lime) !important;
-    border: 1px solid rgba(83, 209, 236, 0.35);
+    background: var(--fg-periwinkle) !important;
+    color: #1C1C1C !important;
+    border: 0 !important;
     font-weight: 800 !important;
-    letter-spacing: 0.04em !important;
-    box-shadow: 0 4px 14px rgba(7, 140, 169, 0.28);
+    letter-spacing: 0.03em !important;
+    box-shadow: none !important;
 }
 
 .brand-title {
-    font-size: 1rem !important;
+    font-size: 0.98rem !important;
     font-weight: 700 !important;
     letter-spacing: -0.02em;
     color: #FFFFFF !important;
@@ -139,10 +136,10 @@ body {
 }
 
 .nav-link:hover svg {
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
-/* Assinatura da referência: pílula translúcida + barra vertical esquerda MAP Cyan */
+/* Item ativo fiel à referência: fundo translúcido + barra vertical #C6C7F8 */
 .nav-link.active {
     background: rgba(255, 255, 255, 0.085) !important;
     color: #FFFFFF !important;
@@ -157,12 +154,11 @@ body {
     bottom: 8px;
     width: 3.5px;
     border-radius: 999px;
-    background: var(--map-cyan);
-    box-shadow: 0 0 10px rgba(83, 209, 236, 0.55);
+    background: var(--fg-periwinkle);
 }
 
 .nav-link.active svg {
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
 .sidebar-footer {
@@ -183,8 +179,8 @@ body {
     width: 35px !important;
     height: 35px !important;
     border-radius: 10px !important;
-    background: linear-gradient(135deg, var(--map-petrol) 0%, var(--map-teal) 100%) !important;
-    color: #FFFFFF !important;
+    background: rgba(198, 199, 248, 0.16) !important;
+    color: var(--fg-periwinkle) !important;
     font-weight: 700 !important;
     font-size: 0.78rem !important;
 }
@@ -199,8 +195,8 @@ body {
     margin-top: 3px !important;
     padding: 2px 8px !important;
     border-radius: 999px !important;
-    background: rgba(83, 209, 236, 0.14) !important;
-    color: var(--map-cyan) !important;
+    background: rgba(198, 199, 248, 0.14) !important;
+    color: var(--fg-periwinkle) !important;
     font-size: 0.68rem !important;
     font-weight: 600 !important;
 }
@@ -235,7 +231,7 @@ body {
 }
 
 .page-header h1 {
-    font-size: 1.55rem !important;
+    font-size: 1.52rem !important;
     font-weight: 700 !important;
     letter-spacing: -0.025em !important;
     color: #FFFFFF !important;
@@ -282,13 +278,12 @@ body {
 }
 
 .scope-link.active, .scope-btn.active {
-    background: var(--map-teal) !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 2px 10px rgba(7, 140, 169, 0.35);
+    background: var(--fg-periwinkle) !important;
+    color: #1C1C1C !important;
 }
 
 /* ==========================================================================
-   CARDS & SIGNATURE KPI CARDS (Estilo Figma Dark Mode com Paleta MAP)
+   CARDS & SIGNATURE KPI CARDS (Idênticos à imagem Figma: #E3F5FF / #E5ECF6)
    ========================================================================== */
 .kpi-card,
 .dash-card,
@@ -308,46 +303,46 @@ details.demo-details {
 
 .kpi-card {
     padding: 20px 22px !important;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.15s ease;
 }
 
 .kpi-card:hover {
     transform: translateY(-2px);
 }
 
-/* KPI 1 (Aceites) — Destaque suave MAP Ciano claro (como card 1 da referência Figma) */
+/* KPI 1 — Azul-gelo suave (#E3F5FF) exatamente como na imagem */
 .kpis .kpi-card:nth-child(1) {
-    background: var(--map-kpi-cyan-bg) !important;
+    background: var(--fg-ice) !important;
     border-color: transparent !important;
 }
-.kpis .kpi-card:nth-child(1) .kpi-label { color: #0B4F5C !important; }
-.kpis .kpi-card:nth-child(1) .kpi-value { color: var(--map-kpi-cyan-ink) !important; }
-.kpis .kpi-card:nth-child(1) .kpi-meta  { color: rgba(8, 47, 56, 0.72) !important; }
+.kpis .kpi-card:nth-child(1) .kpi-label { color: rgba(28, 28, 28, 0.72) !important; }
+.kpis .kpi-card:nth-child(1) .kpi-value { color: #1C1C1C !important; }
+.kpis .kpi-card:nth-child(1) .kpi-meta  { color: rgba(28, 28, 28, 0.62) !important; }
 .kpis .kpi-card:nth-child(1) .kpi-icon  {
-    background: rgba(7, 140, 169, 0.16) !important;
-    color: var(--map-petrol) !important;
+    background: rgba(28, 28, 28, 0.08) !important;
+    color: #1C1C1C !important;
 }
 
-/* KPI 3 (Taxa de Validade) — Destaque suave MAP Lima claro (ritmo alternado Figma) */
+/* KPI 3 — Lavanda-cinza suave (#E5ECF6) exatamente como na imagem */
 .kpis .kpi-card:nth-child(3) {
-    background: var(--map-kpi-lime-bg) !important;
+    background: var(--fg-mist) !important;
     border-color: transparent !important;
 }
-.kpis .kpi-card:nth-child(3) .kpi-label { color: #2D3D08 !important; }
-.kpis .kpi-card:nth-child(3) .kpi-value { color: var(--map-kpi-lime-ink) !important; }
-.kpis .kpi-card:nth-child(3) .kpi-meta  { color: rgba(28, 40, 4, 0.72) !important; }
+.kpis .kpi-card:nth-child(3) .kpi-label { color: rgba(28, 28, 28, 0.72) !important; }
+.kpis .kpi-card:nth-child(3) .kpi-value { color: #1C1C1C !important; }
+.kpis .kpi-card:nth-child(3) .kpi-meta  { color: rgba(28, 28, 28, 0.62) !important; }
 .kpis .kpi-card:nth-child(3) .kpi-icon  {
-    background: rgba(11, 79, 92, 0.12) !important;
-    color: var(--map-petrol) !important;
+    background: rgba(28, 28, 28, 0.08) !important;
+    color: #1C1C1C !important;
 }
 .kpis .kpi-card:nth-child(3) .progress-track {
-    background: rgba(11, 79, 92, 0.16) !important;
+    background: rgba(28, 28, 28, 0.12) !important;
 }
 .kpis .kpi-card:nth-child(3) .progress-fill {
-    background: linear-gradient(90deg, var(--map-petrol), var(--map-teal)) !important;
+    background: #1C1C1C !important;
 }
 
-/* KPIs 2 e 4 (Dark Elevated Cards) */
+/* KPIs 2 e 4 — Dark Elevated Cards (#252525) */
 .kpi-label {
     font-size: 0.81rem !important;
     font-weight: 600 !important;
@@ -358,8 +353,8 @@ details.demo-details {
     width: 34px !important;
     height: 34px !important;
     border-radius: 10px !important;
-    background: rgba(83, 209, 236, 0.14) !important;
-    color: var(--map-cyan) !important;
+    background: rgba(198, 199, 248, 0.14) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
 .kpi-icon-err {
@@ -383,11 +378,11 @@ details.demo-details {
     font-size: 0.76rem !important;
 }
 
-/* Progress & ISO Bars */
+/* Progress & ISO Bars (paleta suave da imagem) */
 .progress-track,
 .iso-track,
 .mini-track {
-    background: rgba(255, 255, 255, 0.1) !important;
+    background: rgba(255, 255, 255, 0.09) !important;
     border-radius: 999px !important;
 }
 
@@ -396,24 +391,24 @@ details.demo-details {
 .mini-track { height: 7px !important; }
 
 .progress-fill {
-    background: linear-gradient(90deg, var(--map-teal), var(--map-cyan)) !important;
+    background: linear-gradient(90deg, var(--fg-steel), var(--fg-periwinkle)) !important;
 }
 
 .fill-ok {
-    background: linear-gradient(90deg, var(--map-teal), var(--map-cyan)) !important;
+    background: linear-gradient(90deg, var(--fg-steel), var(--fg-mint)) !important;
 }
 
 .fill-warn {
-    background: #F59E0B !important;
+    background: #FCD34D !important;
 }
 
 .fill-crit {
-    background: #F87171 !important;
+    background: #FCA5A5 !important;
 }
 
-.score-ok { color: var(--map-cyan) !important; }
-.score-warn { color: #FBBF24 !important; }
-.score-crit { color: #F87171 !important; }
+.score-ok { color: var(--fg-mint) !important; }
+.score-warn { color: #FCD34D !important; }
+.score-crit { color: #FCA5A5 !important; }
 
 /* Dashboard Headers & Text */
 .dash-card {
@@ -466,24 +461,28 @@ details.demo-details {
 }
 
 .iso-tag {
-    background: rgba(83, 209, 236, 0.14) !important;
-    border: 1px solid rgba(83, 209, 236, 0.3) !important;
-    color: var(--map-cyan) !important;
+    background: rgba(198, 199, 248, 0.13) !important;
+    border: 1px solid rgba(198, 199, 248, 0.26) !important;
+    color: var(--fg-periwinkle) !important;
     border-radius: 999px !important;
     padding: 3px 10px !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
 }
 
 .dash-link,
 .back-link {
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
     font-weight: 600 !important;
 }
 
 .dash-link:hover,
 .back-link:hover {
-    color: var(--map-lime) !important;
+    color: var(--fg-sky) !important;
 }
+
+.dot-sem { background: #FCA5A5 !important; }
+.dot-sin { background: #FCD34D !important; }
+.dot-rec { background: var(--fg-steel) !important; }
 
 .count-pill {
     background: rgba(255, 255, 255, 0.08) !important;
@@ -535,9 +534,9 @@ details.demo-details {
 }
 
 .all-clear {
-    background: rgba(197, 223, 22, 0.1) !important;
-    border-color: rgba(197, 223, 22, 0.3) !important;
-    color: var(--map-lime) !important;
+    background: var(--map-ok-bg) !important;
+    border-color: var(--map-ok-border) !important;
+    color: var(--map-ok-text) !important;
 }
 
 /* ==========================================================================
@@ -545,19 +544,19 @@ details.demo-details {
    ========================================================================== */
 .btn-primary,
 a.btn-primary {
-    background: var(--map-teal) !important;
-    border-color: var(--map-teal) !important;
-    color: #FFFFFF !important;
+    background: var(--fg-periwinkle) !important;
+    border-color: var(--fg-periwinkle) !important;
+    color: #1C1C1C !important;
     border-radius: 10px !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
 .btn-primary:hover,
 a.btn-primary:hover {
-    background: var(--map-cyan) !important;
-    border-color: var(--map-cyan) !important;
-    color: #08242B !important;
+    background: var(--fg-periwinkle-hover) !important;
+    border-color: var(--fg-periwinkle-hover) !important;
+    color: #1C1C1C !important;
 }
 
 .btn-outline,
@@ -579,22 +578,22 @@ a.btn-secondary:hover,
 .btn-page:hover:not(:disabled),
 .btn-copy:hover,
 .btn-modal-prev:hover:not(:disabled) {
-    border-color: var(--map-cyan) !important;
-    background: rgba(83, 209, 236, 0.1) !important;
-    color: var(--map-cyan) !important;
+    border-color: var(--fg-periwinkle) !important;
+    background: rgba(198, 199, 248, 0.1) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
 .btn-modal-next {
-    background: var(--map-teal) !important;
-    border-color: var(--map-teal) !important;
-    color: #FFFFFF !important;
+    background: var(--fg-periwinkle) !important;
+    border-color: var(--fg-periwinkle) !important;
+    color: #1C1C1C !important;
     border-radius: 9px !important;
+    font-weight: 700 !important;
 }
 
 .btn-modal-next:hover:not(:disabled) {
-    background: var(--map-cyan) !important;
-    border-color: var(--map-cyan) !important;
-    color: #08242B !important;
+    background: var(--fg-periwinkle-hover) !important;
+    border-color: var(--fg-periwinkle-hover) !important;
 }
 
 .link-clear {
@@ -615,14 +614,14 @@ a.btn-secondary:hover,
 }
 
 .tab-chip:hover {
-    border-color: var(--map-cyan) !important;
+    border-color: var(--fg-periwinkle) !important;
     color: #FFFFFF !important;
 }
 
 .tab-chip.active {
-    background: var(--map-teal) !important;
-    border-color: var(--map-teal) !important;
-    color: #FFFFFF !important;
+    background: var(--fg-periwinkle) !important;
+    border-color: var(--fg-periwinkle) !important;
+    color: #1C1C1C !important;
 }
 
 .filters-bar,
@@ -655,12 +654,12 @@ a.btn-secondary:hover,
 .filter-field select:focus,
 .filter-inline select:focus {
     outline: none;
-    border-color: var(--map-cyan) !important;
-    box-shadow: 0 0 0 3px rgba(83, 209, 236, 0.22) !important;
+    border-color: var(--fg-periwinkle) !important;
+    box-shadow: 0 0 0 3px rgba(198, 199, 248, 0.2) !important;
 }
 
 /* ==========================================================================
-   TABLES & BADGES (Order List - B Dark Mode Minimalist Style)
+   TABLES & BADGES (Order List - B Minimalist Dark Style)
    ========================================================================== */
 th {
     background: rgba(255, 255, 255, 0.03) !important;
@@ -675,7 +674,7 @@ th.sortable:hover {
 
 th.sort-asc .sort-ind,
 th.sort-desc .sort-ind {
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
 td {
@@ -689,17 +688,17 @@ tbody tr.rec-row:hover {
 }
 
 tbody tr.rec-row.selected {
-    background: rgba(83, 209, 236, 0.1) !important;
+    background: rgba(198, 199, 248, 0.1) !important;
 }
 
 tbody tr.rec-row.selected td:first-child,
 tbody tr.rec-row:focus-visible {
-    box-shadow: inset 3px 0 0 var(--map-cyan) !important;
+    box-shadow: inset 3px 0 0 var(--fg-periwinkle) !important;
 }
 
 .group-row td {
     background: rgba(255, 255, 255, 0.03) !important;
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
     border-color: var(--map-border) !important;
 }
 
@@ -727,9 +726,9 @@ tbody tr.rec-row:focus-visible {
 .badge-rec,
 .b-rec,
 .badge-other {
-    background: rgba(255, 255, 255, 0.07) !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
-    color: rgba(255, 255, 255, 0.78) !important;
+    background: rgba(168, 197, 218, 0.14) !important;
+    border-color: rgba(168, 197, 218, 0.28) !important;
+    color: var(--fg-steel) !important;
 }
 
 /* ==========================================================================
@@ -758,9 +757,9 @@ tbody tr.rec-row:focus-visible {
     width: 36px !important;
     height: 36px !important;
     border-radius: 10px !important;
-    background: rgba(7, 140, 169, 0.18) !important;
-    border: 1px solid rgba(83, 209, 236, 0.35) !important;
-    color: var(--map-cyan) !important;
+    background: rgba(198, 199, 248, 0.14) !important;
+    border: 1px solid rgba(198, 199, 248, 0.28) !important;
+    color: var(--fg-periwinkle) !important;
     font-weight: 800 !important;
     flex-shrink: 0 !important;
 }
@@ -825,7 +824,7 @@ details.demo-details[open] summary {
 }
 
 .demo-summary-left svg {
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
 .demo-summary-hint {
@@ -833,18 +832,18 @@ details.demo-details[open] summary {
 }
 
 .demo-hero {
-    background: linear-gradient(135deg, #0B3A45 0%, #0B4F5C 100%) !important;
+    background: linear-gradient(135deg, rgba(198, 199, 248, 0.08) 0%, rgba(168, 197, 218, 0.06) 100%) !important;
     padding: 18px 22px !important;
 }
 
 .demo-copy p {
-    color: rgba(255, 255, 255, 0.78) !important;
+    color: var(--map-ink-secondary) !important;
 }
 
 .demo-select {
     border-radius: 10px !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
-    background: rgba(0, 0, 0, 0.28) !important;
+    border: 1px solid var(--map-border-strong) !important;
+    background: #1C1C1C !important;
     color: #FFFFFF !important;
 }
 
@@ -855,22 +854,22 @@ details.demo-details[open] summary {
 
 .btn-demo {
     border-radius: 10px !important;
-    background: var(--map-lime) !important;
-    border-color: var(--map-lime) !important;
-    color: #0B252B !important;
+    background: var(--fg-periwinkle) !important;
+    border-color: var(--fg-periwinkle) !important;
+    color: #1C1C1C !important;
     font-weight: 700 !important;
 }
 
 .btn-demo:hover {
-    background: #D8F03A !important;
-    border-color: #D8F03A !important;
-    color: #0B252B !important;
+    background: var(--fg-periwinkle-hover) !important;
+    border-color: var(--fg-periwinkle-hover) !important;
+    color: #1C1C1C !important;
 }
 
 /* Modal Dark Mode */
 .modal-backdrop {
-    background: rgba(0, 0, 0, 0.72) !important;
-    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.7) !important;
+    backdrop-filter: blur(6px);
 }
 
 .modal-dialog {
@@ -919,8 +918,8 @@ details.demo-details[open] summary {
 }
 
 .modal-tab-btn.active {
-    color: var(--map-cyan) !important;
-    border-bottom: 2.5px solid var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
+    border-bottom: 2.5px solid var(--fg-periwinkle) !important;
     font-weight: 700 !important;
 }
 
@@ -929,7 +928,7 @@ details.demo-details[open] summary {
     border-top-color: var(--map-border) !important;
 }
 
-.td-ok { background: var(--map-lime) !important; }
+.td-ok { background: var(--fg-mint) !important; }
 .td-err { background: var(--map-err-text) !important; }
 .td-skip { background: rgba(255, 255, 255, 0.24) !important; }
 
@@ -965,9 +964,9 @@ details.demo-details[open] summary {
 }
 
 .norm-ok {
-    background: rgba(7, 140, 169, 0.16) !important;
-    border-color: rgba(83, 209, 236, 0.35) !important;
-    color: #E0F7FC !important;
+    background: rgba(161, 227, 203, 0.1) !important;
+    border-color: rgba(161, 227, 203, 0.28) !important;
+    color: var(--fg-mint) !important;
     border-radius: 11px !important;
 }
 
@@ -980,7 +979,7 @@ details.demo-details[open] summary {
 
 .norm-arrow,
 .norm-canon {
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
 .val-card {
@@ -991,8 +990,8 @@ details.demo-details[open] summary {
 
 .val-card.vc-pass,
 .nap-ok {
-    background: rgba(7, 140, 169, 0.14) !important;
-    border-color: rgba(83, 209, 236, 0.32) !important;
+    background: rgba(161, 227, 203, 0.09) !important;
+    border-color: rgba(161, 227, 203, 0.26) !important;
     border-radius: 13px !important;
 }
 
@@ -1025,12 +1024,12 @@ details.demo-details[open] summary {
 }
 
 .vc-pass .val-status-pill {
-    background: var(--map-lime) !important;
-    color: #0B252B !important;
+    background: var(--fg-mint) !important;
+    color: #1C1C1C !important;
 }
 
 .nap-spec-box {
-    background: rgba(0, 0, 0, 0.25) !important;
+    background: rgba(0, 0, 0, 0.24) !important;
     border-color: var(--map-border) !important;
 }
 
@@ -1049,7 +1048,7 @@ details.code-drawer {
 }
 
 details.code-drawer summary {
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
 pre {
@@ -1063,15 +1062,15 @@ pre {
    DETAIL PAGES (rejeicao-detalhe.html & aceite-detalhe.html)
    ========================================================================== */
 .highlight-ok {
-    background: rgba(197, 223, 22, 0.1) !important;
-    border-color: rgba(197, 223, 22, 0.3) !important;
-    color: #ECF4BF !important;
+    background: var(--map-ok-bg) !important;
+    border-color: var(--map-ok-border) !important;
+    color: #D7F5EA !important;
     border-radius: 13px !important;
 }
 
 .highlight-ok .hl-label,
 .highlight-ok .highlight-icon {
-    color: var(--map-lime) !important;
+    color: var(--fg-mint) !important;
 }
 
 .highlight {
@@ -1102,33 +1101,37 @@ dd {
 }
 
 /* ==========================================================================
-   LOGIN PAGE (login.html — Dark Mode #1C1C1C + MAP Glow)
+   LOGIN PAGE (login.html — Degradê super suave e difuso sobre #1C1C1C)
    ========================================================================== */
 body.login-page {
-    background: radial-gradient(circle at top right, rgba(7, 140, 169, 0.22) 0%, #1C1C1C 48%, #151515 100%) !important;
+    background:
+        radial-gradient(ellipse 85% 65% at 50% -10%, rgba(198, 199, 248, 0.11) 0%, rgba(168, 197, 218, 0.05) 38%, rgba(28, 28, 28, 0) 72%),
+        radial-gradient(ellipse 60% 50% at 85% 100%, rgba(161, 227, 203, 0.06) 0%, rgba(28, 28, 28, 0) 70%),
+        #1C1C1C !important;
 }
 
 body.login-page .card {
-    background: var(--map-surface) !important;
-    border: 1px solid var(--map-border-strong) !important;
+    background: rgba(37, 37, 37, 0.92) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--map-border) !important;
     border-radius: 24px !important;
     max-width: 440px !important;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45) !important;
 }
 
 body.login-page .card-hero {
-    background: linear-gradient(135deg, #08323B 0%, var(--map-petrol) 100%) !important;
-    border-bottom: 3px solid var(--map-lime) !important;
-    padding: 26px 28px !important;
+    background: linear-gradient(180deg, rgba(198, 199, 248, 0.08) 0%, rgba(37, 37, 37, 0) 100%) !important;
+    border-bottom: 1px solid var(--map-border) !important;
+    padding: 26px 28px 22px !important;
 }
 
 body.login-page .card-body {
-    padding: 28px 30px 30px !important;
+    padding: 26px 30px 30px !important;
 }
 
 body.login-page h1 {
     color: #FFFFFF !important;
-    font-size: 1.35rem !important;
+    font-size: 1.32rem !important;
     font-weight: 700 !important;
 }
 
@@ -1152,23 +1155,23 @@ body.login-page input::placeholder {
 }
 
 body.login-page input:focus {
-    border-color: var(--map-cyan) !important;
-    box-shadow: 0 0 0 3px rgba(83, 209, 236, 0.25) !important;
+    border-color: var(--fg-periwinkle) !important;
+    box-shadow: 0 0 0 3px rgba(198, 199, 248, 0.2) !important;
 }
 
 body.login-page button[type="submit"] {
     height: 44px !important;
     border-radius: 12px !important;
-    background: var(--map-teal) !important;
-    border-color: var(--map-teal) !important;
-    color: #FFFFFF !important;
+    background: var(--fg-periwinkle) !important;
+    border-color: var(--fg-periwinkle) !important;
+    color: #1C1C1C !important;
     font-weight: 700 !important;
 }
 
 body.login-page button[type="submit"]:hover {
-    background: var(--map-cyan) !important;
-    border-color: var(--map-cyan) !important;
-    color: #08242B !important;
+    background: var(--fg-periwinkle-hover) !important;
+    border-color: var(--fg-periwinkle-hover) !important;
+    color: #1C1C1C !important;
 }
 
 body.login-page .alert {
@@ -1187,7 +1190,7 @@ body.login-page details.creds summary {
 
 body.login-page details.creds summary:hover,
 body.login-page details.creds summary::after {
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
 body.login-page .creds-list {
@@ -1206,7 +1209,7 @@ body.login-page .creds-role {
 body.login-page .creds-list code {
     background: #282828 !important;
     border-color: var(--map-border) !important;
-    color: var(--map-cyan) !important;
+    color: var(--fg-periwinkle) !important;
 }
 
 /* ==========================================================================
