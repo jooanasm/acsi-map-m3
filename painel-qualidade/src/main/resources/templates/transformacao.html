@@ -1243,10 +1243,10 @@
                         <button type="button" class="tab-chip" data-filter="JSON">JSON</button>
                         <form method="get" th:action="@{/painel/transformacao}" class="filter-inline" th:if="${isGlobal}">
                             <select name="autoridade" onchange="this.form.submit()" aria-label="Filtrar por autoridade">
-                                <option value="" th:selected="${filtroAutoridade == ''}">Todas as autoridades</option>
+                                <option value="" th:selected="${filtroAutoridade == ''}">Todas as entidades</option>
                                 <option th:each="aut : ${autoridades}"
                                         th:value="${aut}"
-                                        th:text="${aut}"
+                                        th:text="${ui.nomeEntidade(aut)}"
                                         th:selected="${filtroAutoridade == aut}"></option>
                             </select>
                         </form>
@@ -1263,7 +1263,7 @@
                             <thead>
                             <tr>
                                 <th>Data / Hora (UTC)</th>
-                                <th>Autoridade</th>
+                                <th>Entidade</th>
                                 <th>Entrada</th>
                                 <th>Linha / Campo</th>
                                 <th>Resultado P2</th>
@@ -1277,7 +1277,10 @@
                                 tabindex="0"
                                 th:attr="data-index=${stat.index},data-estado=${r.estado},data-formato=${r.formatoEntrada},data-fase=${r.faseFalha != null ? r.faseFalha : ''}">
                                 <td class="mono" th:text="${ui.dataPt(r.timestamp)}">10/12/2026 00:00:00</td>
-                                <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
+                                <td>
+                                    <span class="entity-name" th:text="${ui.nomeEntidade(r.autoridadeId)}">Braga (TUB)</span>
+                                    <span class="entity-code" th:text="${r.autoridadeId}">AT-BRAGA</span>
+                                </td>
                                 <td class="mono" th:text="${r.formatoEntrada}">CSV</td>
                                 <td class="mono" th:text="${r.linhaId != null ? r.linhaId : '—'}">995</td>
                                 <td>

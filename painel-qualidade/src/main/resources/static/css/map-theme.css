@@ -421,6 +421,25 @@ details.demo-details {
     color: var(--map-ink) !important;
 }
 
+/* Uniform 2-line Entity display across all tables */
+.entity-name {
+    display: block !important;
+    font-weight: 700 !important;
+    color: var(--map-ink) !important;
+    line-height: 1.3 !important;
+    white-space: nowrap;
+}
+
+.entity-code {
+    display: block !important;
+    margin-top: 2px !important;
+    color: var(--map-ink-muted) !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    font-size: 0.73rem !important;
+    font-weight: 500 !important;
+    white-space: nowrap;
+}
+
 /* ==========================================================================
    BUTTONS, INPUTS & FILTER CHIPS (Black CTAs + Crisp Rounded Controls)
    ========================================================================== */
@@ -586,29 +605,77 @@ tbody tr.rec-row:focus-visible {
     margin-bottom: 18px !important;
 }
 
+.stepper {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 14px !important;
+}
+
+.step-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+}
+
 .step-num {
-    width: 34px !important;
-    height: 34px !important;
+    width: 36px !important;
+    height: 36px !important;
     border-radius: 10px !important;
     background: var(--map-sidebar-bg) !important;
     border: 0 !important;
     color: var(--map-lime) !important;
     font-weight: 800 !important;
+    flex-shrink: 0 !important;
+}
+
+.step-body {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    flex: 1 !important;
 }
 
 .step-name {
     color: var(--map-ink-muted) !important;
+    font-size: 0.75rem !important;
     font-weight: 600 !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.step-metric {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+    margin-top: 2px !important;
 }
 
 .step-val {
     color: var(--map-ink) !important;
     font-weight: 800 !important;
-    font-size: 1.38rem !important;
+    font-size: 1.45rem !important;
+    line-height: 1.1 !important;
+}
+
+.step-sub {
+    color: var(--map-ink-muted) !important;
+    font-size: 0.74rem !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
 }
 
 .step-arrow {
     color: #D1D5DB !important;
+    flex-shrink: 0 !important;
 }
 
 details.demo-details summary {

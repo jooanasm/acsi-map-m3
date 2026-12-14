@@ -63,6 +63,19 @@ public class PainelWebController {
             Map.entry("DESCONHECIDA", "Entidade Não Registada")
     );
 
+    static String nomeEntidade(String codigo) {
+        if (codigo == null || codigo.isBlank()) {
+            return "—";
+        }
+        if ("GLOBAL".equalsIgnoreCase(codigo)) {
+            return "Global";
+        }
+        if ("TODAS".equalsIgnoreCase(codigo)) {
+            return "Todas as Entidades";
+        }
+        return NOMES_ENTIDADES.getOrDefault(codigo, codigo);
+    }
+
     public static final Set<String> ENTIDADES_REAIS_MAP = Set.of(
             "AT-BRAGA",
             "AT-BARCELOS",

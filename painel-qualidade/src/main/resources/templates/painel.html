@@ -1400,7 +1400,7 @@
                                     <thead>
                                     <tr>
                                         <th>Data / Hora (UTC)</th>
-                                        <th>Autoridade</th>
+                                        <th>Entidade</th>
                                         <th>Regra / Fase</th>
                                         <th>Campo</th>
                                         <th>Motivo</th>
@@ -1410,7 +1410,10 @@
                                     <tbody id="tbody-rejeitados">
                                     <tr th:each="r : ${rejeicoes}">
                                         <td class="mono" th:text="${ui.dataPt(r.dataHoraRejeicao)}">10/12/2026 00:00:00</td>
-                                        <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
+                                        <td>
+                                            <span class="entity-name" th:text="${ui.nomeEntidade(r.autoridadeId)}">Braga (TUB)</span>
+                                            <span class="entity-code" th:text="${r.autoridadeId}">AT-BRAGA</span>
+                                        </td>
                                         <td>
                                             <span class="badge"
                                                   th:classappend="${r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'VAL-SEM-') ? 'badge-sem' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'VAL-SIN-') ? 'badge-sin' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'REC-') ? 'badge-rec' : 'badge-other'))}"
@@ -1464,7 +1467,7 @@
                                     <thead>
                                     <tr>
                                         <th>Validado em (UTC)</th>
-                                        <th>Autoridade</th>
+                                        <th>Entidade</th>
                                         <th>Tipo de fluxo</th>
                                         <th>Linha</th>
                                         <th>Viagem / Veículo</th>
@@ -1475,7 +1478,10 @@
                                     <tbody id="tbody-aceites">
                                     <tr th:each="a : ${aceites}">
                                         <td class="mono" th:text="${ui.dataPt(a.timestampValidacao)}">10/12/2026 00:00:00</td>
-                                        <td class="authority-cell" th:text="${a.autoridadeId}">AT-BRAGA</td>
+                                        <td>
+                                            <span class="entity-name" th:text="${ui.nomeEntidade(a.autoridadeId)}">Braga (TUB)</span>
+                                            <span class="entity-code" th:text="${a.autoridadeId}">AT-BRAGA</span>
+                                        </td>
                                         <td class="flux-text"
                                             th:text="${a.tipoFluxo == 'TEMPO_REAL' ? 'Tempo real' : 'Estático'}">Estático</td>
                                         <td th:text="${a.linhaId}">L01</td>
