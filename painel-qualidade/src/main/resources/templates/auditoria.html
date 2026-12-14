@@ -118,6 +118,7 @@
             .main-content { margin-left: 0; padding: 20px 16px 36px; }
         }
     </style>
+    <link rel="stylesheet" th:href="@{/css/map-theme.css}">
 </head>
 <body>
 <div class="app-shell">
@@ -230,7 +231,10 @@
                                       th:classappend="${ev.acao == 'INGESTAO_MAP' ? 'b-ok' : (ev.acao == 'EXPORTACAO_CSV' ? 'b-sin' : 'b-rec')}"
                                       th:text="${ev.acao}">LOGIN</span>
                             </td>
-                            <td class="entity-cell" th:text="${ev.entidade}">GLOBAL</td>
+                            <td>
+                                <span class="entity-name" th:text="${ui.nomeEntidade(ev.entidade)}">Global</span>
+                                <span class="entity-code" th:text="${ev.entidade}">GLOBAL</span>
+                            </td>
                             <td th:text="${ev.detalhe}">Detalhe do evento</td>
                         </tr>
                         </tbody>

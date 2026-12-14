@@ -26,4 +26,8 @@ public class UiFormatHelper {
     public boolean precisaCopiar(String id) {
         return id != null && id.trim().length() > 12;
     }
+
+    public String nomeEntidade(String codigo) {
+        return PainelWebController.nomeEntidade(codigo);
+    }
 }

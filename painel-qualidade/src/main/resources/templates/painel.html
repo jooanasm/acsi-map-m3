@@ -814,6 +814,7 @@
             .filters-form, .filters-form.filters-aceites { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" th:href="@{/css/map-theme.css}">
 </head>
 <body th:attr="data-initial-view=${vistaAtiva}">
 <div class="app-shell">
@@ -1115,9 +1116,9 @@
                                 </div>
                                 <svg class="bar-svg" viewBox="0 0 100 8" preserveAspectRatio="none" role="img"
                                      th:attr="aria-label=${m.rotulo + ': ' + m.percentagem + '%'}">
-                                    <rect x="0" y="0" width="100" height="8" rx="4" fill="#E2E8F0"/>
+                                    <rect x="0" y="0" width="100" height="8" rx="4" fill="#EEF0F3"/>
                                     <rect x="0" y="0" height="8" rx="4"
-                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#DC2626' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#D97706' : '#475569')}"/>
+                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#EF4444' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#F59E0B' : '#374151')}"/>
                                 </svg>
                             </div>
                         </div>
@@ -1399,7 +1400,7 @@
                                     <thead>
                                     <tr>
                                         <th>Data / Hora (UTC)</th>
-                                        <th>Autoridade</th>
+                                        <th>Entidade</th>
                                         <th>Regra / Fase</th>
                                         <th>Campo</th>
                                         <th>Motivo</th>
@@ -1409,7 +1410,10 @@
                                     <tbody id="tbody-rejeitados">
                                     <tr th:each="r : ${rejeicoes}">
                                         <td class="mono" th:text="${ui.dataPt(r.dataHoraRejeicao)}">10/12/2026 00:00:00</td>
-                                        <td class="authority-cell" th:text="${r.autoridadeId}">AT-BRAGA</td>
+                                        <td>
+                                            <span class="entity-name" th:text="${ui.nomeEntidade(r.autoridadeId)}">Braga (TUB)</span>
+                                            <span class="entity-code" th:text="${r.autoridadeId}">AT-BRAGA</span>
+                                        </td>
                                         <td>
                                             <span class="badge"
                                                   th:classappend="${r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'VAL-SEM-') ? 'badge-sem' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'VAL-SIN-') ? 'badge-sin' : (r.codigoRegra != null and #strings.startsWith(r.codigoRegra, 'REC-') ? 'badge-rec' : 'badge-other'))}"
@@ -1463,7 +1467,7 @@
                                     <thead>
                                     <tr>
                                         <th>Validado em (UTC)</th>
-                                        <th>Autoridade</th>
+                                        <th>Entidade</th>
                                         <th>Tipo de fluxo</th>
                                         <th>Linha</th>
                                         <th>Viagem / Veículo</th>
@@ -1474,7 +1478,10 @@
                                     <tbody id="tbody-aceites">
                                     <tr th:each="a : ${aceites}">
                                         <td class="mono" th:text="${ui.dataPt(a.timestampValidacao)}">10/12/2026 00:00:00</td>
-                                        <td class="authority-cell" th:text="${a.autoridadeId}">AT-BRAGA</td>
+                                        <td>
+                                            <span class="entity-name" th:text="${ui.nomeEntidade(a.autoridadeId)}">Braga (TUB)</span>
+                                            <span class="entity-code" th:text="${a.autoridadeId}">AT-BRAGA</span>
+                                        </td>
                                         <td class="flux-text"
                                             th:text="${a.tipoFluxo == 'TEMPO_REAL' ? 'Tempo real' : 'Estático'}">Estático</td>
                                         <td th:text="${a.linhaId}">L01</td>
