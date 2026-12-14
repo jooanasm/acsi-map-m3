@@ -880,6 +880,13 @@
                 </svg>
                 <span>Auditoria</span>
             </a>
+            <a th:href="@{/painel/admin}" class="nav-link" th:if="${sessao.perfil == 'ADMIN'}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>Administração (P5)</span>
+            </a>
         </nav>
 
         <div class="sidebar-footer" th:with="nomeLimpo=${sessao.nome != null ? #strings.trim(sessao.nome) : ''}">
@@ -1088,6 +1095,44 @@
                         <div class="iso-footer">
                             <span th:text="${'Base avaliada: ' + scorecard.totalAvaliados + ' registo(s)'}">Base avaliada: 0</span>
                             <span>Meta de conformidade: &ge; 95%</span>
+                        </div>
+                    </div>
+
+                    <!-- Cartão Central: Distribuição de Conformidade (Donut SVG) -->
+                    <div class="dash-card donut-card"
+                         th:with="totDonut=${resumo.totalAceites + resumo.totalRejeitados},pctOk=${totDonut > 0 ? (resumo.totalAceites * 100.0 / totDonut) : 100.0},pctErr=${totDonut > 0 ? (resumo.totalRejeitados * 100.0 / totDonut) : 0.0}">
+                        <div class="dash-card-head">
+                            <h2>Distribuição</h2>
+                            <span class="iso-tag">Donut</span>
+                        </div>
+                        <div class="donut-wrap">
+                            <svg class="donut-svg" viewBox="0 0 42 42" role="img" aria-label="Distribuição de registos aceites e rejeitados">
+                                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="rgba(224,225,210,0.09)" stroke-width="4.4"/>
+                                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#62A8B8" stroke-width="4.4"
+                                        stroke-linecap="round"
+                                        th:attr="stroke-dasharray=${#numbers.formatDecimal(pctOk, 1, 2, 'POINT') + ' ' + #numbers.formatDecimal(100.0 - pctOk, 1, 2, 'POINT')}"
+                                        stroke-dashoffset="25"/>
+                                <circle th:if="${pctErr > 0}" cx="21" cy="21" r="15.9155" fill="transparent" stroke="#D98A4E" stroke-width="4.4"
+                                        th:attr="stroke-dasharray=${#numbers.formatDecimal(pctErr, 1, 2, 'POINT') + ' ' + #numbers.formatDecimal(100.0 - pctErr, 1, 2, 'POINT')},stroke-dashoffset=${#numbers.formatDecimal(25.0 - pctOk, 1, 2, 'POINT')}"/>
+                            </svg>
+                            <div class="donut-center">
+                                <span class="donut-pct" th:text="${resumo.taxaValidade + '%'}">100%</span>
+                                <span class="donut-caption">Validade</span>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="donut-leg-row">
+                                <span class="donut-leg-left"><span class="legend-dot" style="background:#62A8B8;"></span>Aceites</span>
+                                <span class="donut-leg-val" th:text="${resumo.totalAceites}">0</span>
+                            </div>
+                            <div class="donut-leg-row">
+                                <span class="donut-leg-left"><span class="legend-dot" style="background:#D98A4E;"></span>Rejeitados</span>
+                                <span class="donut-leg-val" th:text="${resumo.totalRejeitados}">0</span>
+                            </div>
+                            <div class="donut-leg-row">
+                                <span class="donut-leg-left"><span class="legend-dot" style="background:#DFA950;"></span>Exportados NAP</span>
+                                <span class="donut-leg-val" th:text="${resumo.totalExportadosNAP}">0</span>
+                            </div>
                         </div>
                     </div>
 
