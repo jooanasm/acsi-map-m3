@@ -814,6 +814,7 @@
             .filters-form, .filters-form.filters-aceites { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" th:href="@{/css/map-theme.css}">
 </head>
 <body th:attr="data-initial-view=${vistaAtiva}">
 <div class="app-shell">
@@ -1115,9 +1116,9 @@
                                 </div>
                                 <svg class="bar-svg" viewBox="0 0 100 8" preserveAspectRatio="none" role="img"
                                      th:attr="aria-label=${m.rotulo + ': ' + m.percentagem + '%'}">
-                                    <rect x="0" y="0" width="100" height="8" rx="4" fill="#E2E8F0"/>
+                                    <rect x="0" y="0" width="100" height="8" rx="4" fill="#EEF0F3"/>
                                     <rect x="0" y="0" height="8" rx="4"
-                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#DC2626' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#D97706' : '#475569')}"/>
+                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#EF4444' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#F59E0B' : '#374151')}"/>
                                 </svg>
                             </div>
                         </div>
