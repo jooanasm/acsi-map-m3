@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAP Nacional (IMT) — Portal Simulado · INT-03</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        :root {
+            --bg: #1C1C1C;
+            --surface: #252525;
+            --border: rgba(224, 225, 210, 0.09);
+            --border-strong: rgba(224, 225, 210, 0.16);
+            --ink: #F2F3EC;
+            --ink-sec: rgba(224, 225, 210, 0.72);
+            --ink-muted: rgba(224, 225, 210, 0.48);
+            --teal: #62A8B8;
+            --sand: #E0E1D2;
+            --amber: #DFA950;
+            --orange: #D98A4E;
+        }
+        body {
+            margin: 0;
+            font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 24px 48px;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #144F6E;
+            border: 1px solid rgba(98, 168, 184, 0.45);
+            color: var(--sand);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+        }
+        .brand h1 {
+            margin: 0;
+            font-size: 1.38rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+        .brand p {
+            margin: 2px 0 0;
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+        .status-on {
+            background: rgba(98, 168, 184, 0.16);
+            border-color: rgba(98, 168, 184, 0.36);
+            color: #95CBD7;
+        }
+        .status-off {
+            background: rgba(217, 138, 78, 0.16);
+            border-color: rgba(217, 138, 78, 0.4);
+            color: #F2B57E;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            display: inline-block;
+        }
+        .status-on .dot { background: #62A8B8; box-shadow: 0 0 8px #62A8B8; }
+        .status-off .dot { background: #D98A4E; box-shadow: 0 0 8px #D98A4E; }
+
+        .btn {
+            height: 36px;
+            padding: 0 15px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-strong);
+            background: rgba(224, 225, 210, 0.05);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .btn:hover {
+            border-color: var(--teal);
+            background: rgba(98, 168, 184, 0.12);
+            color: #BCE0E9;
+        }
+        .btn-warn {
+            background: rgba(217, 138, 78, 0.18);
+            border-color: rgba(217, 138, 78, 0.42);
+            color: #F2B57E;
+        }
+        .btn-warn:hover {
+            background: rgba(217, 138, 78, 0.28);
+            border-color: #D98A4E;
+            color: #FFD7B2;
+        }
+        .btn-ok {
+            background: rgba(98, 168, 184, 0.22);
+            border-color: rgba(98, 168, 184, 0.44);
+            color: #BCE0E9;
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .kpi {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .kpi.kpi-sand {
+            background: linear-gradient(145deg, rgba(224, 225, 210, 0.13) 0%, rgba(224, 225, 210, 0.05) 100%);
+            border-color: rgba(224, 225, 210, 0.22);
+        }
+        .kpi.kpi-ocean {
+            background: linear-gradient(145deg, rgba(9, 78, 115, 0.36) 0%, rgba(71, 159, 179, 0.14) 100%);
+            border-color: rgba(98, 168, 184, 0.28);
+        }
+        .kpi-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-sec);
+        }
+        .kpi-val {
+            margin-top: 8px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+        .kpi-sub {
+            margin-top: 6px;
+            font-size: 0.74rem;
+            color: var(--ink-muted);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .card-head {
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card-head h2 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .hint {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+        }
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+        th {
+            text-align: left;
+            padding: 10px 16px;
+            background: rgba(224, 225, 210, 0.03);
+            border-bottom: 1px solid var(--border);
+            color: var(--ink-muted);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+        th:first-child, td:first-child { padding-left: 22px; }
+        th:last-child, td:last-child { padding-right: 22px; }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(224, 225, 210, 0.06);
+            vertical-align: middle;
+        }
+        tbody tr:hover { background: rgba(224, 225, 210, 0.04); }
+        tbody tr:last-child td { border-bottom: 0; }
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            color: var(--ink-sec);
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+        .b-netex {
+            background: rgba(98, 168, 184, 0.16);
+            border-color: rgba(98, 168, 184, 0.34);
+            color: #95CBD7;
+        }
+        .b-siri {
+            background: rgba(223, 169, 80, 0.15);
+            border-color: rgba(223, 169, 80, 0.34);
+            color: #E5B96D;
+        }
+        .empty {
+            padding: 32px 22px;
+            text-align: center;
+            color: var(--ink-muted);
+            font-size: 0.86rem;
+        }
+
+        /* Modal XML */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 50;
+        }
+        .modal-bg.open { display: flex; }
+        .modal {
+            width: 100%;
+            max-width: 780px;
+            max-height: 86vh;
+            background: #222222;
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+        }
+        .modal-head {
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .modal-head h3 { margin: 0; font-size: 1rem; }
+        .modal-body {
+            padding: 18px 22px 22px;
+            overflow: auto;
+            flex: 1;
+        }
+        pre {
+            margin: 0;
+            padding: 16px;
+            border-radius: 12px;
+            background: #141414;
+            border: 1px solid var(--border);
+            color: var(--sand);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        @media (max-width: 860px) {
+            .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 520px) {
+            .kpis { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">NAP</span>
+            <div>
+                <h1>NAP Nacional (IMT) — Simulado</h1>
+                <p>Interface externa INT-03 · Receção idempotente de conjuntos NeTEx &amp; SIRI (RNF04)</p>
+            </div>
+        </div>
+        <div class="controls">
+            <span id="statusPill" class="status-pill status-on">
+                <span class="dot"></span>
+                <span id="statusText">ONLINE (200 OK)</span>
+            </span>
+            <button id="btnToggle" type="button" class="btn btn-warn">Simular Falha 503</button>
+            <button id="btnRefresh" type="button" class="btn">Atualizar</button>
+        </div>
+    </header>
+
+    <section class="kpis">
+        <div class="kpi kpi-sand">
+            <div class="kpi-label">Conjuntos Recebidos</div>
+            <div class="kpi-val" id="kpiTotal">0</div>
+            <div class="kpi-sub">Deduplicados por conjuntoId (SHA-256)</div>
+        </div>
+        <div class="kpi kpi-ocean">
+            <div class="kpi-label">Pacotes NeTEx (Estático)</div>
+            <div class="kpi-val" id="kpiNetex">0</div>
+            <div class="kpi-sub">Horários e paragens conformes</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Pacotes SIRI (Tempo Real)</div>
+            <div class="kpi-val" id="kpiSiri">0</div>
+            <div class="kpi-sub">Eventos de telemetria validados</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Duplicados Ignorados</div>
+            <div class="kpi-val" id="kpiDup" style="color:#DFA950;">0</div>
+            <div class="kpi-sub">Proteção Idempotency-Key (RNF04)</div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-head">
+            <h2>Conjuntos Recebidos no NAP</h2>
+            <span class="hint">Atualização automática a cada 4 segundos · Endpoint REST: <code class="mono">/api/nap/conjuntos</code></span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Recebido em (UTC)</th>
+                    <th>Conjunto ID</th>
+                    <th>Autoridade</th>
+                    <th>Formato</th>
+                    <th>Registos</th>
+                    <th>Conteúdo</th>
+                </tr>
+                </thead>
+                <tbody id="tbodyConjuntos">
+                <tr><td colspan="6" class="empty">A carregar conjuntos recebidos...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div class="modal-bg" id="xmlModal" role="dialog" aria-modal="true" aria-label="Payload XML recebido no NAP">
+    <div class="modal">
+        <div class="modal-head">
+            <h3 id="modalTitle">Payload recebido</h3>
+            <button type="button" class="btn" id="btnCloseModal">Fechar ✕</button>
+        </div>
+        <div class="modal-body">
+            <pre id="modalPre"></pre>
+        </div>
+    </div>
+</div>
+
+<script>
+    let napAtivo = true;
+    let cacheLista = [];
+
+    function fmtData(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        const pad = n => String(n).padStart(2, '0');
+        return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth()+1)}/${d.getUTCFullYear()} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+    }
+
+    function curto(id) {
+        if (!id) return '—';
+        return id.length > 16 ? id.slice(0, 14) + '…' : id;
+    }
+
+    function atualizarBotaoEstado() {
+        const pill = document.getElementById('statusPill');
+        const txt = document.getElementById('statusText');
+        const btn = document.getElementById('btnToggle');
+        if (napAtivo) {
+            pill.className = 'status-pill status-on';
+            txt.textContent = 'ONLINE (200 OK)';
+            btn.className = 'btn btn-warn';
+            btn.textContent = 'Simular Falha 503';
+        } else {
+            pill.className = 'status-pill status-off';
+            txt.textContent = 'INDISPONÍVEL (503)';
+            btn.className = 'btn btn-ok';
+            btn.textContent = 'Religar NAP (200 OK)';
+        }
+    }
+
+    function abrirXml(idx) {
+        const item = cacheLista[idx];
+        if (!item) return;
+        const formato = item.formato || 'XML';
+        document.getElementById('modalTitle').textContent = `${formato} · ${curto(item.conjuntoId)}`;
+        const conteudo = item.payloadFormatado || item.payload || JSON.stringify(item, null, 2);
+        document.getElementById('modalPre').textContent = conteudo;
+        document.getElementById('xmlModal').classList.add('open');
+    }
+
+    async function carregar() {
+        try {
+            const [resEstado, resLista] = await Promise.all([
+                fetch('/api/nap/estado'),
+                fetch('/api/nap/conjuntos')
+            ]);
+            const estado = await resEstado.json();
+            const lista = await resLista.json();
+
+            napAtivo = Boolean(estado.napAtivo);
+            atualizarBotaoEstado();
+
+            lista.sort((a, b) => String(b.recebidoEm || '').localeCompare(String(a.recebidoEm || '')));
+            cacheLista = lista;
+
+            const netex = lista.filter(x => String(x.formato || '').toUpperCase().includes('NETEX')).length;
+            const siri = lista.filter(x => String(x.formato || '').toUpperCase().includes('SIRI')).length;
+
+            document.getElementById('kpiTotal').textContent = estado.totalRecebidos ?? lista.length;
+            document.getElementById('kpiNetex').textContent = netex;
+            document.getElementById('kpiSiri').textContent = siri;
+            document.getElementById('kpiDup').textContent = estado.duplicadosDetetados ?? 0;
+
+            const tbody = document.getElementById('tbodyConjuntos');
+            if (!lista.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty">Ainda não foram recebidos conjuntos no NAP. Submeta dados no MAP para ver a exportação automática.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = lista.map((item, idx) => {
+                const fmt = String(item.formato || 'NETEX').toUpperCase();
+                const isSiri = fmt.includes('SIRI');
+                const aut = item.autoridadeId || item.autoridade || '—';
+                const tot = item.totalRegistos ?? '—';
+                return `<tr>
+                    <td class="mono">${fmtData(item.recebidoEm)}</td>
+                    <td class="mono" title="${item.conjuntoId || ''}">${curto(item.conjuntoId)}</td>
+                    <td><strong>${aut}</strong></td>
+                    <td><span class="badge ${isSiri ? 'b-siri' : 'b-netex'}">${isSiri ? 'SIRI' : 'NeTEx'}</span></td>
+                    <td class="mono">${tot}</td>
+                    <td><button type="button" class="btn" style="height:30px;padding:0 11px;font-size:0.76rem;" onclick="abrirXml(${idx})">Ver XML &rsaquo;</button></td>
+                </tr>`;
+            }).join('');
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    document.getElementById('btnToggle').addEventListener('click', async () => {
+        await fetch(`/api/nap/estado?ativo=${!napAtivo}`, { method: 'POST' });
+        await carregar();
+    });
+    document.getElementById('btnRefresh').addEventListener('click', carregar);
+    document.getElementById('btnCloseModal').addEventListener('click', () => {
+        document.getElementById('xmlModal').classList.remove('open');
+    });
+    document.getElementById('xmlModal').addEventListener('click', (e) => {
+        if (e.target.id === 'xmlModal') document.getElementById('xmlModal').classList.remove('open');
+    });
+
+    carregar();
+    setInterval(carregar, 4000);
+</script>
+</body>
+</html>
