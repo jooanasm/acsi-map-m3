@@ -72,21 +72,24 @@ body {
 
 .brand-mark {
     width: 38px !important;
-    height: 34px !important;
-    border-radius: 9px !important;
-    background: rgba(255, 255, 255, 0.04) !important;
-    border: 1px solid var(--map-border) !important;
-    padding: 4px !important;
+    height: 32px !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     box-shadow: none !important;
+    overflow: hidden;
 }
 
-.brand-mark svg {
-    width: 28px;
-    height: 22px;
+.brand-mark img.brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     display: block;
+    border-radius: 5px;
 }
 
 .brand-title {
