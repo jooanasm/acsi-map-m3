@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minho Access Point — Administração (P5)</title>
+    <title>Minho Access Point — Administração</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -237,7 +237,7 @@
                     <circle cx="12" cy="12" r="3"/>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                 </svg>
-                <span>Administração (P5)</span>
+                <span>Administração</span>
             </a>
         </nav>
 
@@ -266,10 +266,9 @@
         <div class="container">
             <header class="page-header">
                 <div>
-                    <h1>Administração Dinâmica (P5)</h1>
-                    <p>Gestão em tempo real de regras de validação, fontes de dados e simulador sem alterar código nem reiniciar (RNF08 · map.config.updated)</p>
+                    <h1>Administração</h1>
+                    <p>Gestão em tempo real de regras de validação, fontes de dados e simulador sem reiniciar o serviço</p>
                 </div>
-                <span class="iso-tag">Perfil ADMIN · {O.5.0.1.c}</span>
             </header>
 
             <div class="admin-flash"
@@ -283,7 +282,7 @@
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-left">
-                            <h2>Simulador Tempo Real ({O.5.1.1.c})</h2>
+                            <h2>Simulador de Tempo Real</h2>
                             <span class="badge"
                                   th:classappend="${simulador['em_execucao'] == true ? 'b-ok' : 'b-rec'}"
                                   th:text="${simulador['em_execucao'] == true ? 'Em execução' : 'Parado'}">Parado</span>
@@ -335,7 +334,7 @@
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-left">
-                            <h2>Registar / Atualizar Fonte (RNF08)</h2>
+                            <h2>Registar / Atualizar Fonte</h2>
                             <span class="count-pill" th:text="${#lists.size(fontes) + ' fontes'}">0 fontes</span>
                         </div>
                     </div>
@@ -361,8 +360,8 @@
                                 <div class="form-field">
                                     <label for="tipoFluxo">Tipo de Fluxo</label>
                                     <select id="tipoFluxo" name="tipoFluxo">
-                                        <option value="ESTATICO">Estático (INT-01 → NeTEx)</option>
-                                        <option value="TEMPO_REAL">Tempo Real (INT-02 → SIRI)</option>
+                                        <option value="ESTATICO">Estático (NeTEx)</option>
+                                        <option value="TEMPO_REAL">Tempo Real (SIRI)</option>
                                     </select>
                                 </div>
                                 <div class="form-field full">
@@ -384,7 +383,7 @@
             <section class="card" aria-label="Regras de validação dinâmicas">
                 <div class="card-head">
                     <div class="card-head-left">
-                        <h2>Regras de Validação Dinâmicas ({O.2.0.2/3.c})</h2>
+                        <h2>Regras de Validação</h2>
                         <span class="count-pill" th:text="${#lists.size(regras) + ' regras configuradas'}">9 regras</span>
                     </div>
                 </div>
@@ -443,7 +442,7 @@
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-left">
-                            <h2>Fontes de Dados Configuradas ({O.5.0.1.d})</h2>
+                            <h2>Fontes de Dados Configuradas</h2>
                         </div>
                     </div>
                     <div class="table-wrap">
@@ -478,7 +477,7 @@
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-left">
-                            <h2>Auditoria de Configurações ({O.5.0.3.d})</h2>
+                            <h2>Auditoria de Configurações</h2>
                             <span class="count-pill" th:text="${#lists.size(auditoriaConfig) + ' registos'}">0 registos</span>
                         </div>
                     </div>
