@@ -8,7 +8,7 @@
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         :root {
-            --bg: #F4F6F8;
+            --bg: #F6F8FA;
             --surface: #FFFFFF;
             --subtle: #F8FAFC;
             --border: #DDE3EA;
@@ -16,12 +16,12 @@
             --ink: #0F172A;
             --ink-sec: #475569;
             --ink-muted: #64748B;
-            --primary: #0F766E;
-            --primary-hover: #115E59;
-            --ok: #15803D;
-            --warn: #B45309;
-            --err: #B91C1C;
-            --info: #1D4ED8;
+            --primary: #2B5B84;
+            --primary-hover: #1F4463;
+            --ok: #2B5B84;
+            --warn: #C98A2E;
+            --err: #C85A53;
+            --info: #5B8FB9;
         }
         body {
             margin: 0;
@@ -38,10 +38,10 @@
         }
         .brand { display: flex; align-items: center; gap: 12px; }
         .brand-mark {
-            width: 40px; height: 34px; border-radius: 5px; background: #16191D; border: 1px solid #1E293B;
-            padding: 3px 4px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+            width: auto; height: 34px; border-radius: 0; background: transparent; border: 0;
+            padding: 0; display: inline-flex; align-items: center; justify-content: center;
         }
-        .brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .brand-mark img { height: 34px; width: auto; object-fit: contain; display: block; }
         .brand h1 { margin: 0; font-size: 1.32rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
         .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--ink-sec); }
         .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -49,8 +49,8 @@
             display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 4px;
             font-size: 0.78rem; font-weight: 600; border: 1px solid transparent;
         }
-        .status-on { background: #F0FDF4; border-color: #BBF7D0; color: var(--ok); }
-        .status-off { background: #FEF2F2; border-color: #FECACA; color: var(--err); }
+        .status-on { background: #EFF5FA; border-color: #C5D9EB; color: var(--ok); }
+        .status-off { background: #FDF2F2; border-color: #F2C6C3; color: var(--err); }
         .dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
         .status-on .dot { background: var(--ok); }
         .status-off .dot { background: var(--err); }
@@ -60,9 +60,9 @@
             font-weight: 500; cursor: pointer; border: 1px solid var(--border-strong);
             background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn:hover { border-color: var(--primary); color: var(--primary); background: #F0FDFA; }
-        .btn-warn { background: #FEF2F2; border-color: #FECACA; color: var(--err); font-weight: 600; }
-        .btn-warn:hover { background: #FEE2E2; border-color: var(--err); color: #991B1B; }
+        .btn:hover { border-color: var(--primary); color: var(--primary); background: #EFF5FA; }
+        .btn-warn { background: #FDF2F2; border-color: #F2C6C3; color: var(--err); font-weight: 600; }
+        .btn-warn:hover { background: #F9E2E0; border-color: var(--err); color: #9E3F39; }
         .btn-ok { background: var(--primary); border-color: var(--primary); color: #FFFFFF; font-weight: 600; }
         .btn-ok:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #FFFFFF; }
 
@@ -107,8 +107,8 @@
             display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px;
             font-size: 0.72rem; font-weight: 600; border: 1px solid transparent;
         }
-        .b-netex { background: #EFF6FF; border-color: #BFDBFE; color: var(--info); }
-        .b-siri { background: #FFFBEB; border-color: #FDE68A; color: var(--warn); }
+        .b-netex { background: #F1F6FA; border-color: #CCDFEE; color: var(--info); }
+        .b-siri { background: #FDF8EE; border-color: #F0D9B1; color: var(--warn); }
         .empty { padding: 28px 20px; text-align: center; color: var(--ink-muted); font-size: 0.85rem; }
 
         .modal-bg {
@@ -141,7 +141,7 @@
     <header class="topbar">
         <div class="brand">
             <span class="brand-mark">
-                <img src="/img/map-logo.png" alt="MAP">
+                <img src="/img/logo-map.png" alt="MAP">
             </span>
             <div>
                 <h1>NAP Nacional (IMT) — Simulado</h1>

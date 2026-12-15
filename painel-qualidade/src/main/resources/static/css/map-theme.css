@@ -9,17 +9,17 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
 :root {
-    --map-bg: #F4F6F8;
+    --map-bg: #F6F8FA;
     --map-surface: #FFFFFF;
     --map-surface-subtle: #F8FAFC;
     --map-border: #DDE3EA;
     --map-border-strong: #CBD5E1;
 
-    /* Primária institucional */
-    --map-primary: #0F766E;
-    --map-primary-hover: #115E59;
-    --map-primary-soft: #F0FDFA;
-    --map-primary-border: #99F6E4;
+    /* Paleta institucional Azul-Aço & Terracota */
+    --map-primary: #2B5B84;
+    --map-primary-hover: #1F4463;
+    --map-primary-soft: #EFF5FA;
+    --map-primary-border: #C5D9EB;
 
     /* Tipografia */
     --map-ink: #0F172A;
@@ -27,22 +27,22 @@
     --map-ink-secondary: #475569;
     --map-ink-muted: #64748B;
 
-    /* Semântica sóbria (sem neon) */
-    --map-ok: #15803D;
-    --map-ok-bg: #F0FDF4;
-    --map-ok-border: #BBF7D0;
+    /* Semântica Azul-Aço & Terracota */
+    --map-ok: #2B5B84;
+    --map-ok-bg: #EFF5FA;
+    --map-ok-border: #C5D9EB;
 
-    --map-warn: #B45309;
-    --map-warn-bg: #FFFBEB;
-    --map-warn-border: #FDE68A;
+    --map-warn: #C98A2E;
+    --map-warn-bg: #FDF8EE;
+    --map-warn-border: #F0D9B1;
 
-    --map-err: #B91C1C;
-    --map-err-bg: #FEF2F2;
-    --map-err-border: #FECACA;
+    --map-err: #C85A53;
+    --map-err-bg: #FDF2F2;
+    --map-err-border: #F2C6C3;
 
-    --map-info: #1D4ED8;
-    --map-info-bg: #EFF6FF;
-    --map-info-border: #BFDBFE;
+    --map-info: #5B8FB9;
+    --map-info-bg: #F1F6FA;
+    --map-info-border: #CCDFEE;
 
     --map-radius-card: 6px;
     --map-radius-control: 6px;
@@ -116,25 +116,34 @@ th,
 }
 
 .brand-mark {
-    width: 38px !important;
+    width: auto !important;
     height: 32px !important;
-    border-radius: 5px !important;
-    background: #16191D !important;
-    border: 1px solid #1E293B !important;
-    padding: 3px 4px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     box-shadow: none !important;
-    overflow: hidden;
+    overflow: visible;
     flex-shrink: 0;
 }
 
 .brand-mark img.brand-logo-img {
-    width: 100%;
-    height: 100%;
+    height: 32px;
+    width: auto;
     object-fit: contain;
     display: block;
+}
+
+body.login-page .brand-mark {
+    height: 44px !important;
+}
+
+body.login-page .brand-mark img.brand-logo-img {
+    height: 44px !important;
+    width: auto !important;
 }
 
 .brand-title {
@@ -440,77 +449,70 @@ details.demo-details {
 .score-warn { color: var(--map-warn) !important; }
 .score-crit { color: var(--map-err) !important; }
 
-/* Dashboard Charts 3-column grid (ISO + Distribuição + Motivos) */
+/* Dashboard Charts 3-column grid (ISO + Funil Fluxo do Pipeline + Motivos) */
 .dash-charts {
-    grid-template-columns: 1.15fr 0.78fr 1.15fr !important;
+    grid-template-columns: 1.15fr 0.92fr 1.15fr !important;
     gap: 16px !important;
 }
 
-.donut-wrap {
-    position: relative;
-    width: 144px;
-    height: 144px;
-    margin: 6px auto 14px;
+.funnel-list {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
     justify-content: center;
 }
 
-.donut-svg { width: 100%; height: 100%; display: block; }
-
-.donut-center {
-    position: absolute;
-    inset: 0;
+.funnel-row {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
+    gap: 6px;
 }
 
-.donut-pct {
-    font-size: 1.2rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--map-ink);
-    line-height: 1.15;
-}
-
-.donut-caption {
-    font-size: 0.7rem;
-    font-weight: 500;
-    color: var(--map-ink-muted);
-    margin-top: 2px;
-}
-
-.donut-legend {
+.funnel-meta {
     display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--map-border);
-}
-
-.donut-leg-row {
-    display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    font-size: 0.79rem;
+    gap: 10px;
 }
 
-.donut-leg-left {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--map-ink-secondary);
+.funnel-label {
+    font-size: 0.82rem;
     font-weight: 500;
-}
-
-.donut-leg-val {
-    font-weight: 600;
     color: var(--map-ink);
 }
+
+.funnel-val {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--map-ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.funnel-pct {
+    color: var(--map-ink-muted);
+    font-weight: 500;
+    margin-left: 4px;
+}
+
+.funnel-track {
+    width: 100%;
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.funnel-fill {
+    height: 100%;
+    border-radius: 3px;
+}
+
+.ff-total { background: #64748B; }
+.ff-ok    { background: #2B5B84; }
+.ff-nap   { background: #5B8FB9; }
+.ff-err   { background: #C85A53; }
 
 @media (max-width: 1220px) {
     .dash-charts { grid-template-columns: 1fr !important; }
@@ -741,7 +743,7 @@ a.btn-secondary:hover,
 .filter-inline select:focus {
     outline: none;
     border-color: var(--map-primary) !important;
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14) !important;
+    box-shadow: 0 0 0 3px rgba(43, 91, 132, 0.14) !important;
 }
 
 /* ==========================================================================
@@ -878,7 +880,7 @@ details.demo-details summary:hover, details.demo-details[open] summary {
 .demo-select option { background: var(--map-surface) !important; color: var(--map-ink) !important; }
 .demo-select:focus {
     border-color: var(--map-primary) !important;
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14) !important;
+    box-shadow: 0 0 0 3px rgba(43, 91, 132, 0.14) !important;
 }
 
 .btn-demo {
@@ -1063,7 +1065,7 @@ dd { color: var(--map-ink) !important; border-bottom-color: #EEF2F6 !important; 
 }
 .form-field input:focus, .form-field select:focus, .param-input:focus {
     border-color: var(--map-primary) !important;
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14) !important;
+    box-shadow: 0 0 0 3px rgba(43, 91, 132, 0.14) !important;
 }
 .btn-amber {
     background: var(--map-warn-bg) !important;
@@ -1071,7 +1073,7 @@ dd { color: var(--map-ink) !important; border-bottom-color: #EEF2F6 !important; 
     color: var(--map-warn) !important;
     border-radius: var(--map-radius-control) !important;
 }
-.btn-amber:hover { background: #FEF3C7 !important; }
+.btn-amber:hover { background: #F7EBCE !important; }
 
 /* ==========================================================================
    LOGIN PAGE (Light Institutional #F4F6F8 — sem texto branco em fundo branco)
@@ -1114,7 +1116,7 @@ body.login-page input {
 body.login-page input::placeholder { color: #94A3B8 !important; }
 body.login-page input:focus {
     border-color: var(--map-primary) !important;
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14) !important;
+    box-shadow: 0 0 0 3px rgba(43, 91, 132, 0.14) !important;
 }
 
 body.login-page button[type="submit"] {
