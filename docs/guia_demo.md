@@ -13,7 +13,7 @@ Este guia estrutura uma demonstração fluida de **4 a 5 minutos** para a aprese
 2. Abrir 3 separadores no browser:
    - **Separador 1 — Painel de Qualidade & Transformação (`INT-05`):** `http://localhost:8087/painel/transformacao` (login: `admin@map.pt` / `admin123`)
    - **Separador 2 — Kafka UI (`N4`):** `http://localhost:8090`
-   - **Separador 3 — NAP Simulado (`INT-03`):** `http://localhost:8089/api/nap/conjuntos`
+   - **Separador 3 — Portal NAP Simulado (`INT-03`):** `http://localhost:8089/` *(API JSON em `/api/nap/conjuntos`)*
 
 ---
 

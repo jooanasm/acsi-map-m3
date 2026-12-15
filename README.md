@@ -10,8 +10,8 @@ Protótipo funcional do Momento 3 (ACSI — MEGSI 26/27, Grupo 4), implementado 
 | **N6** | `simulador-eventos` | `8082` | Simulador sintético `INT-02` (`{O.1.1.2.c}`, `{O.1.1.3.i}`) |
 | **N3** | `n3-distribuicao` | `8083` | Exportador NAP `INT-03` (`{O.3.0.1.c/4.d}`) e Distribuidor `INT-04` (`{O.3.1.1.c/i}`) |
 | **N2** | `n2-validacao` | `8084` *(interna, replicável)* | Pipeline *Pipes & Filters*: Normalização, Validação Sintática/Semântica e Rejeições (`{O.2.x}`) |
-| **N7** | `painel-qualidade` | `8087` | Painel de Qualidade `INT-05` (`P4`) e Administração REST (`P5`) |
-| **NAP** | `nap-simulado` | `8089` | Recetor NAP/IMT simulado com idempotência por `conjuntoId` e falha `503` |
+| **N7** | `painel-qualidade` | `8087` | Painel de Qualidade `INT-05` (`P4`: Resumo, Transformação, Rejeitados, Aceites, Auditoria) e Administração Web + REST (`P5`: `/painel/admin`, `/api/admin/*`) |
+| **NAP** | `nap-simulado` | `8089` | Recetor NAP/IMT simulado com portal visual (`/`), idempotência por `conjuntoId` e simulação de falha `503` |
 | **N4** | `kafka` + `kafka-ui` | `9092` / `8090` | Broker Kafka KRaft (6 tópicos × 3 partições) e UI de inspeção |
 | **N5** | `postgres` | `5432` | Base de dados `map_db` inicializada automaticamente por `db/init.sql` |
 | **Ref. P2/P3** | `n2-normalizacao` / `n3-exportador` | `8092` / `8093` *(standalone)* | Módulos das tarefas `T12`, `T19`, `T20` e `T22` (Inês Pedroso), integrados na `main` com portas sem colisão, contrato NAP alinhado e testes unitários |
@@ -36,6 +36,14 @@ Protótipo funcional do Momento 3 (ACSI — MEGSI 26/27, Grupo 4), implementado 
    docker compose --profile app up --build -d
    ```
    *(Para testar elasticidade `RNF06` com 2 réplicas do pipeline: `docker compose --profile app up --build -d --scale n2-validacao=2`)*
+
+### Endereços Rápidos (Pilha Ativa)
+
+- **Painel de Qualidade & Administração (`INT-05`):** `http://localhost:8087` *(Admin: `admin@map.pt` / `admin123`; Técnico Braga: `braga@map.pt` / `braga123`)*
+  - Transformação & Pipeline: `http://localhost:8087/painel/transformacao`
+  - Administração (Regras & Fontes): `http://localhost:8087/painel/admin`
+- **Portal NAP Simulado (`INT-03`):** `http://localhost:8089` *(API JSON: `http://localhost:8089/api/nap/conjuntos`)*
+- **Kafka UI (`N4`):** `http://localhost:8090`
 
 ## Scripts de Validação e Medição (`scripts/`)
 
