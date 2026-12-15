@@ -1384,3 +1384,168 @@ body.login-page .creds-list code { background: var(--map-surface) !important; bo
     .nav-link.active { border-left: 0 !important; border-bottom: 2px solid var(--map-primary) !important; }
     .user-card { margin-bottom: 0 !important; }
 }
+
+/* ==========================================================================
+   BOTÃO DE ALTERNÂNCIA MODO CLARO / MODO ESCURO
+   ========================================================================== */
+.btn-theme-toggle {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    border-radius: var(--map-radius-control);
+    border: 1px solid var(--map-border);
+    background: var(--map-surface-subtle);
+    color: var(--map-ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-theme-toggle svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.btn-theme-toggle:hover {
+    background: var(--map-primary-soft);
+    color: var(--map-primary);
+    border-color: var(--map-primary-border);
+    transform: translateY(-1px);
+}
+
+.btn-theme-toggle:active {
+    transform: translateY(0);
+}
+
+.btn-theme-floating {
+    position: fixed;
+    top: 16px;
+    right: 18px;
+    width: auto;
+    margin-bottom: 0;
+    padding: 7px 12px;
+    z-index: 50;
+    background: var(--map-surface);
+    box-shadow: var(--map-shadow-card);
+}
+
+/* ==========================================================================
+   MODO ESCURO INSTITUCIONAL (data-theme="dark")
+   ========================================================================== */
+:root[data-theme="dark"] {
+    --map-bg: #11161D;
+    --map-surface: #181F29;
+    --map-surface-subtle: #1E2733;
+    --map-border: #2A3544;
+    --map-border-strong: #39485C;
+
+    --map-primary: #5B9BD5;
+    --map-primary-hover: #74B0E6;
+    --map-primary-soft: rgba(91, 155, 213, 0.14);
+    --map-primary-border: rgba(91, 155, 213, 0.34);
+
+    --map-ink: #F1F5F9;
+    --map-ink-nav: #E2E8F0;
+    --map-ink-secondary: #94A3B8;
+    --map-ink-muted: #7C8EA3;
+
+    --map-ok: #5B9BD5;
+    --map-ok-bg: rgba(91, 155, 213, 0.14);
+    --map-ok-border: rgba(91, 155, 213, 0.34);
+
+    --map-warn: #E0A44B;
+    --map-warn-bg: rgba(224, 164, 75, 0.14);
+    --map-warn-border: rgba(224, 164, 75, 0.34);
+
+    --map-err: #E07A73;
+    --map-err-bg: rgba(224, 122, 115, 0.14);
+    --map-err-border: rgba(224, 122, 115, 0.34);
+
+    --map-info: #7CB2DD;
+    --map-info-bg: rgba(124, 178, 221, 0.14);
+    --map-info-border: rgba(124, 178, 221, 0.34);
+
+    --map-shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28);
+    --map-shadow-modal: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .gauge-ring svg circle:first-child {
+    stroke: #2A3544 !important;
+}
+
+[data-theme="dark"] .vcol-grid {
+    background: repeating-linear-gradient(
+        to top,
+        #24303F 0px,
+        #24303F 1px,
+        transparent 1px,
+        transparent 34px
+    ) !important;
+    border-bottom-color: #334155 !important;
+}
+
+[data-theme="dark"] .bar-track,
+[data-theme="dark"] .progress-track {
+    background: #263140 !important;
+}
+
+[data-theme="dark"] .drawer-pre,
+[data-theme="dark"] pre,
+[data-theme="dark"] code,
+[data-theme="dark"] .code-block {
+    background: #0D1218 !important;
+    color: #E2E8F0 !important;
+    border-color: #2A3544 !important;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background: #131922 !important;
+    color: #F1F5F9 !important;
+    border-color: #39485C !important;
+}
+
+[data-theme="dark"] option {
+    background: #181F29;
+    color: #F1F5F9;
+}
+
+[data-theme="dark"] .modal-backdrop,
+[data-theme="dark"] .drawer-backdrop {
+    background: rgba(5, 9, 14, 0.72) !important;
+}
+
+[data-theme="dark"] .modal-panel,
+[data-theme="dark"] .drawer-panel {
+    background: var(--map-surface) !important;
+    border-color: var(--map-border) !important;
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .filter-chip.active,
+[data-theme="dark"] .scope-link.active,
+[data-theme="dark"] .scope-btn.active,
+[data-theme="dark"] body.login-page button[type="submit"] {
+    background: #2B5B84 !important;
+    border-color: #2B5B84 !important;
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] body.login-page button[type="submit"]:hover {
+    background: #3A72A1 !important;
+    border-color: #3A72A1 !important;
+}
+
+[data-theme="dark"] .table-row-hover:hover,
+[data-theme="dark"] tbody tr:hover {
+    background: rgba(91, 155, 213, 0.08) !important;
+}
