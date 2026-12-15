@@ -366,11 +366,26 @@ details.demo-details {
 .kpi-card {
     padding: 16px 18px !important;
     border-top-width: 3px !important;
-    transition: none !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+    cursor: default;
 }
 
 .kpi-card:hover {
-    transform: none !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08) !important;
+    border-color: var(--map-border-strong) !important;
+}
+
+.dash-card,
+.stepper-card,
+details.demo-details {
+    transition: box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+
+.dash-card:hover,
+.stepper-card:hover {
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    border-color: var(--map-border-strong) !important;
 }
 
 /* Borda superior discreta de 3px na cor semântica (sem fundos coloridos/gradientes) */
@@ -470,7 +485,17 @@ details.demo-details {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 6px 4px;
+    padding: 8px 6px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    cursor: default;
+}
+
+.iso-gauge-item:hover {
+    background: var(--map-surface-subtle);
+    border-color: var(--map-border);
+    transform: translateY(-1px);
 }
 
 .gauge-ring {
@@ -484,6 +509,12 @@ details.demo-details {
     width: 100%;
     height: 100%;
     display: block;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.iso-gauge-item:hover .gauge-ring svg {
+    transform: scale(1.06);
+    filter: brightness(1.08);
 }
 
 .gauge-val {
@@ -496,6 +527,11 @@ details.demo-details {
     font-weight: 600;
     color: var(--map-ink);
     font-variant-numeric: tabular-nums;
+    transition: color 0.16s ease;
+}
+
+.iso-gauge-item:hover .gauge-val {
+    color: var(--map-primary);
 }
 
 .gauge-title {
@@ -562,6 +598,7 @@ details.demo-details {
     display: flex;
     flex-direction: column;
     align-items: center;
+    cursor: default;
 }
 
 .col-head {
@@ -572,6 +609,11 @@ details.demo-details {
     margin-bottom: 6px;
     height: 28px;
     justify-content: flex-end;
+    transition: transform 0.16s ease;
+}
+
+.col-item:hover .col-head {
+    transform: translateY(-2px);
 }
 
 .col-num {
@@ -601,6 +643,14 @@ details.demo-details {
     max-width: 44px;
     min-height: 4px;
     border-radius: 4px 4px 0 0;
+    transform-origin: bottom;
+    transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.col-item:hover .col-bar {
+    transform: scaleY(1.04) scaleX(1.05);
+    filter: brightness(1.1);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
 }
 
 .col-label {
@@ -612,6 +662,12 @@ details.demo-details {
     line-height: 1.2;
     height: 19px;
     white-space: nowrap;
+    transition: color 0.16s ease;
+}
+
+.col-item:hover .col-label {
+    color: var(--map-ink);
+    font-weight: 600;
 }
 
 .ff-total { background: #64748B; }
@@ -619,10 +675,31 @@ details.demo-details {
 .ff-nap   { background: #5B8FB9; }
 .ff-err   { background: #C85A53; }
 
-/* 3. Motivos de Rejeição — alinhamento vertical equilibrado */
+/* 3. Motivos de Rejeição — hover interativo nas barras horizontais */
 .motivos-list {
-    gap: 12px !important;
+    gap: 10px !important;
     justify-content: space-between !important;
+}
+
+.bar-item {
+    padding: 5px 7px;
+    margin: 0 -7px;
+    border-radius: 5px;
+    transition: background-color 0.15s ease;
+    cursor: default;
+}
+
+.bar-item:hover {
+    background: var(--map-surface-subtle);
+}
+
+.bar-svg {
+    transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.bar-item:hover .bar-svg {
+    transform: scaleY(1.22);
+    filter: brightness(1.08);
 }
 
 @media (max-width: 1220px) {
@@ -766,7 +843,7 @@ a.btn-primary,
     color: #FFFFFF !important;
     border-radius: var(--map-radius-control) !important;
     font-weight: 500 !important;
-    transition: background-color 0.14s ease, border-color 0.14s ease !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease !important;
 }
 
 .btn-primary:hover,
@@ -775,6 +852,21 @@ a.btn-primary:hover,
     background: var(--map-primary-hover) !important;
     border-color: var(--map-primary-hover) !important;
     color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(43, 91, 132, 0.22);
+}
+
+.btn-primary:active,
+a.btn-primary:active,
+.btn-outline:active,
+a.btn-secondary:active,
+.btn-inspect:active,
+.btn-page:active:not(:disabled),
+.btn-demo:active,
+.btn-amber:active,
+.tab-chip:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
 }
 
 .btn-outline,
@@ -788,6 +880,7 @@ a.btn-secondary,
     color: var(--map-ink-nav) !important;
     border-radius: var(--map-radius-control) !important;
     font-weight: 500 !important;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease !important;
 }
 
 .btn-outline:hover,
@@ -799,6 +892,8 @@ a.btn-secondary:hover,
     border-color: var(--map-primary) !important;
     background: var(--map-primary-soft) !important;
     color: var(--map-primary) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 .link-clear { color: var(--map-ink-secondary) !important; }
@@ -925,7 +1020,21 @@ tbody tr.rec-row:focus-visible { box-shadow: inset 3px 0 0 var(--map-primary) !i
     gap: 12px !important;
 }
 
-.step-item { display: flex !important; align-items: center !important; gap: 11px !important; min-width: 0 !important; }
+.step-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+    min-width: 0 !important;
+    padding: 6px 8px;
+    margin: -6px -8px;
+    border-radius: 6px;
+    transition: background-color 0.16s ease;
+    cursor: default;
+}
+
+.step-item:hover {
+    background: var(--map-surface-subtle);
+}
 
 .step-num {
     width: 32px !important;
@@ -937,6 +1046,13 @@ tbody tr.rec-row:focus-visible { box-shadow: inset 3px 0 0 var(--map-primary) !i
     font-weight: 600 !important;
     font-size: 0.76rem !important;
     flex-shrink: 0 !important;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.step-item:hover .step-num {
+    background: var(--map-primary) !important;
+    border-color: var(--map-primary) !important;
+    color: #FFFFFF !important;
 }
 
 .step-body { display: flex !important; flex-direction: column !important; gap: 2px !important; min-width: 0 !important; flex: 1 !important; }
