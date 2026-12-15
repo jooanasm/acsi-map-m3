@@ -388,15 +388,19 @@ public class TransformacaoService {
     }
 
     public List<RegistoTransformacaoView> listarRegistosTransformacao(String autoridadeFiltro, int limite) {
-        int limPorTipo = Math.max(8, Math.min(limite, 40));
+        int base = Math.max(12, Math.min(limite, 40));
+        int limValEstatico = Math.min(24, base);
+        int limValTempoReal = Math.min(20, base);
+        int limRejValidacao = Math.min(20, base);
+        int limRejNorm = Math.min(12, base);
 
         // Mapa auxiliar: id_registo -> [estado_envio, conjunto_id]
         Map<String, String[]> estadoNapPorRegisto = carregarMapaExportacaoNap();
 
-        List<RegistoTransformacaoView> combinados = new ArrayList<>();
+        Map<String, RegistoTransformacaoView> porId = new LinkedHashMap<>();
 
-        // 1. Registos validos recentes
-        StringBuilder sqlValidos = new StringBuilder(
+        // 1a. Registos validos estaticos recentes (CSV / JSON) — garante que o simulador continuo nao os expulsa da amostra
+        String sqlValidosBase =
                 """
                 SELECT v.id_registo, v.id_lote, v.autoridade_id, v.tipo_fluxo,
                        COALESCE(v.formato_origem, l.formato_recebido, f.formato_origem,
@@ -410,25 +414,19 @@ public class TransformacaoService {
                 LEFT JOIN lotes_rececao l ON l.id_lote = v.id_lote
                 LEFT JOIN fontes_dados f ON f.id_fonte = v.id_fonte
                 WHERE v.estado_validacao = 'VALIDO'
-                """
-        );
-        List<Object> paramsVal = new ArrayList<>();
-        if (autoridadeFiltro != null && !autoridadeFiltro.isBlank()) {
-            sqlValidos.append(" AND UPPER(v.autoridade_id) = UPPER(?)");
-            paramsVal.add(autoridadeFiltro.trim());
+                """;
+
+        for (RegistoTransformacaoView r : consultarValidosPorFluxo(sqlValidosBase, autoridadeFiltro, "ESTATICO", limValEstatico, estadoNapPorRegisto)) {
+            porId.putIfAbsent(r.idRegisto(), r);
         }
-        sqlValidos.append(" ORDER BY v.timestamp_validacao DESC LIMIT ?");
-        paramsVal.add(limPorTipo);
 
-        List<RegistoTransformacaoView> validos = jdbcTemplate.query(
-                sqlValidos.toString(),
-                (rs, rowNum) -> mapValidoTransformacao(rs, estadoNapPorRegisto),
-                paramsVal.toArray()
-        );
-        combinados.addAll(validos);
+        // 1b. Registos validos em tempo real recentes (SIMULADOR)
+        for (RegistoTransformacaoView r : consultarValidosPorFluxo(sqlValidosBase, autoridadeFiltro, "TEMPO_REAL", limValTempoReal, estadoNapPorRegisto)) {
+            porId.putIfAbsent(r.idRegisto(), r);
+        }
 
-        // 2. Registos rejeitados recentes
-        StringBuilder sqlRej = new StringBuilder(
+        // 2a. Registos rejeitados em validacao / ingestao recentes
+        String sqlRejBase =
                 """
                 SELECT r.id_rejeicao, r.id_lote, r.autoridade_id,
                        COALESCE(r.formato_origem, l.formato_recebido, f.formato_origem, 'DESCONHECIDO') AS formato_entrada,
@@ -440,28 +438,68 @@ public class TransformacaoService {
                 LEFT JOIN lotes_rececao l ON l.id_lote = r.id_lote
                 LEFT JOIN fontes_dados f ON f.id_fonte = r.id_fonte
                 WHERE 1=1
-                """
-        );
-        List<Object> paramsRej = new ArrayList<>();
-        if (autoridadeFiltro != null && !autoridadeFiltro.isBlank()) {
-            sqlRej.append(" AND UPPER(r.autoridade_id) = UPPER(?)");
-            paramsRej.add(autoridadeFiltro.trim());
+                """;
+
+        for (RegistoTransformacaoView r : consultarRejeitadosPorFase(sqlRejBase, autoridadeFiltro, false, limRejValidacao)) {
+            porId.putIfAbsent(r.idRegisto(), r);
         }
-        sqlRej.append(" ORDER BY r.data_hora_rejeicao DESC LIMIT ?");
-        paramsRej.add(Math.min(16, limPorTipo));
 
-        List<RegistoTransformacaoView> rejeitados = jdbcTemplate.query(
-                sqlRej.toString(),
-                (rs, rowNum) -> mapRejeitadoTransformacao(rs),
-                paramsRej.toArray()
-        );
-        combinados.addAll(rejeitados);
+        // 2b. Registos rejeitados em NORMALIZACAO recentes (garante sempre resultados no filtro "Falhas NORM")
+        for (RegistoTransformacaoView r : consultarRejeitadosPorFase(sqlRejBase, autoridadeFiltro, true, limRejNorm)) {
+            porId.putIfAbsent(r.idRegisto(), r);
+        }
 
+        List<RegistoTransformacaoView> combinados = new ArrayList<>(porId.values());
         combinados.sort(Comparator.comparing(RegistoTransformacaoView::timestamp).reversed());
-        if (combinados.size() > limite) {
-            return new ArrayList<>(combinados.subList(0, limite));
-        }
         return combinados;
+    }
+
+    private List<RegistoTransformacaoView> consultarValidosPorFluxo(
+            String sqlBase,
+            String autoridadeFiltro,
+            String tipoFluxo,
+            int lim,
+            Map<String, String[]> estadoNapPorRegisto) {
+        StringBuilder sql = new StringBuilder(sqlBase);
+        List<Object> params = new ArrayList<>();
+        sql.append(" AND UPPER(COALESCE(v.tipo_fluxo, 'ESTATICO')) = UPPER(?)");
+        params.add(tipoFluxo);
+        if (autoridadeFiltro != null && !autoridadeFiltro.isBlank()) {
+            sql.append(" AND UPPER(v.autoridade_id) = UPPER(?)");
+            params.add(autoridadeFiltro.trim());
+        }
+        sql.append(" ORDER BY v.timestamp_validacao DESC LIMIT ?");
+        params.add(lim);
+        return jdbcTemplate.query(
+                sql.toString(),
+                (rs, rowNum) -> mapValidoTransformacao(rs, estadoNapPorRegisto),
+                params.toArray()
+        );
+    }
+
+    private List<RegistoTransformacaoView> consultarRejeitadosPorFase(
+            String sqlBase,
+            String autoridadeFiltro,
+            boolean apenasNormalizacao,
+            int lim) {
+        StringBuilder sql = new StringBuilder(sqlBase);
+        List<Object> params = new ArrayList<>();
+        if (apenasNormalizacao) {
+            sql.append(" AND UPPER(COALESCE(r.fase_falha, '')) = 'NORMALIZACAO'");
+        } else {
+            sql.append(" AND UPPER(COALESCE(r.fase_falha, '')) <> 'NORMALIZACAO'");
+        }
+        if (autoridadeFiltro != null && !autoridadeFiltro.isBlank()) {
+            sql.append(" AND UPPER(r.autoridade_id) = UPPER(?)");
+            params.add(autoridadeFiltro.trim());
+        }
+        sql.append(" ORDER BY r.data_hora_rejeicao DESC LIMIT ?");
+        params.add(lim);
+        return jdbcTemplate.query(
+                sql.toString(),
+                (rs, rowNum) -> mapRejeitadoTransformacao(rs),
+                params.toArray()
+        );
     }
 
     public Optional<RegistoTransformacaoView> procurarRegistoPorId(String idProcurado, String autoridadeFiltro) {

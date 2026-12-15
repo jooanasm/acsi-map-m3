@@ -820,7 +820,9 @@
 <div class="app-shell">
     <aside class="sidebar">
         <a th:href="@{/painel}" class="sidebar-brand">
-            <span class="brand-mark">MAP</span>
+            <span class="brand-mark">
+                <img th:src="@{/img/logo-map.png}" alt="MAP" class="brand-logo-img">
+            </span>
             <span class="brand-text">
                 <span class="brand-title">MAP</span>
                 <span class="brand-subtitle">Minho Access Point</span>
@@ -879,6 +881,13 @@
                     <line x1="8" y1="17" x2="13" y2="17"/>
                 </svg>
                 <span>Auditoria</span>
+            </a>
+            <a th:href="@{/painel/admin}" class="nav-link" th:if="${sessao.perfil == 'ADMIN'}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>Administração</span>
             </a>
         </nav>
 
@@ -1012,82 +1021,138 @@
 
                 <!-- Linha 2: Scorecard ISO 19157 + Principais Motivos de Rejeição -->
                 <section class="dash-charts" aria-label="Scorecard ISO 19157 e motivos de rejeição">
-                    <!-- Cartão Esquerdo: Scorecard de Qualidade de Dados (ISO 19157) -->
+                    <!-- Cartão Esquerdo: Scorecard de Qualidade de Dados (ISO 19157 — Grelha 2x2 de Anéis SVG) -->
                     <div class="dash-card">
                         <div class="dash-card-head">
                             <h2>Scorecard de Qualidade de Dados</h2>
                             <span class="iso-tag">ISO 19157</span>
                         </div>
 
-                        <div class="iso-list">
-                            <div class="iso-row">
-                                <div class="iso-meta">
-                                    <span class="iso-name">Completude <span class="iso-rules">VAL-SIN-001 · VAL-SIN-004</span></span>
-                                    <span class="iso-score"
-                                          th:classappend="${scorecard.completude >= 95 ? 'score-ok' : (scorecard.completude >= 85 ? 'score-warn' : 'score-crit')}">
-                                        <span th:text="${scorecard.completude + '%'}">100%</span>
-                                        <span class="iso-fails" th:text="${'(' + scorecard.falhasCompletude + ' falhas)'}">(0 falhas)</span>
-                                    </span>
+                        <div class="iso-gauges">
+                            <div class="iso-gauge-item">
+                                <div class="gauge-ring">
+                                    <svg viewBox="0 0 42 42" role="img" th:attr="aria-label=${'Completude: ' + scorecard.completude + '%'}">
+                                        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#E2E8F0" stroke-width="3.6"/>
+                                        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="3.6"
+                                                th:attr="stroke=${scorecard.completude >= 95 ? '#2B5B84' : '#C98A2E'},stroke-dasharray=${#numbers.formatDecimal(scorecard.completude, 1, 2, 'POINT') + ' ' + #numbers.formatDecimal(100.0 - scorecard.completude, 1, 2, 'POINT')}"
+                                                stroke-dashoffset="25"/>
+                                    </svg>
+                                    <span class="gauge-val" th:text="${scorecard.completude + '%'}">100%</span>
                                 </div>
-                                <div class="iso-track">
-                                    <div class="iso-fill"
-                                         th:classappend="${scorecard.completude >= 95 ? 'fill-ok' : (scorecard.completude >= 85 ? 'fill-warn' : 'fill-crit')}"
-                                         th:style="${'width: ' + scorecard.completude + '%'}"></div>
-                                </div>
+                                <span class="gauge-title">Completude</span>
+                                <span class="gauge-meta"><span class="mono">VAL-SIN-001/004</span> · <span th:text="${scorecard.falhasCompletude + ' falhas'}">0 falhas</span></span>
                             </div>
 
-                            <div class="iso-row">
-                                <div class="iso-meta">
-                                    <span class="iso-name">Conformidade de Formato <span class="iso-rules">VAL-SIN-003</span></span>
-                                    <span class="iso-score"
-                                          th:classappend="${scorecard.conformidadeFormato >= 95 ? 'score-ok' : (scorecard.conformidadeFormato >= 85 ? 'score-warn' : 'score-crit')}">
-                                        <span th:text="${scorecard.conformidadeFormato + '%'}">100%</span>
-                                        <span class="iso-fails" th:text="${'(' + scorecard.falhasFormato + ' falhas)'}">(0 falhas)</span>
-                                    </span>
+                            <div class="iso-gauge-item">
+                                <div class="gauge-ring">
+                                    <svg viewBox="0 0 42 42" role="img" th:attr="aria-label=${'Conformidade de Formato: ' + scorecard.conformidadeFormato + '%'}">
+                                        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#E2E8F0" stroke-width="3.6"/>
+                                        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="3.6"
+                                                th:attr="stroke=${scorecard.conformidadeFormato >= 95 ? '#2B5B84' : '#C98A2E'},stroke-dasharray=${#numbers.formatDecimal(scorecard.conformidadeFormato, 1, 2, 'POINT') + ' ' + #numbers.formatDecimal(100.0 - scorecard.conformidadeFormato, 1, 2, 'POINT')}"
+                                                stroke-dashoffset="25"/>
+                                    </svg>
+                                    <span class="gauge-val" th:text="${scorecard.conformidadeFormato + '%'}">100%</span>
                                 </div>
-                                <div class="iso-track">
-                                    <div class="iso-fill"
-                                         th:classappend="${scorecard.conformidadeFormato >= 95 ? 'fill-ok' : (scorecard.conformidadeFormato >= 85 ? 'fill-warn' : 'fill-crit')}"
-                                         th:style="${'width: ' + scorecard.conformidadeFormato + '%'}"></div>
-                                </div>
+                                <span class="gauge-title">Conformidade de Formato</span>
+                                <span class="gauge-meta"><span class="mono">VAL-SIN-003</span> · <span th:text="${scorecard.falhasFormato + ' falhas'}">0 falhas</span></span>
                             </div>
 
-                            <div class="iso-row">
-                                <div class="iso-meta">
-                                    <span class="iso-name">Consistência Lógica <span class="iso-rules">VAL-SEM-001</span></span>
-                                    <span class="iso-score"
-                                          th:classappend="${scorecard.consistenciaLogica >= 95 ? 'score-ok' : (scorecard.consistenciaLogica >= 85 ? 'score-warn' : 'score-crit')}">
-                                        <span th:text="${scorecard.consistenciaLogica + '%'}">100%</span>
-                                        <span class="iso-fails" th:text="${'(' + scorecard.falhasLogica + ' falhas)'}">(0 falhas)</span>
-                                    </span>
+                            <div class="iso-gauge-item">
+                                <div class="gauge-ring">
+                                    <svg viewBox="0 0 42 42" role="img" th:attr="aria-label=${'Consistência Lógica: ' + scorecard.consistenciaLogica + '%'}">
+                                        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#E2E8F0" stroke-width="3.6"/>
+                                        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="3.6"
+                                                th:attr="stroke=${scorecard.consistenciaLogica >= 95 ? '#2B5B84' : '#C98A2E'},stroke-dasharray=${#numbers.formatDecimal(scorecard.consistenciaLogica, 1, 2, 'POINT') + ' ' + #numbers.formatDecimal(100.0 - scorecard.consistenciaLogica, 1, 2, 'POINT')}"
+                                                stroke-dashoffset="25"/>
+                                    </svg>
+                                    <span class="gauge-val" th:text="${scorecard.consistenciaLogica + '%'}">100%</span>
                                 </div>
-                                <div class="iso-track">
-                                    <div class="iso-fill"
-                                         th:classappend="${scorecard.consistenciaLogica >= 95 ? 'fill-ok' : (scorecard.consistenciaLogica >= 85 ? 'fill-warn' : 'fill-crit')}"
-                                         th:style="${'width: ' + scorecard.consistenciaLogica + '%'}"></div>
-                                </div>
+                                <span class="gauge-title">Consistência Lógica</span>
+                                <span class="gauge-meta"><span class="mono">VAL-SEM-001</span> · <span th:text="${scorecard.falhasLogica + ' falhas'}">0 falhas</span></span>
                             </div>
 
-                            <div class="iso-row">
-                                <div class="iso-meta">
-                                    <span class="iso-name">Exatidão Posicional <span class="iso-rules">VAL-SEM-002</span></span>
-                                    <span class="iso-score"
-                                          th:classappend="${scorecard.exatidaoPosicional >= 95 ? 'score-ok' : (scorecard.exatidaoPosicional >= 85 ? 'score-warn' : 'score-crit')}">
-                                        <span th:text="${scorecard.exatidaoPosicional + '%'}">100%</span>
-                                        <span class="iso-fails" th:text="${'(' + scorecard.falhasPosicional + ' falhas)'}">(0 falhas)</span>
-                                    </span>
+                            <div class="iso-gauge-item">
+                                <div class="gauge-ring">
+                                    <svg viewBox="0 0 42 42" role="img" th:attr="aria-label=${'Exatidão Posicional: ' + scorecard.exatidaoPosicional + '%'}">
+                                        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#E2E8F0" stroke-width="3.6"/>
+                                        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="3.6"
+                                                th:attr="stroke=${scorecard.exatidaoPosicional >= 95 ? '#2B5B84' : '#C98A2E'},stroke-dasharray=${#numbers.formatDecimal(scorecard.exatidaoPosicional, 1, 2, 'POINT') + ' ' + #numbers.formatDecimal(100.0 - scorecard.exatidaoPosicional, 1, 2, 'POINT')}"
+                                                stroke-dashoffset="25"/>
+                                    </svg>
+                                    <span class="gauge-val" th:text="${scorecard.exatidaoPosicional + '%'}">100%</span>
                                 </div>
-                                <div class="iso-track">
-                                    <div class="iso-fill"
-                                         th:classappend="${scorecard.exatidaoPosicional >= 95 ? 'fill-ok' : (scorecard.exatidaoPosicional >= 85 ? 'fill-warn' : 'fill-crit')}"
-                                         th:style="${'width: ' + scorecard.exatidaoPosicional + '%'}"></div>
-                                </div>
+                                <span class="gauge-title">Exatidão Posicional</span>
+                                <span class="gauge-meta"><span class="mono">VAL-SEM-002</span> · <span th:text="${scorecard.falhasPosicional + ' falhas'}">0 falhas</span></span>
                             </div>
                         </div>
 
                         <div class="iso-footer">
                             <span th:text="${'Base avaliada: ' + scorecard.totalAvaliados + ' registo(s)'}">Base avaliada: 0</span>
                             <span>Meta de conformidade: &ge; 95%</span>
+                        </div>
+                    </div>
+
+                    <!-- Cartão Central: Fluxo do Pipeline (Gráfico de Colunas Verticais) -->
+                    <div class="dash-card"
+                         th:with="totRec=${resumo.totalAceites + resumo.totalRejeitados},
+                                  pctRec=${totRec > 0 ? 100.0 : 0.0},
+                                  pctAce=${totRec > 0 ? (resumo.totalAceites * 100.0 / totRec) : 0.0},
+                                  pctNap=${totRec > 0 ? (resumo.totalExportadosNAP * 100.0 / totRec) : 0.0},
+                                  pctRej=${totRec > 0 ? (resumo.totalRejeitados * 100.0 / totRec) : 0.0}">
+                        <div class="dash-card-head">
+                            <h2>Fluxo do Pipeline</h2>
+                        </div>
+                        <div class="col-chart-wrap">
+                            <div class="col-chart-plot">
+                                <div class="col-gridlines" aria-hidden="true">
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="col-bars">
+                                    <div class="col-item">
+                                        <div class="col-head">
+                                            <span class="col-num" th:text="${totRec}">0</span>
+                                            <span class="col-pct" th:text="${#numbers.formatDecimal(pctRec, 1, 1) + '%'}">100%</span>
+                                        </div>
+                                        <div class="col-bar-area">
+                                            <div class="col-bar ff-total" th:style="${'height: ' + #numbers.formatDecimal(pctRec, 1, 2, 'POINT') + '%'}"></div>
+                                        </div>
+                                        <span class="col-label">Recebidos</span>
+                                    </div>
+
+                                    <div class="col-item">
+                                        <div class="col-head">
+                                            <span class="col-num" th:text="${resumo.totalAceites}">0</span>
+                                            <span class="col-pct" th:text="${#numbers.formatDecimal(pctAce, 1, 1) + '%'}">0%</span>
+                                        </div>
+                                        <div class="col-bar-area">
+                                            <div class="col-bar ff-ok" th:style="${'height: ' + #numbers.formatDecimal(pctAce, 1, 2, 'POINT') + '%'}"></div>
+                                        </div>
+                                        <span class="col-label">Aceites</span>
+                                    </div>
+
+                                    <div class="col-item">
+                                        <div class="col-head">
+                                            <span class="col-num" th:text="${resumo.totalExportadosNAP}">0</span>
+                                            <span class="col-pct" th:text="${#numbers.formatDecimal(pctNap, 1, 1) + '%'}">0%</span>
+                                        </div>
+                                        <div class="col-bar-area">
+                                            <div class="col-bar ff-nap" th:style="${'height: ' + #numbers.formatDecimal(pctNap, 1, 2, 'POINT') + '%'}"></div>
+                                        </div>
+                                        <span class="col-label">Exportados NAP</span>
+                                    </div>
+
+                                    <div class="col-item">
+                                        <div class="col-head">
+                                            <span class="col-num" th:text="${resumo.totalRejeitados}">0</span>
+                                            <span class="col-pct" th:text="${#numbers.formatDecimal(pctRej, 1, 1) + '%'}">0%</span>
+                                        </div>
+                                        <div class="col-bar-area">
+                                            <div class="col-bar ff-err" th:style="${'height: ' + #numbers.formatDecimal(pctRej, 1, 2, 'POINT') + '%'}"></div>
+                                        </div>
+                                        <span class="col-label">Rejeitados</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1116,9 +1181,9 @@
                                 </div>
                                 <svg class="bar-svg" viewBox="0 0 100 8" preserveAspectRatio="none" role="img"
                                      th:attr="aria-label=${m.rotulo + ': ' + m.percentagem + '%'}">
-                                    <rect x="0" y="0" width="100" height="8" rx="4" fill="rgba(224,225,210,0.09)"/>
-                                    <rect x="0" y="0" height="8" rx="4"
-                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#D98A4E' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#DFA950' : '#62A8B8')}"/>
+                                    <rect x="0" y="0" width="100" height="8" rx="3" fill="#E2E8F0"/>
+                                    <rect x="0" y="0" height="8" rx="3"
+                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#C85A53' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#C98A2E' : '#5B8FB9')}"/>
                                 </svg>
                             </div>
                         </div>

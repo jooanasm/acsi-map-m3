@@ -1026,7 +1026,9 @@
 <div class="app-shell">
     <aside class="sidebar">
         <a th:href="@{/painel}" class="sidebar-brand">
-            <span class="brand-mark">MAP</span>
+            <span class="brand-mark">
+                <img th:src="@{/img/logo-map.png}" alt="MAP" class="brand-logo-img">
+            </span>
             <span class="brand-text">
                 <span class="brand-title">MAP</span>
                 <span class="brand-subtitle">Minho Access Point</span>
@@ -1080,6 +1082,13 @@
                 </svg>
                 <span>Auditoria</span>
             </a>
+            <a th:href="@{/painel/admin}" class="nav-link" th:if="${sessao.perfil == 'ADMIN'}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>Administração</span>
+            </a>
         </nav>
 
         <div class="sidebar-footer" th:with="nomeLimpo=${sessao.nome != null ? #strings.trim(sessao.nome) : ''}">
@@ -1115,10 +1124,10 @@
             <!-- 1. Stepper horizontal compacto (contagens reconciliadas) -->
             <section class="stepper-card" aria-label="Etapas do pipeline">
                 <div class="stepper">
-                    <div class="step-item" title="Objeto 4SRS {O.1.0.1.c} Controlador de Receção / Splitter -> CH1 (map.ingest.raw)">
-                        <span class="step-num">P1</span>
+                    <div class="step-item" title="Ingestão de lotes e eventos em tempo real">
+                        <span class="step-num">1</span>
                         <div class="step-body">
-                            <div class="step-name">Ingestão · {O.1.0.1.c}</div>
+                            <div class="step-name">Ingestão</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalRecebidosP1}">0</span>
                                 <span class="step-sub"
@@ -1134,10 +1143,10 @@
                         </svg>
                     </span>
 
-                    <div class="step-item" title="Filtro 1 ({O.2.0.1.c} Motor de Normalização + RegistryConversores) -> Esquema Canónico Único (DC4/DC5)">
-                        <span class="step-num">P2</span>
+                    <div class="step-item" title="Conversão de formatos heterogéneos para o Esquema Canónico Único">
+                        <span class="step-num">2</span>
                         <div class="step-body">
-                            <div class="step-name">Normalização · {O.2.0.1.c}</div>
+                            <div class="step-name">Normalização</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalNormalizadosP2}">0</span>
                                 <span class="step-sub"
@@ -1153,10 +1162,10 @@
                         </svg>
                     </span>
 
-                    <div class="step-item" title="Filtro 2 ({O.2.0.2.c} Sintática) + Filtro 3 ({O.2.0.3.c} Semântica) · Dead-Letter -> {O.2.1.1.c}/{O.2.1.2.d}">
-                        <span class="step-num">P2</span>
+                    <div class="step-item" title="Validação Sintática e Validação Semântica com isolamento de rejeições">
+                        <span class="step-num">3</span>
                         <div class="step-body">
-                            <div class="step-name">Validação · {O.2.0.2/3.c}</div>
+                            <div class="step-name">Validação</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalValidosP2}">0</span>
                                 <span class="step-sub"
@@ -1172,10 +1181,10 @@
                         </svg>
                     </span>
 
-                    <div class="step-item" title="Objeto 4SRS {O.3.0.1.c} Exportador NAP (Aggregator + Adapter NeTEx/SIRI) + Fila {O.3.0.4.d}">
-                        <span class="step-num">P3</span>
+                    <div class="step-item" title="Exportação NeTEx e SIRI para o Ponto de Acesso Nacional">
+                        <span class="step-num">4</span>
                         <div class="step-body">
-                            <div class="step-name">Exportação NAP · {O.3.0.1.c}</div>
+                            <div class="step-name">Exportação NAP</div>
                             <div class="step-metric">
                                 <span class="step-val" th:text="${metricas.totalExportadosP3}">0</span>
                                 <span class="step-sub"
@@ -1238,7 +1247,7 @@
                         <button type="button" class="tab-chip active" data-filter="ALL">Todos</button>
                         <button type="button" class="tab-chip" data-filter="VALIDO">Válidos</button>
                         <button type="button" class="tab-chip" data-filter="REJEITADO">Rejeitados</button>
-                        <button type="button" class="tab-chip" data-filter="NORM" title="Filtrar falhas do Motor de Normalização {O.2.0.1.c} (NORM-001 / NORM-002)">Falhas NORM</button>
+                        <button type="button" class="tab-chip" data-filter="NORM" title="Filtrar falhas de normalização (NORM-001 / NORM-002)">Falhas NORM</button>
                         <button type="button" class="tab-chip" data-filter="CSV">CSV</button>
                         <button type="button" class="tab-chip" data-filter="JSON">JSON</button>
                         <form method="get" th:action="@{/painel/transformacao}" class="filter-inline" th:if="${isGlobal}">
@@ -1353,7 +1362,7 @@
         <div class="modal-body">
             <!-- ABA 1: ENTRADA (P1) -->
             <div class="modal-pane active" data-pane="0">
-                <p class="pane-intro" id="modalIntroBruto">Dados recebidos por <strong>n1-ingestao</strong> ({O.1.0.1.c}) e publicados em <code>CH1 (map.ingest.raw)</code> antes da normalização.</p>
+                <p class="pane-intro" id="modalIntroBruto">Dados recebidos na ingestão e publicados em <code>map.ingest.raw</code> antes da normalização.</p>
                 <div class="kv-grid" id="modalKvGrid"></div>
                 <details class="code-drawer">
                     <summary id="modalSummaryBruto">Ver payload bruto original (persistido em BD)</summary>
@@ -1363,7 +1372,7 @@
 
             <!-- ABA 2: NORMALIZAÇÃO (P2) -->
             <div class="modal-pane" data-pane="1">
-                <p class="pane-intro">Uniformização pelo <strong>Motor de Normalização {O.2.0.1.c}</strong> (<code>RegistryConversores</code> &rarr; <code>RegistoCanonico</code> único, DC4/DC5).</p>
+                <p class="pane-intro">Uniformização pelo <strong>Motor de Normalização</strong> (<code>RegistryConversores</code> &rarr; <code>RegistoCanonico</code> único).</p>
                 <div class="norm-banner norm-ok" id="modalNormBanner"></div>
                 <div class="norm-list" id="modalNormList"></div>
                 <details class="code-drawer">
@@ -1798,14 +1807,14 @@
                 ? (' · Filtro 1: ' + Number(item.duracaoNormalizacaoMs).toFixed(3) + ' ms')
                 : '';
             var pipeInfo = item.duracaoPipelineMs != null
-                ? (' (Pipeline N2: ' + Number(item.duracaoPipelineMs).toFixed(3) + ' ms ≤ 500 ms RNF02)')
+                ? (' (Pipeline: ' + Number(item.duracaoPipelineMs).toFixed(3) + ' ms)')
                 : '';
             var normBanner = document.getElementById('modalNormBanner');
             if (normBanner) {
                 normBanner.className = 'norm-banner ' + (f1 ? 'norm-ok' : 'norm-err');
                 normBanner.textContent = f1
                     ? ('✓ Formato ' + formato + ' uniformizado para RegistoCanonico' + convInfo + durInfo + pipeInfo)
-                    : ('✕ Retido em {O.2.0.1.c} → {O.2.1.1.c} (' + (item.codigoRegra || 'NORM') + convInfo + '): ' + motivoClaro);
+                    : ('✕ Retido na Normalização (' + (item.codigoRegra || 'NORM') + convInfo + '): ' + motivoClaro);
             }
             var normList = document.getElementById('modalNormList');
             if (normList) {

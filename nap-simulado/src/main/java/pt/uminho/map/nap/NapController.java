@@ -65,6 +65,15 @@ public class NapController {
         return ResponseEntity.ok(conjuntosRecebidos.values());
     }
 
+    @GetMapping("/estado")
+    public ResponseEntity<?> obterEstado() {
+        return ResponseEntity.ok(Map.of(
+                "napAtivo", this.ativo.get(),
+                "totalRecebidos", conjuntosRecebidos.size(),
+                "duplicadosDetetados", duplicadosDetetados.get()
+        ));
+    }
+
     @PostMapping("/estado")
     public ResponseEntity<?> alterarEstado(@RequestParam boolean ativo) {
         this.ativo.set(ativo);
