@@ -7,21 +7,21 @@
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         :root {
-            --bg: #1C1C1C;
-            --surface: #252525;
-            --border: rgba(224, 225, 210, 0.09);
-            --border-strong: rgba(224, 225, 210, 0.16);
-            --ink: #F2F3EC;
-            --ink-sec: rgba(224, 225, 210, 0.72);
-            --ink-muted: rgba(224, 225, 210, 0.48);
-            --teal: #62A8B8;
-            --sand: #E0E1D2;
-            --amber: #DFA950;
-            --orange: #D98A4E;
+            --bg: #16191D;
+            --surface: #1E2228;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.15);
+            --ink: #F3F5F8;
+            --ink-sec: rgba(243, 245, 248, 0.74);
+            --ink-muted: rgba(243, 245, 248, 0.48);
+            --teal: #5A9BE0;
+            --sand: #F3F5F8;
+            --amber: #E5B555;
+            --orange: #E27A3F;
         }
         body {
             margin: 0;
-            font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: "Roboto", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             background: var(--bg);
             color: var(--ink);
             line-height: 1.5;
@@ -331,7 +331,15 @@
 <div class="wrap">
     <header class="topbar">
         <div class="brand">
-            <span class="brand-mark">NAP</span>
+            <span class="brand-mark" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.09);padding:5px;">
+                <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="22" aria-hidden="true">
+                    <path d="M5 7 H19 L12 14" stroke="#4A90E2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 14 L24 14 L17 21" stroke="#E86F2C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17 21 H31" stroke="#F0B43C" stroke-width="3.6" stroke-linecap="round"/>
+                    <circle cx="5" cy="7" r="2.7" fill="#16191D" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <circle cx="31" cy="21" r="2.7" fill="#16191D" stroke="#FFFFFF" stroke-width="1.8"/>
+                </svg>
+            </span>
             <div>
                 <h1>NAP Nacional (IMT) — Simulado</h1>
                 <p>Interface externa INT-03 · Receção idempotente de conjuntos NeTEx &amp; SIRI (RNF04)</p>

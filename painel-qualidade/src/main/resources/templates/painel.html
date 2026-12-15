@@ -820,7 +820,15 @@
 <div class="app-shell">
     <aside class="sidebar">
         <a th:href="@{/painel}" class="sidebar-brand">
-            <span class="brand-mark">MAP</span>
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 7 H19 L12 14" stroke="#4A90E2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 14 L24 14 L17 21" stroke="#E86F2C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17 21 H31" stroke="#F0B43C" stroke-width="3.6" stroke-linecap="round"/>
+                    <circle cx="5" cy="7" r="2.7" fill="#14171B" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <circle cx="31" cy="21" r="2.7" fill="#14171B" stroke="#FFFFFF" stroke-width="1.8"/>
+                </svg>
+            </span>
             <span class="brand-text">
                 <span class="brand-title">MAP</span>
                 <span class="brand-subtitle">Minho Access Point</span>
@@ -1107,12 +1115,12 @@
                         </div>
                         <div class="donut-wrap">
                             <svg class="donut-svg" viewBox="0 0 42 42" role="img" aria-label="Distribuição de registos aceites e rejeitados">
-                                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="rgba(224,225,210,0.09)" stroke-width="4.4"/>
-                                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#62A8B8" stroke-width="4.4"
+                                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="rgba(255,255,255,0.08)" stroke-width="4.4"/>
+                                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#5A9BE0" stroke-width="4.4"
                                         stroke-linecap="round"
                                         th:attr="stroke-dasharray=${#numbers.formatDecimal(pctOk, 1, 2, 'POINT') + ' ' + #numbers.formatDecimal(100.0 - pctOk, 1, 2, 'POINT')}"
                                         stroke-dashoffset="25"/>
-                                <circle th:if="${pctErr > 0}" cx="21" cy="21" r="15.9155" fill="transparent" stroke="#D98A4E" stroke-width="4.4"
+                                <circle th:if="${pctErr > 0}" cx="21" cy="21" r="15.9155" fill="transparent" stroke="#E27A3F" stroke-width="4.4"
                                         th:attr="stroke-dasharray=${#numbers.formatDecimal(pctErr, 1, 2, 'POINT') + ' ' + #numbers.formatDecimal(100.0 - pctErr, 1, 2, 'POINT')},stroke-dashoffset=${#numbers.formatDecimal(25.0 - pctOk, 1, 2, 'POINT')}"/>
                             </svg>
                             <div class="donut-center">
@@ -1122,15 +1130,15 @@
                         </div>
                         <div class="donut-legend">
                             <div class="donut-leg-row">
-                                <span class="donut-leg-left"><span class="legend-dot" style="background:#62A8B8;"></span>Aceites</span>
+                                <span class="donut-leg-left"><span class="legend-dot" style="background:#5A9BE0;"></span>Aceites</span>
                                 <span class="donut-leg-val" th:text="${resumo.totalAceites}">0</span>
                             </div>
                             <div class="donut-leg-row">
-                                <span class="donut-leg-left"><span class="legend-dot" style="background:#D98A4E;"></span>Rejeitados</span>
+                                <span class="donut-leg-left"><span class="legend-dot" style="background:#E27A3F;"></span>Rejeitados</span>
                                 <span class="donut-leg-val" th:text="${resumo.totalRejeitados}">0</span>
                             </div>
                             <div class="donut-leg-row">
-                                <span class="donut-leg-left"><span class="legend-dot" style="background:#DFA950;"></span>Exportados NAP</span>
+                                <span class="donut-leg-left"><span class="legend-dot" style="background:#E5B555;"></span>Exportados NAP</span>
                                 <span class="donut-leg-val" th:text="${resumo.totalExportadosNAP}">0</span>
                             </div>
                         </div>
@@ -1161,9 +1169,9 @@
                                 </div>
                                 <svg class="bar-svg" viewBox="0 0 100 8" preserveAspectRatio="none" role="img"
                                      th:attr="aria-label=${m.rotulo + ': ' + m.percentagem + '%'}">
-                                    <rect x="0" y="0" width="100" height="8" rx="4" fill="rgba(224,225,210,0.09)"/>
+                                    <rect x="0" y="0" width="100" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
                                     <rect x="0" y="0" height="8" rx="4"
-                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#D98A4E' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#DFA950' : '#62A8B8')}"/>
+                                          th:attr="width=${m.percentagem < 3 ? 3 : m.percentagem},fill=${m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SEM-') ? '#E27A3F' : (m.codigoRegra != null and #strings.startsWith(m.codigoRegra, 'VAL-SIN-') ? '#E5B555' : '#5A9BE0')}"/>
                                 </svg>
                             </div>
                         </div>
